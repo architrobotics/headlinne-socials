@@ -1,0 +1,229 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Finance",
+    "title": "US Republican lawmaker accuses Nvidia CEO Jensen Huang of 'wilful blindness', video",
+    "hook": "US Republican lawmaker accuses Nvidia CEO Jensen Huang of 'wilful blindness', video",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "US Republican lawmaker accuses Nvidia CEO Jensen Huang of 'wilful blindness', video",
+        "detail": "",
+        "narration": "",
+        "seconds": 5.33,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "Regulation could reshape the tech market.",
+        "detail": "AI hardware is becoming a political issue.",
+        "narration": "Your next tech upgrade depends on how governments regulate AI chips.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "AI CHIP RULES",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Nvidia leads the AI hardware industry.",
+        "detail": "They are central to modern computing.",
+        "narration": "Nvidia is the biggest player in the industry, making the chips that power AI.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE AI GIANTS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "CEO faced a long closed-door hearing.",
+        "detail": "Lawmakers sought answers on company sales.",
+        "narration": "Their CEO, Jensen Huang, just faced a twelve-hour closed-door interview with US lawmakers.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "A TOUGH GRILLING",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Lawmakers found his answers evasive.",
+        "detail": "Questioning focused on international chip exports.",
+        "narration": "Members of Congress said he was evasive when asked about chip sales and links to China.",
+        "seconds": 2.95,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "EVASIVE ANSWERS",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "Lawmakers claim wilful blindness on sales.",
+        "detail": "This phrase suggests ignoring risks intentionally.",
+        "narration": "Representative Brian Mast accused the CEO of wilful blindness regarding where those chips end up.",
+        "seconds": 3.29,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Chips sold",
+            "Destination unclear",
+            "Risk ignored"
+          ]
+        },
+        "image_url": null,
+        "chapter": "WILFUL BLINDNESS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "alarm"
+        },
+        "stat": {},
+        "fact": "Nvidia CEO questioned for 12 hours",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Future rules may impact global sales.",
+        "detail": "Markets are watching these political developments closely.",
+        "narration": "New export rules could impact Nvidia sales and change the global tech landscape.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHAT COMES NEXT",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "scan",
+          "trend": "down"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "SCRUTINY",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Get the full story at Headlinne.com.",
+        "detail": "Independent news for a curious world.",
+        "narration": "Get the full picture on the stories shaping your world at Headlinne.com.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "none",
+          "pose": "deliver"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "US Republican lawmaker accuses Nvidia CEO Jensen Huang of 'wilful blindness', video\n\nDoes this impact your tech?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Finance #Markets #Economy #Nvidia",
+    "hashtags": [
+      "Finance",
+      "Markets",
+      "Economy",
+      "Nvidia",
+      "TechNews",
+      "AI",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-03T09:30:00+05:30",
+    "first_comment": "#TechNews #AI #Headlinne",
+    "sources": "Guardian Business · The Verge · France 24 · BBC Business +8",
+    "story_url": "https://www.theguardian.com/technology/video/2026/dec/02/us-republican-lawmaker-accuses-nvidia-ceo-jensen-huang-of-wilful-blindness-video",
+    "dateline": "THU 3 DEC",
+    "story": null,
+    "duration_seconds": 28.03,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-03/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-03/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
