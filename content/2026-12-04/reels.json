@@ -1,0 +1,226 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Technology",
+    "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+    "hook": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+        "detail": "",
+        "narration": "",
+        "seconds": 5.0,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "Nvidia is the engine of the global AI boom.",
+        "detail": "Nvidia boss faces intense Senate grilling.",
+        "narration": "That is not just a company. That is the engine driving the entire global AI economy.",
+        "seconds": 3.8,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "CHIP WAR HEATS UP",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "press",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Lawmakers grilled the boss over national security.",
+        "detail": "The hearing covered smuggling and security concerns.",
+        "narration": "But now the Nvidia boss is facing tough questions from US lawmakers in a Senate hearing.",
+        "seconds": 3.2,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "SENATE GRILLS HUANG",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "SENATE HEARING HELD",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Reports suggest chips are being smuggled into China.",
+        "detail": "The hearing focused on how export rules fail.",
+        "narration": "Lawmakers are worried about how high-end AI chips are being smuggled into China.",
+        "seconds": 3.5,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE SMUGGLING CONCERN",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "scan"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "The chain of restricted tech is concerning.",
+        "detail": "Lawmakers demand answers on supply chain leaks.",
+        "narration": "It creates a dangerous chain where restricted tech ends up exactly where it should not be.",
+        "seconds": 3.2,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Chips produced",
+            "Rules bypassed",
+            "China gets tech"
+          ]
+        },
+        "image_url": null,
+        "chapter": "HOW THE CHIPS MOVE",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "The hearing addressed sensitive allegations regarding a spy.",
+        "detail": "National security was a key focus.",
+        "narration": "Lawmakers also pressed Huang on allegations of an affair with an alleged Chinese spy.",
+        "seconds": 3.5,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "SECURITY CONCERNS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "courtroom",
+          "hat": "none",
+          "pose": "alarm"
+        },
+        "stat": {},
+        "fact": "SECURITY RISKS RAISED",
+        "stamp": "SECURITY",
+        "stamp_tone": "bad"
+      },
+      {
+        "role": "point",
+        "caption": "This highlights the tension between AI and security.",
+        "detail": "The hearing marks a shift in tech oversight.",
+        "narration": "These questions highlight the massive tension between AI dominance and national security.",
+        "seconds": 3.5,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Get the full story at headlinne.com.",
+        "detail": "Real news, delivered simply.",
+        "narration": "Get the full context on this and other stories at headlinne.com.",
+        "seconds": 2.9,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "none",
+          "pose": "deliver"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing\n\nWho controls AI chips?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#TechNews #AI #Tech #Nvidia",
+    "hashtags": [
+      "TechNews",
+      "AI",
+      "Tech",
+      "Nvidia",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-04T09:30:00+05:30",
+    "first_comment": "#Headlinne",
+    "sources": "BBC Technology · The Verge · Guardian Business · France 24 +5",
+    "story_url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+    "dateline": "FRI 4 DEC",
+    "story": null,
+    "duration_seconds": 28.6,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-04/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-04/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
