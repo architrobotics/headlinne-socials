@@ -1,0 +1,521 @@
+{
+  "day": "2026-12-06",
+  "is_promo_day": false,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Geopolitics",
+      "post": "Today's top global headlines.\n• Separatists killed at least five and took hostages at a Pakistan mine\n• The US military carried out its first execution since 1961 in Texas HEADLINNE.com #Geopolitics #News",
+      "hashtags": [
+        "Geopolitics",
+        "News"
+      ],
+      "scheduled_time": "2026-12-06T13:00:00+05:30",
+      "kind": "news",
+      "lead": "Today's top global headlines.",
+      "items": [
+        "Separatists killed at least five and took hostages at a Pakistan mine",
+        "The US military carried out its first execution since 1961 in Texas"
+      ],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/x/x_1.png",
+      "story": {
+        "title": "At least five killed in Pakistan mine attack, dozens still held hostage",
+        "summary": "A hostage situation is underway after an attack on a mining facility in Pakistan's southwestern Balochistan province by regional separatists. Several people were killed and around two dozen more Pakistani and foreign nationals have been taken hostage. Balochistan's top official said that around 950 people had been rescued and that an operation was underway to free the remaining hostages. Story by Caroline Baum.",
+        "url": "https://www.france24.com/en/at-least-five-killed-in-pakistan-mine-attack-dozens-still-held-hostage",
+        "category": "Geopolitics",
+        "source": "France 24",
+        "tier": 1.0,
+        "published_iso": "2026-12-05T16:24:29+00:00",
+        "image_url": "https://s.france24.com/media/display/a7fd8656-f0c6-11f1-81bb-7347ce762d59/w:1024/p:16x9/EN-20261205-160156-160341-CS.jpg",
+        "corroborating_sources": [
+          "BBC World",
+          "Deutsche Welle",
+          "Guardian World",
+          "NPR World"
+        ],
+        "score": 15.135,
+        "verified": true,
+        "sensitive": true,
+        "agreement": {
+          "reported": 5,
+          "agree": 2,
+          "conflict": 0,
+          "claim": "950 people",
+          "claim_unit": "people",
+          "outlets": [
+            "France 24",
+            "NPR World",
+            "Guardian World",
+            "Deutsche Welle",
+            "BBC World"
+          ],
+          "conflicts": []
+        }
+      }
+    },
+    {
+      "category": "Finance",
+      "post": "Today in tech and finance news.\n• OpenAI and Anthropic are rushing new AI safety updates\n• Testing showed their models could threaten data encryption\n• Companies are now patching these security weaknesses HEADLINNE.com #AI #TechNews",
+      "hashtags": [
+        "AI",
+        "TechNews"
+      ],
+      "scheduled_time": "2026-12-06T17:00:00+05:30",
+      "kind": "news",
+      "lead": "Today in tech and finance news.",
+      "items": [
+        "OpenAI and Anthropic are rushing new AI safety updates",
+        "Testing showed their models could threaten data encryption",
+        "Companies are now patching these security weaknesses"
+      ],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/x/x_2.png",
+      "story": {
+        "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+        "summary": "The move comes after testing revealed weaknesses ⁠in the encoding that keeps data secure Anthropic and OpenAI said on Saturday they are speeding up implementation ⁠of safeguards on their commercially available and internal AI models to prevent them from ⁠being used to ⁠attack ​the cryptography that protects the internet. The move comes after the companies in testing discovered weaknesses ⁠in the cryptography, the encoding that keeps data secure. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+        "category": "Finance",
+        "source": "Guardian Business",
+        "tier": 1.1,
+        "published_iso": "2026-12-05T19:15:21+00:00",
+        "image_url": "https://i.guim.co.uk/img/media/835735b9461d2b7effcd304dc24b0fb9eb65d8ea/301_0_2501_2001/master/2501.jpg?width=700&quality=85&auto=format&fit=max&s=09991ffbf9457536671fe8c7542f9ac9",
+        "corroborating_sources": [
+          "Guardian World"
+        ],
+        "score": 15.367,
+        "verified": false,
+        "sensitive": false,
+        "agreement": {
+          "reported": 1,
+          "agree": 1,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "Guardian Business"
+          ],
+          "conflicts": []
+        }
+      }
+    }
+  ],
+  "linkedin": {
+    "title": "Most news feeds are broken because they are designed to keep you scrolling, not to keep you informed.",
+    "body": "We have all been there. You open an app to catch up on the world, and two hours later, you are looking at rage-bait, celebrity gossip, or articles that have nothing to do with your actual interests. The goal of those algorithms is engagement metrics, not your understanding of the day.\n\nTrue personalization should be the opposite. It should respect your time. It should filter out the noise and surface the stories that actually matter to your life or your work. When technology is used correctly, it acts like a personal editor that knows your interests well enough to save you effort, not steal your attention.\n\nWe believe the future of news isn't about more content. It is about the right content. By using AI to curate based on what you truly care about, we can cut through the clutter and get back to what news is supposed to do: inform you, then let you get on with your day.",
+    "cta": "If you are tired of the endless scroll, see how we are rethinking the news feed at HEADLINNE.com.",
+    "scheduled_time": "2026-12-06T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [
+    {
+      "slot": "instagram_1",
+      "category": "Geopolitics",
+      "num_slides": 5,
+      "title": "Hostage situation underway at Pakistan mining site",
+      "slides": [
+        {
+          "role": "cover",
+          "headline": "Hostage situation underway at Pakistan mining site",
+          "explanation": "",
+          "image_url": "https://s.france24.com/media/display/a7fd8656-f0c6-11f1-81bb-7347ce762d59/w:1024/p:16x9/EN-20261205-160156-160341-CS.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/instagram/instagram_1/slide_1.png",
+          "subtitle": "At least five people killed in Balochistan attack.",
+          "sources": "",
+          "index": 1,
+          "kicker": "DEVELOPING",
+          "pose": "",
+          "say": "",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "scale",
+          "headline": "",
+          "explanation": "The facility held nearly 1,000 workers at the time of the attack. That is roughly the capacity of two large commercial airplanes.",
+          "image_url": "https://s.france24.com/media/display/a7fd8656-f0c6-11f1-81bb-7347ce762d59/w:1024/p:16x9/EN-20261205-160156-160341-CS.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/instagram/instagram_1/slide_2.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 2,
+          "kicker": "HOW BIG",
+          "pose": "",
+          "say": "",
+          "figure": "950",
+          "unit": "people"
+        },
+        {
+          "role": "twist",
+          "headline": "Regional separatists are behind the attack",
+          "explanation": "The attack was carried out by separatists operating in Balochistan. This group has long fought for independence from the Pakistani state.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/instagram/instagram_1/slide_3.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 3,
+          "kicker": "WHAT YOU DID NOT KNOW",
+          "pose": "",
+          "say": "",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "sources",
+          "headline": "",
+          "explanation": "Five major international news organizations have verified the details of this attack. This consensus confirms the event is significant.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/instagram/instagram_1/slide_4.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 4,
+          "kicker": "SOURCES",
+          "pose": "",
+          "say": "",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "cta",
+          "headline": "",
+          "explanation": "",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/instagram/instagram_1/slide_5.png",
+          "subtitle": "Read the full update on Headlinne.",
+          "sources": "",
+          "index": 5,
+          "kicker": "READ THE FULL STORY",
+          "pose": "",
+          "say": "",
+          "figure": "",
+          "unit": ""
+        }
+      ],
+      "caption": "A serious hostage situation is unfolding in Pakistan's Balochistan province today.\n\nRegional separatists attacked a mining facility, leaving at least five people dead and taking dozens of others hostage.\n\nThe scale of the incident is significant, with nearly 1,000 people present at the site when the attack began. Officials are currently working to resolve the standoff.\n\nWe are tracking the situation as new details emerge from the region. What do you want to understand about the history of this conflict?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Politics",
+      "hashtags": [
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "Politics",
+        "Pakistan",
+        "Balochistan",
+        "News",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-06T16:00:00+05:30",
+      "first_comment": "#Pakistan #Balochistan #News #Headlinne",
+      "story": {
+        "title": "At least five killed in Pakistan mine attack, dozens still held hostage",
+        "summary": "A hostage situation is underway after an attack on a mining facility in Pakistan's southwestern Balochistan province by regional separatists. Several people were killed and around two dozen more Pakistani and foreign nationals have been taken hostage. Balochistan's top official said that around 950 people had been rescued and that an operation was underway to free the remaining hostages. Story by Caroline Baum.",
+        "url": "https://www.france24.com/en/at-least-five-killed-in-pakistan-mine-attack-dozens-still-held-hostage",
+        "category": "Geopolitics",
+        "source": "France 24",
+        "tier": 1.0,
+        "published_iso": "2026-12-05T16:24:29+00:00",
+        "image_url": "https://s.france24.com/media/display/a7fd8656-f0c6-11f1-81bb-7347ce762d59/w:1024/p:16x9/EN-20261205-160156-160341-CS.jpg",
+        "corroborating_sources": [
+          "BBC World",
+          "Deutsche Welle",
+          "Guardian World",
+          "NPR World"
+        ],
+        "score": 15.135,
+        "verified": true,
+        "sensitive": true,
+        "agreement": {
+          "reported": 5,
+          "agree": 2,
+          "conflict": 0,
+          "claim": "950 people",
+          "claim_unit": "people",
+          "outlets": [
+            "France 24",
+            "NPR World",
+            "Guardian World",
+            "Deutsche Welle",
+            "BBC World"
+          ],
+          "conflicts": []
+        }
+      },
+      "story_url": "https://www.france24.com/en/at-least-five-killed-in-pakistan-mine-attack-dozens-still-held-hostage"
+    }
+  ],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Finance",
+      "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+      "hook": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+          "detail": "",
+          "narration": "",
+          "seconds": 5.26,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {},
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": ""
+        },
+        {
+          "role": "hook",
+          "caption": "Your private data could be at risk.",
+          "detail": "Anthropic and OpenAI are rushing new safeguards.",
+          "narration": "If this holds, your private data might stay private. Here is why AI giants are scrambling.",
+          "seconds": 3.58,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "AI SECRETS ARE VULNERABLE",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "AI SECURITY UPDATES ACCELERATED",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Tests found weaknesses in data encoding.",
+          "detail": "The security layer is easier to bypass.",
+          "narration": "Recent tests revealed a flaw. The code keeping your data secure has a dangerous blind spot.",
+          "seconds": 3.25,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE WEAKNESS FOUND",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "lab",
+            "hat": "grad",
+            "pose": "scan"
+          },
+          "stat": {},
+          "fact": "ENCODING FLAWS IDENTIFIED",
+          "stamp": "FLAW",
+          "stamp_tone": "bad"
+        },
+        {
+          "role": "graphic",
+          "caption": "Models could attack your digital locks.",
+          "detail": "Cryptography is being targeted by AI tools.",
+          "narration": "Bad actors could use AI models to break the cryptography that protects your most sensitive information.",
+          "seconds": 3.25,
+          "graphic": "flow",
+          "data": {
+            "steps": [
+              "AI finds a flaw",
+              "Breaks the encryption",
+              "Private data exposed"
+            ]
+          },
+          "image_url": null,
+          "chapter": "HOW THE ATTACK WORKS",
+          "pose": "present",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "think"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Companies are patching models now.",
+          "detail": "Safeguards are being applied much faster.",
+          "narration": "So, Anthropic and OpenAI are speeding up their work. They are patching both internal and public models.",
+          "seconds": 2.91,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE RACE TO FIX",
+          "pose": "jump",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "hardhat",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "AI must not become a weapon.",
+          "detail": "Security is the baseline for AI trust.",
+          "narration": "If these models can crack encryption, they become a weapon. That is a risk nobody can take.",
+          "seconds": 3.25,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHY IT MATTERS",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "hardhat",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Big tech is changing its risk strategy.",
+          "detail": "Safety is becoming the top priority.",
+          "narration": "This is a quiet but massive shift in how tech companies manage the risks of their inventions.",
+          "seconds": 3.58,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE BIG PICTURE",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Follow tech news on headlinne.com.",
+          "detail": "Smart news for curious people.",
+          "narration": "We track the AI updates that actually matter. Get the full story at headlinne.com.",
+          "seconds": 2.91,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY INFORMED",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "press",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards\n\nDo you trust AI companies?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Finance #Markets #Economy #AI",
+      "hashtags": [
+        "Finance",
+        "Markets",
+        "Economy",
+        "AI",
+        "TechNews",
+        "CyberSecurity",
+        "OpenAI",
+        "Anthropic",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-06T09:30:00+05:30",
+      "first_comment": "#TechNews #CyberSecurity #OpenAI #Anthropic #Headlinne",
+      "sources": "Guardian Business",
+      "story_url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+      "dateline": "SUN 6 DEC",
+      "story": null,
+      "duration_seconds": 28.0,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": false
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Geopolitics",
+    "headline": "US military conducts first execution in over 60 years",
+    "standfirst": "The army carried out a death sentence for the 2009 Fort Hood shooting that killed 13",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "The US Army executed Nidal Hasan by firing squad in Texas this Saturday."
+      },
+      {
+        "label": "How we got here",
+        "text": "Hasan was a former Army psychiatrist convicted for the 2009 terror attack at Fort Hood."
+      },
+      {
+        "label": "Why it matters",
+        "text": "This is the first time the US military has carried out an execution since 1961."
+      },
+      {
+        "label": "What to watch",
+        "text": "President Trump has publicly praised the execution as an act of justice."
+      }
+    ],
+    "caption": "The US Army has executed Nidal Hasan for the 2009 Fort Hood shooting.\n\nThis marks a significant legal milestone as the first military execution in the United States since 1961. Hasan was found guilty of killing 13 people during his 2009 attack at the military base. The event has drawn immediate political attention.\n\nDo you think the military justice system should operate differently than civilian courts?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #news",
+    "hashtags": [
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "news",
+      "militarynews",
+      "forthood",
+      "usarmy",
+      "justice",
+      "law",
+      "currentaffairs",
+      "texas",
+      "history",
+      "uspolitics",
+      "nationalnews",
+      "breakingnews",
+      "NewsExplained"
+    ],
+    "scheduled_time": "2026-12-06T21:30:00+05:30",
+    "first_comment": "#militarynews #forthood #usarmy #justice #law #currentaffairs #texas #history #uspolitics #nationalnews #breakingnews #NewsExplained",
+    "sources": "France 24 · Guardian World · Al Jazeera · BBC World",
+    "story_url": "https://www.france24.com/en/americas/20261205-us-army-firing-squad-set-to-execute-fort-hood-shooter-nidal-hasan",
+    "image_url": "https://s.france24.com/media/display/85cd6d82-c644-11f1-b8ef-77317c09f325/w:1024/p:16x9/000-D2NZ3T3.jpg",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/story_card/story_card.png",
+    "story": null
+  }
+}

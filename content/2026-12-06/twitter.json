@@ -1,0 +1,96 @@
+[
+  {
+    "category": "Geopolitics",
+    "post": "Today's top global headlines.\n• Separatists killed at least five and took hostages at a Pakistan mine\n• The US military carried out its first execution since 1961 in Texas HEADLINNE.com #Geopolitics #News",
+    "hashtags": [
+      "Geopolitics",
+      "News"
+    ],
+    "scheduled_time": "2026-12-06T13:00:00+05:30",
+    "kind": "news",
+    "lead": "Today's top global headlines.",
+    "items": [
+      "Separatists killed at least five and took hostages at a Pakistan mine",
+      "The US military carried out its first execution since 1961 in Texas"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/x/x_1.png",
+    "story": {
+      "title": "At least five killed in Pakistan mine attack, dozens still held hostage",
+      "summary": "A hostage situation is underway after an attack on a mining facility in Pakistan's southwestern Balochistan province by regional separatists. Several people were killed and around two dozen more Pakistani and foreign nationals have been taken hostage. Balochistan's top official said that around 950 people had been rescued and that an operation was underway to free the remaining hostages. Story by Caroline Baum.",
+      "url": "https://www.france24.com/en/at-least-five-killed-in-pakistan-mine-attack-dozens-still-held-hostage",
+      "category": "Geopolitics",
+      "source": "France 24",
+      "tier": 1.0,
+      "published_iso": "2026-12-05T16:24:29+00:00",
+      "image_url": "https://s.france24.com/media/display/a7fd8656-f0c6-11f1-81bb-7347ce762d59/w:1024/p:16x9/EN-20261205-160156-160341-CS.jpg",
+      "corroborating_sources": [
+        "BBC World",
+        "Deutsche Welle",
+        "Guardian World",
+        "NPR World"
+      ],
+      "score": 15.135,
+      "verified": true,
+      "sensitive": true,
+      "agreement": {
+        "reported": 5,
+        "agree": 2,
+        "conflict": 0,
+        "claim": "950 people",
+        "claim_unit": "people",
+        "outlets": [
+          "France 24",
+          "NPR World",
+          "Guardian World",
+          "Deutsche Welle",
+          "BBC World"
+        ],
+        "conflicts": []
+      }
+    }
+  },
+  {
+    "category": "Finance",
+    "post": "Today in tech and finance news.\n• OpenAI and Anthropic are rushing new AI safety updates\n• Testing showed their models could threaten data encryption\n• Companies are now patching these security weaknesses HEADLINNE.com #AI #TechNews",
+    "hashtags": [
+      "AI",
+      "TechNews"
+    ],
+    "scheduled_time": "2026-12-06T17:00:00+05:30",
+    "kind": "news",
+    "lead": "Today in tech and finance news.",
+    "items": [
+      "OpenAI and Anthropic are rushing new AI safety updates",
+      "Testing showed their models could threaten data encryption",
+      "Companies are now patching these security weaknesses"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/x/x_2.png",
+    "story": {
+      "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+      "summary": "The move comes after testing revealed weaknesses ⁠in the encoding that keeps data secure Anthropic and OpenAI said on Saturday they are speeding up implementation ⁠of safeguards on their commercially available and internal AI models to prevent them from ⁠being used to ⁠attack ​the cryptography that protects the internet. The move comes after the companies in testing discovered weaknesses ⁠in the cryptography, the encoding that keeps data secure. Continue reading...",
+      "url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+      "category": "Finance",
+      "source": "Guardian Business",
+      "tier": 1.1,
+      "published_iso": "2026-12-05T19:15:21+00:00",
+      "image_url": "https://i.guim.co.uk/img/media/835735b9461d2b7effcd304dc24b0fb9eb65d8ea/301_0_2501_2001/master/2501.jpg?width=700&quality=85&auto=format&fit=max&s=09991ffbf9457536671fe8c7542f9ac9",
+      "corroborating_sources": [
+        "Guardian World"
+      ],
+      "score": 15.367,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "Guardian Business"
+        ],
+        "conflicts": []
+      }
+    }
+  }
+]

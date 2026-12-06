@@ -1,0 +1,230 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Finance",
+    "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+    "hook": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+        "detail": "",
+        "narration": "",
+        "seconds": 5.26,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "Your private data could be at risk.",
+        "detail": "Anthropic and OpenAI are rushing new safeguards.",
+        "narration": "If this holds, your private data might stay private. Here is why AI giants are scrambling.",
+        "seconds": 3.58,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "AI SECRETS ARE VULNERABLE",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "AI SECURITY UPDATES ACCELERATED",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Tests found weaknesses in data encoding.",
+        "detail": "The security layer is easier to bypass.",
+        "narration": "Recent tests revealed a flaw. The code keeping your data secure has a dangerous blind spot.",
+        "seconds": 3.25,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE WEAKNESS FOUND",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "lab",
+          "hat": "grad",
+          "pose": "scan"
+        },
+        "stat": {},
+        "fact": "ENCODING FLAWS IDENTIFIED",
+        "stamp": "FLAW",
+        "stamp_tone": "bad"
+      },
+      {
+        "role": "graphic",
+        "caption": "Models could attack your digital locks.",
+        "detail": "Cryptography is being targeted by AI tools.",
+        "narration": "Bad actors could use AI models to break the cryptography that protects your most sensitive information.",
+        "seconds": 3.25,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "AI finds a flaw",
+            "Breaks the encryption",
+            "Private data exposed"
+          ]
+        },
+        "image_url": null,
+        "chapter": "HOW THE ATTACK WORKS",
+        "pose": "present",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Companies are patching models now.",
+        "detail": "Safeguards are being applied much faster.",
+        "narration": "So, Anthropic and OpenAI are speeding up their work. They are patching both internal and public models.",
+        "seconds": 2.91,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE RACE TO FIX",
+        "pose": "jump",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "hardhat",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "AI must not become a weapon.",
+        "detail": "Security is the baseline for AI trust.",
+        "narration": "If these models can crack encryption, they become a weapon. That is a risk nobody can take.",
+        "seconds": 3.25,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "hardhat",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Big tech is changing its risk strategy.",
+        "detail": "Safety is becoming the top priority.",
+        "narration": "This is a quiet but massive shift in how tech companies manage the risks of their inventions.",
+        "seconds": 3.58,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE BIG PICTURE",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "press",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Follow tech news on headlinne.com.",
+        "detail": "Smart news for curious people.",
+        "narration": "We track the AI updates that actually matter. Get the full story at headlinne.com.",
+        "seconds": 2.91,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "press",
+          "pose": "nod"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards\n\nDo you trust AI companies?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Finance #Markets #Economy #AI",
+    "hashtags": [
+      "Finance",
+      "Markets",
+      "Economy",
+      "AI",
+      "TechNews",
+      "CyberSecurity",
+      "OpenAI",
+      "Anthropic",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-06T09:30:00+05:30",
+    "first_comment": "#TechNews #CyberSecurity #OpenAI #Anthropic #Headlinne",
+    "sources": "Guardian Business",
+    "story_url": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+    "dateline": "SUN 6 DEC",
+    "story": null,
+    "duration_seconds": 28.0,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-06/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
