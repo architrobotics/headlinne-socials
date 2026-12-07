@@ -1,0 +1,227 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Geopolitics",
+    "title": "Israel's Gadi Eisenkot announces formation of government",
+    "hook": "Israel's Gadi Eisenkot announces formation of government",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Israel's Gadi Eisenkot announces formation of government",
+        "detail": "",
+        "narration": "",
+        "seconds": 3.72,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "How does a coalition become a government?",
+        "detail": "Gadi Eisenkot is set to become prime minister.",
+        "narration": "How does a coalition turn into a new government? Let us look at the latest news.",
+        "seconds": 3.72,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "ISRAEL'S NEW GOVERNMENT",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Gadi Eisenkot has formed a coalition.",
+        "detail": "He is ready for Knesset approval.",
+        "narration": "Gadi Eisenkot has told President Herzog he has formed a coalition.",
+        "seconds": 3.37,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE COALITION NEWS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Paving the way to be the 15th prime minister.",
+        "detail": "The announcement happened today.",
+        "narration": "This paves the way for him to become the 15th prime minister.",
+        "seconds": 4.41,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE COALITION NEWS",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "The path to a new government.",
+        "detail": "Steps to take office.",
+        "narration": "It follows a specific path to get the keys to the office.",
+        "seconds": 3.37,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Coalition formed",
+            "Tell President",
+            "Knesset approval"
+          ]
+        },
+        "image_url": null,
+        "chapter": "THE PROCESS",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "maproom",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Four outlets have verified this report.",
+        "detail": "Confirmed by NPR, BBC, France 24, Al Jazeera.",
+        "narration": "Four major news outlets have verified this development independently.",
+        "seconds": 3.37,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "VERIFIED REPORTS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "press",
+          "pose": "scan"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Ready to seek Knesset approval.",
+        "detail": "The final step for the coalition.",
+        "narration": "Now he must seek approval from the Knesset to officially take power.",
+        "seconds": 3.02,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "NEXT STEPS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "nod"
+        },
+        "stat": {},
+        "fact": "KNESSET APPROVAL PENDING",
+        "stamp": "APPROVED",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Get more updates at headlinne.com.",
+        "detail": "Your daily news briefing.",
+        "narration": "Get the full story and more updates at headlinne.com.",
+        "seconds": 3.02,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "Israel's Gadi Eisenkot announces formation of government\n\nHow does a coalition form?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Israel",
+    "hashtags": [
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "Israel",
+      "Politics",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-07T09:30:00+05:30",
+    "first_comment": "#Politics #Headlinne",
+    "sources": "NPR World · BBC World · France 24 · Al Jazeera",
+    "story_url": "https://www.npr.org/2026/12/06/nx-s1-6065501/israels-gadi-eisenkot-announces-formation-of-government",
+    "dateline": "MON 7 DEC",
+    "story": null,
+    "duration_seconds": 28.0,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-07/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-07/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
