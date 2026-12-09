@@ -1,0 +1,7 @@
+{
+  "title": "Most news apps are designed to keep you scrolling forever, but we built ours to help you stop.",
+  "body": "When we started building the feed for Headlinne, we had a classic engineering debate. Should we optimize for time-on-app or for user satisfaction? Most algorithms chase time-on-app because it is easy to measure. It is also why you feel drained after doomscrolling for an hour.\n\nWe decided to take a different path. We engineered our feed to prioritize 'completion' over 'consumption.' Instead of feeding you an infinite stream of endless content, our AI is tuned to identify when you have caught up on the stories that actually matter to you. Once you have seen the key updates, the feed naturally tapers off.\n\nThis makes the backend logic much harder to manage. It requires more sophisticated filtering to distinguish between 'what you might click on' and 'what you actually need to know.' But we believe that the most valuable news app is the one that respects your time rather than trying to steal it.\n\nBuilding software that is designed to be closed is counterintuitive, but we think it is the only way to build trust in an age of digital noise.",
+  "cta": "You can see how this approach feels for yourself at HEADLINNE.com.",
+  "scheduled_time": "2026-12-09T18:00:00+05:30",
+  "kind": "product"
+}

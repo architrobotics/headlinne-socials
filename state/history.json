@@ -1,23 +1,5 @@
 {
   "days": {
-    "2026-11-28": {
-      "story_urls": [
-        "https://www.dw.com/en/canada-supreme-court-largely-upholds-quebec-secularism-bill/a-80082571?maca=en-rss-en-world-4025-rdf",
-        "https://www.theguardian.com/technology/2026/nov/27/openai-countersues-apple-trade-secrets",
-        "https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433"
-      ],
-      "story_titles": [
-        "Canada: Supreme Court largely upholds Quebec secularism bill"
-      ],
-      "post_texts": [
-        "OpenAI countersues Apple for allegedly stealing trade secrets\n\nWho wins this legal war?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #OpenAI",
-        "Microsoft has identified state-backed hackers using the ARTEX AI tool for cyberattacks.\n\nThe report highlights an 'agentic offensive framework' that allows attackers to scale their efforts. By automating familiar techniques, these groups can find and exploit vulnerabilities much faster than before.\n\nDo you think AI tools make cyber defense harder or easier for companies?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#TechNews #Tech #AI #cybersecurity",
-        "Today's top stories in brief\n\u2022 Canada's top court upheld a Quebec law banning religious symbols\n\u2022 Teachers and civil rights groups say the law violates their rights\n\u2022 OpenAI is suing Apple over alleged trade secret theft HEADLINNE.com #Canada #TechNews",
-        "Your quick morning finance update.\n\u2022 Norse Atlantic Airways filed for bankruptcy due to rising fuel costs\n\u2022 Unions fear 1.4 million UK workers could lose zero-hours protections\n\u2022 Centrica is pushing for urgent talks to save a major gas facility HEADLINNE.com #Business #Finance",
-        "That is the default model for the internet. It relies on outrage, endless notifications, and the assumption that your attention is a resource to be mined. We wanted to build something different.\n\nAt Headlinne, our philosophy is simple. We believe news should be helpful, not overwhelming. We use AI not to feed you more content, but to filter out the noise. The goal is to give you exactly what you need to understand the world, and then let you get on with your day.\n\nTrue intelligence in a news app means respecting your time. It means surfacing the facts without the fluff. It means removing the incentives to click and replacing them with the incentives to learn. A smarter news experience isn't about knowing everything. It is about knowing what matters to you.",
-        "Quebec's Bill 21 has been a point of intense debate for years.\n\nThe law prohibits public servants in positions of authority from wearing religious symbols while on the job.\n\nNow, the Supreme Court has largely upheld the legislation. Supporters see this as a necessary step to maintain a secular state, while opponents argue it unfairly infringes on personal freedoms.\n\nThis ruling settles a significant legal chapter in Canadian constitutional law. It highlights the ongoing tension between provincial autonomy and federal human rights standards.\n\nHow do you think societies should balance secularism and religious expression?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Politics"
-      ]
-    },
     "2026-11-29": {
       "story_urls": [
         "https://www.france24.com/en/middle-east/20261128-netanyahu-says-he-is-willing-to-let-eisenkot-be-israel-s-first-pm-under-rotation-proposal",
@@ -187,6 +169,19 @@
         "Space just got a lot clearer.\n\u2022 NASA's Roman telescope just sent back its first seven images\n\u2022 The photos include a massive 10-gigapixel shot of the Milky Way\n\u2022 These shots prove the tech can spot planets outside our system HEADLINNE.com #Space #NASA",
         "Today's top global headlines.\n\u2022 Three teens are indicted for the fatal subway attack on a NY chef\n\u2022 The killing has sparked protests and grief in both NY and Beijing\n\u2022 Gadi Eisenkot claims a deal to replace Netanyahu as Israel's PM HEADLINNE.com #Geopolitics #News",
         "It is easy to get overwhelmed by the sheer volume of information online. As a student, I found that most news feeds were either cluttered with noise or buried behind paywalls. I wanted something different. I wanted a way to see the world clearly without spending hours scrolling through irrelevant headlines.\n\nThat frustration led to the first version of Headlinne. Building an app at that age taught me a hard lesson about technology. AI is only useful if it respects the user. It should not be about keeping you glued to a screen. It should be about giving you back your time so you can stay informed in minutes, not hours.\n\nWe focused on building a tool that learns what you care about and filters out the rest. It is not about guessing your interests based on a few clicks. It is about creating a clean, personalized feed that respects your attention span. The goal has always been to make news feel like a conversation rather than a chore."
+      ]
+    },
+    "2026-12-09": {
+      "story_urls": [
+        "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
+        "https://www.aljazeera.com/video/newsfeed/2026/12/8/jewish-student-disrupts-afd-vote-in-german-state-parliament?traffic_source=rss"
+      ],
+      "story_titles": [],
+      "post_texts": [
+        "World on borrowed time with AI safety, Microsoft warns\n\nWhat AI safety matters most?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#TechNews #AI #Tech #Microsoft",
+        "The president of the Jewish Students Union of Germany disrupted a vote in the Saxony-Anhalt state parliament.\n\nThis protest took place during the election process for the state premier. It underscores growing friction surrounding the AfD party in German politics.\n\nHow should political bodies handle protests during official voting sessions?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Germany",
+        "Most news articles are padded with fluff. We use AI to cut through the noise and give you the key facts in a few seconds. It is a much faster way to stay informed without reading every single word. HEADLINNE.com #News #Tech",
+        "When we started building the feed for Headlinne, we had a classic engineering debate. Should we optimize for time-on-app or for user satisfaction? Most algorithms chase time-on-app because it is easy to measure. It is also why you feel drained after doomscrolling for an hour.\n\nWe decided to take a different path. We engineered our feed to prioritize 'completion' over 'consumption.' Instead of feeding you an infinite stream of endless content, our AI is tuned to identify when you have caught up on the stories that actually matter to you. Once you have seen the key updates, the feed naturally tapers off.\n\nThis makes the backend logic much harder to manage. It requires more sophisticated filtering to distinguish between 'what you might click on' and 'what you actually need to know.' But we believe that the most valuable news app is the one that respects your time rather than trying to steal it.\n\nBuilding software that is designed to be closed is counterintuitive, but we think it is the only way to build trust in an age of digital noise."
       ]
     }
   }

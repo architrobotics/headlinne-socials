@@ -1,0 +1,305 @@
+{
+  "day": "2026-12-09",
+  "is_promo_day": true,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Promo",
+      "post": "Most news articles are padded with fluff. We use AI to cut through the noise and give you the key facts in a few seconds. It is a much faster way to stay informed without reading every single word. HEADLINNE.com #News #Tech",
+      "hashtags": [
+        "News",
+        "Tech"
+      ],
+      "scheduled_time": "2026-12-09T13:00:00+05:30",
+      "kind": "promo",
+      "lead": "Get the facts without the fluff",
+      "items": [],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-09/x/x_1.png",
+      "story": null
+    }
+  ],
+  "linkedin": {
+    "title": "Most news apps are designed to keep you scrolling forever, but we built ours to help you stop.",
+    "body": "When we started building the feed for Headlinne, we had a classic engineering debate. Should we optimize for time-on-app or for user satisfaction? Most algorithms chase time-on-app because it is easy to measure. It is also why you feel drained after doomscrolling for an hour.\n\nWe decided to take a different path. We engineered our feed to prioritize 'completion' over 'consumption.' Instead of feeding you an infinite stream of endless content, our AI is tuned to identify when you have caught up on the stories that actually matter to you. Once you have seen the key updates, the feed naturally tapers off.\n\nThis makes the backend logic much harder to manage. It requires more sophisticated filtering to distinguish between 'what you might click on' and 'what you actually need to know.' But we believe that the most valuable news app is the one that respects your time rather than trying to steal it.\n\nBuilding software that is designed to be closed is counterintuitive, but we think it is the only way to build trust in an age of digital noise.",
+    "cta": "You can see how this approach feels for yourself at HEADLINNE.com.",
+    "scheduled_time": "2026-12-09T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Technology",
+      "title": "World on borrowed time with AI safety, Microsoft warns",
+      "hook": "World on borrowed time with AI safety, Microsoft warns",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "World on borrowed time with AI safety, Microsoft warns",
+          "detail": "",
+          "narration": "",
+          "seconds": 4.59,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {},
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": ""
+        },
+        {
+          "role": "hook",
+          "caption": "Three tech stories you need to know.",
+          "detail": "Microsoft issues a major warning.",
+          "narration": "Three tech updates this week. The last one is the most urgent.",
+          "seconds": 3.86,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "AI SAFETY WARNING",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Microsoft wants safer AI right now.",
+          "detail": "President Brad Smith spoke out.",
+          "narration": "Microsoft is sounding the alarm on artificial intelligence safety.",
+          "seconds": 3.5,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE MICROSOFT WARNING",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "press",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Don't wait for something catastrophic.",
+          "detail": "Safety must come before disasters happen.",
+          "narration": "Brad Smith says we cannot wait for a catastrophe to act.",
+          "seconds": 3.14,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "DON'T WAIT",
+          "pose": "present",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "hardhat",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "graphic",
+          "caption": "Build guardrails into the system.",
+          "detail": "Safety is not an afterthought.",
+          "narration": "We need to build guardrails into the technology itself.",
+          "seconds": 3.14,
+          "graphic": "flow",
+          "data": {
+            "steps": [
+              "Build tech",
+              "Add safety",
+              "Prevent harm"
+            ]
+          },
+          "image_url": null,
+          "chapter": "THE SAFETY PATH",
+          "pose": "jump",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "lab",
+            "hat": "hardhat",
+            "pose": "think"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Four independent sources confirm this.",
+          "detail": "Experts are watching closely.",
+          "narration": "Top news outlets agree. This is a critical point for the industry.",
+          "seconds": 3.14,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WIDESPREAD CONCERN",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "none",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "We are on borrowed time.",
+          "detail": "Action is required sooner rather than later.",
+          "narration": "Microsoft warns we are on borrowed time.",
+          "seconds": 3.14,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "TIME IS SHORT",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "none",
+            "pose": "alarm"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "URGENT",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Stay informed at Headlinne dot com.",
+          "detail": "Your daily news, simplified.",
+          "narration": "Keep up with AI news at Headlinne dot com.",
+          "seconds": 3.5,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "GET THE FULL STORY",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "none",
+            "pose": "deliver"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "World on borrowed time with AI safety, Microsoft warns\n\nWhat AI safety matters most?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#TechNews #AI #Tech #Microsoft",
+      "hashtags": [
+        "TechNews",
+        "AI",
+        "Tech",
+        "Microsoft",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-09T09:30:00+05:30",
+      "first_comment": "#Headlinne",
+      "sources": "BBC Technology · The Verge",
+      "story_url": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
+      "dateline": "WED 9 DEC",
+      "story": null,
+      "duration_seconds": 28.0,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-09/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-09/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": false
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Geopolitics",
+    "headline": "Protest interrupts German parliament vote",
+    "standfirst": "A student leader confronted a controversial vote in Saxony-Anhalt.",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "The head of the Jewish Students Union of Germany disrupted a vote for the state premier."
+      },
+      {
+        "label": "How we got here",
+        "text": "The session was held in the state parliament of Saxony-Anhalt."
+      },
+      {
+        "label": "Why it matters",
+        "text": "It highlights rising political tension and protest against the AfD party."
+      },
+      {
+        "label": "What to watch",
+        "text": "Future parliamentary sessions for signs of further disruption or political fallout."
+      }
+    ],
+    "caption": "The president of the Jewish Students Union of Germany disrupted a vote in the Saxony-Anhalt state parliament.\n\nThis protest took place during the election process for the state premier. It underscores growing friction surrounding the AfD party in German politics.\n\nHow should political bodies handle protests during official voting sessions?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Germany",
+    "hashtags": [
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "Germany",
+      "GermanPolitics",
+      "SaxonyAnhalt",
+      "AfD",
+      "StudentProtest",
+      "Parliament",
+      "News",
+      "EuropeanNews",
+      "CurrentEvents",
+      "JewishStudentsUnion",
+      "Democracy",
+      "NewsExplained",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-09T21:30:00+05:30",
+    "first_comment": "#GermanPolitics #SaxonyAnhalt #AfD #StudentProtest #Parliament #News #EuropeanNews #CurrentEvents #JewishStudentsUnion #Democracy #NewsExplained #Headlinne",
+    "sources": "Al Jazeera · France 24 · Guardian World",
+    "story_url": "https://www.aljazeera.com/video/newsfeed/2026/12/8/jewish-student-disrupts-afd-vote-in-german-state-parliament?traffic_source=rss",
+    "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1796761205.jpg?resize=1620%2C1080&amp;quality=80",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-09/story_card/story_card.png",
+    "story": null
+  }
+}
