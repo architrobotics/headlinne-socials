@@ -1,0 +1,231 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Technology",
+    "title": "The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia",
+    "hook": "The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia",
+        "detail": "",
+        "narration": "",
+        "seconds": 5.6,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "A hidden trade war is changing your tech future.",
+        "detail": "Global supply chains are shifting fast.",
+        "narration": "This tech fight might change how your next phone works.",
+        "seconds": 3.8,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE REAL CHIP WAR",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Markets are obsessed with big AI players.",
+        "detail": "Headlines focus on market value.",
+        "narration": "Everyone is watching Nvidia and stock prices soar.",
+        "seconds": 3.2,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE NVIDIA SPECTACLE",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "High-end tech is leaking past trade borders.",
+        "detail": "Illegal shipments are frustrating US officials.",
+        "narration": "Washington is angry that advanced AI chips are reaching China.",
+        "seconds": 3.2,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE SMUGGLING PROBLEM",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "maproom",
+          "hat": "cap",
+          "pose": "alarm"
+        },
+        "stat": {},
+        "fact": "CHIPS SMUGGLED TO CHINA",
+        "stamp": "LEAKED",
+        "stamp_tone": "bad"
+      },
+      {
+        "role": "graphic",
+        "caption": "We missed the point of the ban.",
+        "detail": "The real debate is being lost.",
+        "narration": "But we are ignoring the bigger question here.",
+        "seconds": 3.2,
+        "graphic": "split",
+        "data": {
+          "left_title": "THE DRAMA",
+          "left_text": "Focusing on smuggling and company stock prices.",
+          "right_title": "THE REALITY",
+          "right_text": "Why keeping this technology out even matters."
+        },
+        "image_url": null,
+        "chapter": "THE MISSING DEBATE",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Does a total block help or hinder us?",
+        "detail": "The strategy needs more scrutiny.",
+        "narration": "Is stopping these chips actually good for the long run?",
+        "seconds": 3.5,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "This is a long game for global tech.",
+        "detail": "Policy decisions have lasting impacts.",
+        "narration": "The chip war is about future power, not just today.",
+        "seconds": 3.5,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "US blocks chips",
+            "China seeks workarounds",
+            "Future tech gaps widen"
+          ]
+        },
+        "image_url": null,
+        "chapter": "THE BIGGER PICTURE",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "nod"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Read the full report at Headlinne dot com.",
+        "detail": "We break down the complex news.",
+        "narration": "Get the full story on Headlinne dot com.",
+        "seconds": 3.5,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "press",
+          "pose": "bounce"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia\n\nIs the chip war working?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#TechNews #AI #Tech #ChipWar",
+    "hashtags": [
+      "TechNews",
+      "AI",
+      "Tech",
+      "ChipWar",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-11T09:30:00+05:30",
+    "first_comment": "#Headlinne",
+    "sources": "Wired · BBC Business · France 24",
+    "story_url": "https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/",
+    "dateline": "FRI 11 DEC",
+    "story": null,
+    "duration_seconds": 29.5,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-11/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-11/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
