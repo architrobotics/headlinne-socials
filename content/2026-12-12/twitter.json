@@ -1,0 +1,106 @@
+[
+  {
+    "category": "Geopolitics",
+    "post": "A brutal day of attacks in Ukraine.\n• Russian strikes hit buses in Zaporizhzhia, killing at least 25\n• A car bombing in Kyiv killed four, including senior military staff\n• President Zelensky condemned the attacks as insane and savage HEADLINNE.com #Ukraine #Geopolitics",
+    "hashtags": [
+      "Ukraine",
+      "Geopolitics"
+    ],
+    "scheduled_time": "2026-12-12T13:00:00+05:30",
+    "kind": "news",
+    "lead": "A brutal day of attacks in Ukraine.",
+    "items": [
+      "Russian strikes hit buses in Zaporizhzhia, killing at least 25",
+      "A car bombing in Kyiv killed four, including senior military staff",
+      "President Zelensky condemned the attacks as insane and savage"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-12/x/x_1.png",
+    "story": {
+      "title": "Zelensky condemns 'insane' Russian strike on bus as attacks kill 29 in Ukraine",
+      "summary": "At least 25 are killed in strikes on buses in one city, after three senior Ukrainian military figures die in a car explosion in Kyiv",
+      "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+      "category": "Geopolitics",
+      "source": "BBC World",
+      "tier": 1.4,
+      "published_iso": "2026-12-11T22:21:56+00:00",
+      "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f7e4/live/56e2c9a0-f578-11f1-bfbb-f7af3aca34ba.jpg",
+      "corroborating_sources": [
+        "Al Jazeera",
+        "France 24",
+        "Guardian World"
+      ],
+      "score": 13.473,
+      "verified": true,
+      "sensitive": true,
+      "agreement": {
+        "reported": 4,
+        "agree": 1,
+        "conflict": 3,
+        "claim": "29",
+        "claim_unit": "reported",
+        "outlets": [
+          "BBC World",
+          "France 24",
+          "Guardian World",
+          "Al Jazeera"
+        ],
+        "conflicts": [
+          {
+            "outlet": "France 24",
+            "value": "25"
+          },
+          {
+            "outlet": "Guardian World",
+            "value": "20"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "value": "20"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "category": "Finance",
+    "post": "Today's top finance updates.\n• UK growth flatlined in October as energy costs hit consumers\n• The Chancellor is pressuring fuel retailers to cut pump prices\n• October economic data missed expectations despite recent gains HEADLINNE.com #UKEconomy #Finance",
+    "hashtags": [
+      "UKEconomy",
+      "Finance"
+    ],
+    "scheduled_time": "2026-12-12T17:00:00+05:30",
+    "kind": "news",
+    "lead": "Today's top finance updates.",
+    "items": [
+      "UK growth flatlined in October as energy costs hit consumers",
+      "The Chancellor is pressuring fuel retailers to cut pump prices",
+      "October economic data missed expectations despite recent gains"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-12/x/x_2.png",
+    "story": {
+      "title": "UK economy stalled in October as consumers faced higher energy costs",
+      "summary": "ONS figures show Britain’s GDP remained flat after modest increase in previous month Britain’s economy unexpectedly stalled in October despite a boom in AI-related activity, as households come under pressure amid the fallout from the war in the Middle East. Figures from the Office for National Statistics (ONS) showed monthly growth in gross domestic product (GDP) slowed from 0.2% in September to 0% in that month, falling short of City economists’ forecasts for growth of 0.1%. Continue reading...",
+      "url": "https://www.theguardian.com/business/2026/dec/11/uk-economy-stalled-october-higher-energy-costs",
+      "category": "Finance",
+      "source": "Guardian Business",
+      "tier": 1.1,
+      "published_iso": "2026-12-11T07:01:21+00:00",
+      "image_url": "https://i.guim.co.uk/img/media/6d7fabdc1e534f27e695f1c3721f1889a11237a6/818_0_2710_2169/master/2710.jpg?width=700&quality=85&auto=format&fit=max&s=3722ab445af34cc035044ea0ce14796c",
+      "corroborating_sources": [],
+      "score": 12.042,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "0.20 %",
+        "claim_unit": "%",
+        "outlets": [
+          "Guardian Business"
+        ],
+        "conflicts": []
+      }
+    }
+  }
+]

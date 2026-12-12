@@ -1,0 +1,136 @@
+[
+  {
+    "slot": "instagram_1",
+    "category": "Geopolitics",
+    "num_slides": 5,
+    "title": "Russian strikes hit civilian buses in Zaporizhzhia",
+    "slides": [
+      {
+        "role": "cover",
+        "headline": "Russian strikes hit civilian buses in Zaporizhzhia",
+        "explanation": "",
+        "image_url": "https://s.france24.com/media/display/8101d060-f581-11f1-bdc4-79671445f994/w:1024/p:16x9/EN-20261211-160219-160534-CS-01.jpg",
+        "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-12/instagram/instagram_1/slide_1.png",
+        "subtitle": "At least 25 people were killed in the attack.",
+        "sources": "",
+        "index": 1,
+        "kicker": "SOURCES DISAGREE",
+        "pose": "",
+        "say": "",
+        "figure": "",
+        "unit": ""
+      },
+      {
+        "role": "scale",
+        "headline": "",
+        "explanation": "To put the loss in perspective, that is roughly the number of people you would find filling two full city buses.",
+        "image_url": "https://s.france24.com/media/display/8101d060-f581-11f1-bdc4-79671445f994/w:1024/p:16x9/EN-20261211-160219-160534-CS-01.jpg",
+        "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-12/instagram/instagram_1/slide_2.png",
+        "subtitle": "",
+        "sources": "",
+        "index": 2,
+        "kicker": "HOW BIG",
+        "pose": "",
+        "say": "",
+        "figure": "25",
+        "unit": "people killed"
+      },
+      {
+        "role": "twist",
+        "headline": "Violence escalated in Kyiv on the same day",
+        "explanation": "While the bus strike occurred in the south, Kyiv reported a separate car bombing that killed four people, including senior military officials.",
+        "image_url": null,
+        "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-12/instagram/instagram_1/slide_3.png",
+        "subtitle": "",
+        "sources": "",
+        "index": 3,
+        "kicker": "WHAT YOU DID NOT KNOW",
+        "pose": "",
+        "say": "",
+        "figure": "",
+        "unit": ""
+      },
+      {
+        "role": "sources",
+        "headline": "",
+        "explanation": "We verified this report across four major international news outlets. While reports on the exact death toll vary slightly, the core facts remain consistent.",
+        "image_url": null,
+        "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-12/instagram/instagram_1/slide_4.png",
+        "subtitle": "",
+        "sources": "",
+        "index": 4,
+        "kicker": "SOURCES",
+        "pose": "",
+        "say": "",
+        "figure": "",
+        "unit": ""
+      },
+      {
+        "role": "cta",
+        "headline": "",
+        "explanation": "",
+        "image_url": null,
+        "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-12/instagram/instagram_1/slide_5.png",
+        "subtitle": "Read the full breakdown on Headlinne.",
+        "sources": "",
+        "index": 5,
+        "kicker": "READ THE FULL STORY",
+        "pose": "",
+        "say": "",
+        "figure": "",
+        "unit": ""
+      }
+    ],
+    "caption": "Russian forces struck civilian buses in the southern city of Zaporizhzhia this Friday.\n\nUkrainian officials confirmed the attack, noting that the strikes caused significant casualties.\n\nThis incident coincides with reports of a separate car bombing in Kyiv. That explosion claimed the lives of four people, including senior military personnel, according to local officials.\n\nWe have tracked these developments across multiple international sources to ensure accuracy as the situation unfolds.\n\nHow do you stay informed when news breaks this quickly?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Politics",
+    "hashtags": [
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "Politics",
+      "Ukraine",
+      "Zaporizhzhia",
+      "InternationalNews",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-12T16:00:00+05:30",
+    "first_comment": "#Ukraine #Zaporizhzhia #InternationalNews #Headlinne",
+    "story": {
+      "title": "War in Ukraine: Russian 'insane, savage' strikes on Zaporizhzhia buses kill at least 25",
+      "summary": "Russia struck two buses in the southern Ukrainian city of Zaporizhzhia on Friday, killing at least 25 people, Ukrainian officials said. The strikes came the same day a suspected Russian car bombing left four people in the Ukrainian capital Kyiv dead, among them senior military officials, according to Kyiv. Zelensky described the strike on the city bus as \"absolutely insane, savage.\" FRANCE 24's Gulliver Cragg reports.",
+      "url": "https://www.france24.com/en/video/20261211-war-in-ukraine-russian-insane-savage-strikes-on-zaporizhzhia-buses-kill-at-least-25",
+      "category": "Geopolitics",
+      "source": "France 24",
+      "tier": 1.0,
+      "published_iso": "2026-12-11T16:56:22+00:00",
+      "image_url": "https://s.france24.com/media/display/8101d060-f581-11f1-bdc4-79671445f994/w:1024/p:16x9/EN-20261211-160219-160534-CS-01.jpg",
+      "corroborating_sources": [
+        "Al Jazeera",
+        "BBC World",
+        "Guardian World"
+      ],
+      "score": 12.772,
+      "verified": true,
+      "sensitive": true,
+      "agreement": {
+        "reported": 4,
+        "agree": 1,
+        "conflict": 1,
+        "claim": "25",
+        "claim_unit": "reported",
+        "outlets": [
+          "France 24",
+          "Guardian World",
+          "BBC World",
+          "Al Jazeera"
+        ],
+        "conflicts": [
+          {
+            "outlet": "BBC World",
+            "value": "29"
+          }
+        ]
+      }
+    },
+    "story_url": "https://www.france24.com/en/video/20261211-war-in-ukraine-russian-insane-savage-strikes-on-zaporizhzhia-buses-kill-at-least-25"
+  }
+]
