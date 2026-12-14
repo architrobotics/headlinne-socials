@@ -1,0 +1,97 @@
+[
+  {
+    "category": "Tech",
+    "post": "Today's tech news in a nutshell.\n• Playing games like Tetris can actually distract AI cyberattacks\n• Researchers found video games can derail malicious AI agents\n• A bad update just took down Azure storage and other services HEADLINNE.com #TechNews #AI",
+    "hashtags": [
+      "TechNews",
+      "AI"
+    ],
+    "scheduled_time": "2026-12-14T13:00:00+05:30",
+    "kind": "news",
+    "lead": "Today's tech news in a nutshell.",
+    "items": [
+      "Playing games like Tetris can actually distract AI cyberattacks",
+      "Researchers found video games can derail malicious AI agents",
+      "A bad update just took down Azure storage and other services"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-14/x/x_1.png",
+    "story": {
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "summary": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in their way, in the form of games modeled on Tetris, Space Invaders, Breakout, [&#8230;]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "category": "Technology",
+      "source": "The Verge",
+      "tier": 1.1,
+      "published_iso": "2026-12-12T19:13:02+00:00",
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+      "corroborating_sources": [],
+      "score": 6.493,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "8,230",
+        "claim_unit": "reported",
+        "outlets": [
+          "The Verge"
+        ],
+        "conflicts": []
+      }
+    }
+  },
+  {
+    "category": "Geopolitics",
+    "post": "Today's top global stories.\n• Serbia begins three days of mourning after 14 die in a factory blast\n• New Israeli PM Gadi Eisenkot will meet Trump to discuss Iran and Gaza HEADLINNE.com #Geopolitics #News",
+    "hashtags": [
+      "Geopolitics",
+      "News"
+    ],
+    "scheduled_time": "2026-12-14T17:00:00+05:30",
+    "kind": "news",
+    "lead": "Today's top global stories.",
+    "items": [
+      "Serbia begins three days of mourning after 14 die in a factory blast",
+      "New Israeli PM Gadi Eisenkot will meet Trump to discuss Iran and Gaza"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-14/x/x_2.png",
+    "story": {
+      "title": "Serbia: Death toll from factory blast rises to 13",
+      "summary": "Three days of national mourning begin in Serbia this Sunday following massive explosions at an explosives factory near Belgrade, which have killed more than a dozen people and injured nearly 1,800. Two more bodies were recovered from the rubble this morning, as rescue operations continue and authorities warn of the risk of further detonations. A state of emergency remains in place, with thousands evacuated from the residential area surrounding the factory. Some residents have returned to assess the damage, but have been warned that it is still unsafe to go back. The cause of the blasts remains",
+      "url": "https://www.france24.com/en/serbia-death-toll-from-factory-blast-rises-to-13",
+      "category": "Geopolitics",
+      "source": "France 24",
+      "tier": 1.0,
+      "published_iso": "2026-12-13T13:43:09+00:00",
+      "image_url": "https://s.france24.com/media/display/67bc69b4-f6f1-11f1-97ca-af8654021c81/w:1024/p:16x9/EN-20261213-130137-130336-CS.jpg",
+      "corroborating_sources": [
+        "Al Jazeera",
+        "Guardian World",
+        "Sky World"
+      ],
+      "score": 11.623,
+      "verified": true,
+      "sensitive": true,
+      "agreement": {
+        "reported": 4,
+        "agree": 1,
+        "conflict": 1,
+        "claim": "13",
+        "claim_unit": "reported",
+        "outlets": [
+          "France 24",
+          "Guardian World",
+          "Sky World",
+          "Al Jazeera"
+        ],
+        "conflicts": [
+          {
+            "outlet": "Guardian World",
+            "value": "14"
+          }
+        ]
+      }
+    }
+  }
+]
