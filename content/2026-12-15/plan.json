@@ -1,0 +1,311 @@
+{
+  "day": "2026-12-15",
+  "is_promo_day": true,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Promo",
+      "post": "The best news apps don't just show you headlines. They learn what you actually find interesting. When your feed adapts to your reading habits, you stop scrolling past noise and start finding stories that really matter to you. HEADLINNE.com #News #Tech",
+      "hashtags": [
+        "News",
+        "Tech"
+      ],
+      "scheduled_time": "2026-12-15T13:00:00+05:30",
+      "kind": "promo",
+      "lead": "A news feed that learns your taste",
+      "items": [],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-15/x/x_1.png",
+      "story": null
+    }
+  ],
+  "linkedin": {
+    "title": "Most news feeds are designed to keep you scrolling, not to keep you informed.",
+    "body": "We have all been there. You open an app to catch up on the world, and two hours later, you are still scrolling through outrage, recycled takes, and content designed solely to grab your attention. It is exhausting. Most algorithms optimize for engagement, which usually means prioritizing things that make us angry or anxious.\n\nBut what if we flipped the model? Real personalization shouldn't mean showing you more of what you already like. It should mean giving you exactly what you need to understand the world, without the fluff. We believe AI can act as a filter, not a megaphone. It can cut through the noise and deliver high-quality, relevant information that respects your time instead of stealing it.\n\nTrue personalization is about relevance and clarity. It is about helping you form your own opinions rather than telling you what to think. We are building a way to stay informed that feels like a conversation with a smart editor, not a fight with an algorithm.",
+    "cta": "You can see how we are rethinking the daily news feed at HEADLINNE.com.",
+    "scheduled_time": "2026-12-15T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Geopolitics",
+      "title": "BP inks $3.6 billion deal to exit North Sea production",
+      "hook": "BP inks $3.6 billion deal to exit North Sea production",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "BP inks $3.6 billion deal to exit North Sea production",
+          "detail": "",
+          "narration": "",
+          "seconds": 4.1,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {},
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": ""
+        },
+        {
+          "role": "hook",
+          "caption": "Why would a company walk away from where it began?",
+          "detail": "BP is making a major change.",
+          "narration": "Why would a company walk away from where it began?",
+          "seconds": 4.1,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "BP QUITS THE NORTH SEA",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "harbour",
+            "hat": "press",
+            "pose": "think"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "BP is selling its North Sea business to Serica Energy.",
+          "detail": "A deal worth billions.",
+          "narration": "BP is selling its North Sea business to Serica Energy.",
+          "seconds": 4.1,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE BIG SALE",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "press",
+            "pose": "deliver"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "The deal is worth up to 3.6 billion dollars.",
+          "detail": "A massive shift for the energy giant.",
+          "narration": "The deal is worth up to 3.6 billion dollars.",
+          "seconds": 3.8,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE BIG SALE",
+          "pose": "present",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {
+            "value": "$3.6 billion",
+            "label": "sale price"
+          },
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "This marks the end of BP operating in UK waters.",
+          "detail": "A historic move for the company.",
+          "narration": "This marks the end of BP operating in UK waters.",
+          "seconds": 4.1,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "A HISTORIC EXIT",
+          "pose": "jump",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "harbour",
+            "hat": "press",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "BP EXITING UK WATERS",
+          "stamp": "QUITS",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "graphic",
+          "caption": "BP actually started offshore development in the 1960s.",
+          "detail": "Decades of work are coming to a close.",
+          "narration": "BP actually started offshore development here in the 1960s.",
+          "seconds": 3.5,
+          "graphic": "timeline",
+          "data": {
+            "stops": [
+              "1960s",
+              "Development",
+              "Today"
+            ],
+            "note": "BP's time in the North Sea"
+          },
+          "image_url": null,
+          "chapter": "A HISTORIC EXIT",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "harbour",
+            "hat": "press",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "It is a complete exit from its home territory.",
+          "detail": "The strategy is shifting.",
+          "narration": "It is a complete exit from its home territory.",
+          "seconds": 3.8,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHY IT MATTERS",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "press",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Get the full story and more at Headlinne.com.",
+          "detail": "Stay informed on the latest energy news.",
+          "narration": "Get the full story and more at Headlinne.com.",
+          "seconds": 3.5,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHY IT MATTERS",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "press",
+            "pose": "cheer"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "BP inks $3.6 billion deal to exit North Sea production\n\nWhy leave its home waters?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #BP",
+      "hashtags": [
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "BP",
+        "Energy",
+        "BusinessNews",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-15T09:30:00+05:30",
+      "first_comment": "#Energy #BusinessNews #Headlinne",
+      "sources": "France 24 · Guardian Business · Sky Business · BBC Business",
+      "story_url": "https://www.france24.com/en/tv-shows/business/20261214-bp-inks-3-6-billion-deal-to-exit-north-sea-production",
+      "dateline": "TUE 15 DEC",
+      "story": null,
+      "duration_seconds": 31.0,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-15/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-15/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": false
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Technology",
+    "headline": "UK Fusion Lab Cuts Microsoft Ties Following Cyberattack",
+    "standfirst": "Britain's national nuclear fusion agency is isolating its systems after a security breach.",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "The UK's national fusion lab stopped using Microsoft services after suffering a cyberattack."
+      },
+      {
+        "label": "How we got here",
+        "text": "The agency identified the incident and moved to disconnect the affected services."
+      },
+      {
+        "label": "Why it matters",
+        "text": "Fusion research is sensitive work. While the lab claims the breach is contained, risks remain."
+      },
+      {
+        "label": "What to watch",
+        "text": "Officials are still investigating. The full extent of what data was accessed is currently unknown."
+      }
+    ],
+    "caption": "The UK national fusion lab is cutting off Microsoft services after a cyberattack.\n\nThe agency says the incident is contained, but the full scope of the breach is still unclear. This move highlights the ongoing security challenges facing major research institutions.\n\nHow concerned are you about the security of critical research facilities?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#TechNews #Tech #AI #UK",
+    "hashtags": [
+      "TechNews",
+      "Tech",
+      "AI",
+      "UK",
+      "NuclearFusion",
+      "CyberSecurity",
+      "Microsoft",
+      "DataBreach",
+      "FusionEnergy",
+      "ScienceNews",
+      "InformationSecurity",
+      "UKTech",
+      "CyberAttack",
+      "TechUpdates",
+      "NewsExplained",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-15T21:30:00+05:30",
+    "first_comment": "#NuclearFusion #CyberSecurity #Microsoft #DataBreach #FusionEnergy #ScienceNews #InformationSecurity #UKTech #CyberAttack #TechUpdates #NewsExplained #Headlinne",
+    "sources": "The Register",
+    "story_url": "https://www.theregister.com/cyber-crime/2026/12/14/uk-nuclear-fusion-agency-pulls-plug-on-microsoft-services-after-cyberattack/5316366",
+    "image_url": "https://image.theregister.com/?imageId=5316372&width=800",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-15/story_card/story_card.png",
+    "story": null
+  }
+}
