@@ -1,0 +1,307 @@
+{
+  "day": "2026-12-17",
+  "is_promo_day": true,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Promo",
+      "post": "Most news stories have a subtle slant. Our bias analysis tool highlights the framing of a piece so you can see the full picture. It is a simple way to stay informed without the noise. HEADLINNE.com #News #MediaLiteracy",
+      "hashtags": [
+        "News",
+        "MediaLiteracy"
+      ],
+      "scheduled_time": "2026-12-17T13:00:00+05:30",
+      "kind": "promo",
+      "lead": "Read Beyond the Bias",
+      "items": [],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-17/x/x_1.png",
+      "story": null
+    }
+  ],
+  "linkedin": {
+    "title": "I started building a news app when I was a teenager because I was tired of missing the stories that actually mattered.",
+    "body": "The problem with the news today is not that there is too much of it. The problem is that it is all filtered through algorithms designed to keep us angry or addicted. I wanted something different. I wanted a way to see what was happening in the world without the noise.\n\nBuilding Headlinne meant obsessing over how we consume information. Most apps treat news like entertainment. We decided to treat it like a tool. We use AI not to guess what you want to click on, but to help you understand the topics you care about most.\n\nIt has been a long road from that first prototype to where we are today. The goal remains the same. We are building a way to stay informed that respects your time and your intelligence. Technology should make the world clearer, not more confusing.",
+    "cta": "You can see how we are rethinking the news experience at HEADLINNE.com.",
+    "scheduled_time": "2026-12-17T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Geopolitics",
+      "title": "Google agrees to $1 billion children's privacy settlement over AI search",
+      "hook": "Google agrees to $1 billion children's privacy settlement over AI search",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "Google agrees to $1 billion children's privacy settlement over AI search",
+          "detail": "",
+          "narration": "",
+          "seconds": 4.4,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {},
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": ""
+        },
+        {
+          "role": "hook",
+          "caption": "Three things happened, the third one is the expensive one.",
+          "detail": "Google settles privacy case",
+          "narration": "Three things happened this week. The third one is the expensive one.",
+          "seconds": 4.1,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THREE TECH STORIES",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Google pays one billion dollars to settle privacy claims.",
+          "detail": "FTC announced the settlement Wednesday",
+          "narration": "Google just agreed to pay one billion dollars. It settles claims about kids' privacy.",
+          "seconds": 3.8,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "GOOGLE SETTLEMENT",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "courtroom",
+            "hat": "none",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "SETTLEMENT REACHED WITH FTC",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "graphic",
+          "caption": "The deal changes how schools use AI search tools.",
+          "detail": "New controls for AI features",
+          "narration": "The deal changes how schools use AI. Here is the shift.",
+          "seconds": 3.8,
+          "graphic": "flow",
+          "data": {
+            "steps": [
+              "Privacy concerns",
+              "FTC settlement",
+              "School control"
+            ]
+          },
+          "image_url": null,
+          "chapter": "HOW IT WORKS",
+          "pose": "present",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Schools and parents can choose to turn off AI features.",
+          "detail": "Schools can disable AI search",
+          "narration": "Schools can now disable AI features. Parents get a say too.",
+          "seconds": 4.1,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "PARENTS GET CONTROL",
+          "pose": "jump",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "none",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "APPROVED",
+          "stamp_tone": "good"
+        },
+        {
+          "role": "point",
+          "caption": "The FTC stepped in to protect children's privacy.",
+          "detail": "Federal regulators involved",
+          "narration": "The FTC stepped in to protect children. It is a major privacy win.",
+          "seconds": 3.5,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHY IT MATTERS",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "courtroom",
+            "hat": "press",
+            "pose": "think"
+          },
+          "stat": {},
+          "fact": "CHILDREN PRIVACY PROTECTED",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "This policy applies to schools worldwide, not just in America.",
+          "detail": "Global rollout for schools",
+          "narration": "Google says this applies to schools worldwide. Not just in the US.",
+          "seconds": 4.1,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "A GLOBAL CHOICE",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "maproom",
+            "hat": "none",
+            "pose": "scan"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Get the full story on headlinne.com.",
+          "detail": "More daily news updates",
+          "narration": "Get the full story on headlinne.com. Thanks for watching.",
+          "seconds": 2.9,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY UPDATED",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "none",
+            "pose": "deliver"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "Google agrees to $1 billion children's privacy settlement over AI search\n\nAre you concerned about AI?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Google",
+      "hashtags": [
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "Google",
+        "Privacy",
+        "AI",
+        "TechNews",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-17T09:30:00+05:30",
+      "first_comment": "#Privacy #AI #TechNews #Headlinne",
+      "sources": "France 24 · The Verge",
+      "story_url": "https://www.france24.com/en/technology/20261216-google-agrees-to-1-billion-children-s-privacy-settlement-over-ai-search",
+      "dateline": "THU 17 DEC",
+      "story": null,
+      "duration_seconds": 30.7,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-17/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-17/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": false
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Technology",
+    "headline": "Google to pay $1 billion over AI in schools",
+    "standfirst": "The tech giant is settling claims about pushing AI tools onto students.",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "Google agreed to a record $1 billion settlement regarding its AI tools in schools."
+      },
+      {
+        "label": "How we got here",
+        "text": "The company faced criticism for pushing AI software on children and educational systems."
+      },
+      {
+        "label": "Why it matters",
+        "text": "It marks a major shift in how tech companies must approach AI in sensitive environments."
+      },
+      {
+        "label": "What to watch",
+        "text": "Google will now let schools use its search engine even if they ban AI tools."
+      }
+    ],
+    "caption": "Google is paying a record one billion dollar settlement over its use of AI tools in schools.\n\nThis massive settlement comes alongside a major policy reversal from the tech giant. Google has confirmed that schools can now use its search engine without being forced to use its AI tools. This follows a previous announcement in November that had sparked significant controversy.\n\nShould AI tools be optional or banned entirely in classrooms?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#TechNews #Tech #AI #Google",
+    "hashtags": [
+      "TechNews",
+      "Tech",
+      "AI",
+      "Google",
+      "Education",
+      "Settlement",
+      "Schools",
+      "Privacy",
+      "BigTech",
+      "Students",
+      "Technology",
+      "DigitalSafety",
+      "ClassroomTech",
+      "NewsExplained",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-17T21:30:00+05:30",
+    "first_comment": "#Education #Settlement #Schools #Privacy #BigTech #Students #Technology #DigitalSafety #ClassroomTech #NewsExplained #Headlinne",
+    "sources": "BBC Technology",
+    "story_url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+    "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/8cef/live/ab2c5b50-f98a-11f1-9e3c-2364f11da34b.jpg",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-17/story_card/story_card.png",
+    "story": null
+  }
+}
