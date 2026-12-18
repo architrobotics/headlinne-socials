@@ -1,0 +1,229 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Technology",
+    "title": "TikTok fined $2 billion, largest yet under strict EU tech law",
+    "hook": "TikTok fined $2 billion, largest yet under strict EU tech law",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "TikTok fined $2 billion, largest yet under strict EU tech law",
+        "detail": "",
+        "narration": "",
+        "seconds": 4.99,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "Tech laws are having real consequences.",
+        "detail": "European regulators issued a massive penalty.",
+        "narration": "People think tech laws are suggestions. This fine shows they have real teeth.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "TIKTOK'S RECORD FINE",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {
+          "value": "$2 billion",
+          "label": "EU fine"
+        },
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "The largest fine under the law.",
+        "detail": "Reported by Wired and Ars Technica.",
+        "narration": "European regulators just hit TikTok with a two billion dollar penalty.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE BIGGEST FINE YET",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "LARGEST FINE UNDER EU TECH LAW",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "The Digital Services Act is active.",
+        "detail": "This law governs tech giants in Europe.",
+        "narration": "It is the largest penalty issued under the strict Digital Services Act.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE LEGAL BASIS",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "courtroom",
+          "hat": "press",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "The consequences of breaking the rules.",
+        "detail": "Rules apply to all major tech platforms.",
+        "narration": "The law forces platforms to protect users. If they fail, they pay up.",
+        "seconds": 3.29,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Platform rules",
+            "EU investigation",
+            "Heavy fine"
+          ]
+        },
+        "image_url": null,
+        "chapter": "THE IMPACT",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "courtroom",
+          "hat": "press",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "TikTok plans to challenge the decision.",
+        "detail": "The company will fight the penalty.",
+        "narration": "TikTok is not accepting this quietly. They plan to appeal the ruling.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "TIKTOK RESPONDS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "courtroom",
+          "hat": "none",
+          "pose": "shake"
+        },
+        "stat": {},
+        "fact": "APPEAL PLANNED BY TIKTOK",
+        "stamp": "APPEAL",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Regulators are setting a new standard.",
+        "detail": "The tech landscape is changing quickly.",
+        "narration": "This sets a new standard for how big tech companies operate in Europe.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "A NEW STANDARD",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Read the full story at Headlinne.",
+        "detail": "Keep up with the latest tech news.",
+        "narration": "Get the full story and more updates like this at headlinne.com.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "none",
+          "pose": "nod"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "TikTok fined $2 billion, largest yet under strict EU tech law\n\nWill the appeal succeed?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#TechNews #AI #Tech #TikTok",
+    "hashtags": [
+      "TechNews",
+      "AI",
+      "Tech",
+      "TikTok",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-18T09:30:00+05:30",
+    "first_comment": "#Headlinne",
+    "sources": "Ars Technica · Wired",
+    "story_url": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
+    "dateline": "FRI 18 DEC",
+    "story": null,
+    "duration_seconds": 28.03,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-18/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-18/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
