@@ -1,0 +1,505 @@
+{
+  "day": "2026-12-20",
+  "is_promo_day": false,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Geopolitics",
+      "post": "Today's top global stories.\n• French police fired tear gas as anti-government protests spread\n• Authorities banned Paris marches to curb pre-holiday unrest\n• The US may deport Somali refugees, citing terror threats HEADLINNE.com #France #Somalia",
+      "hashtags": [
+        "France",
+        "Somalia"
+      ],
+      "scheduled_time": "2026-12-20T13:00:00+05:30",
+      "kind": "news",
+      "lead": "Today's top global stories.",
+      "items": [
+        "French police fired tear gas as anti-government protests spread",
+        "Authorities banned Paris marches to curb pre-holiday unrest",
+        "The US may deport Somali refugees, citing terror threats"
+      ],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/x/x_1.png",
+      "story": {
+        "title": "Police fire tear gas as anti-government protests sweep France",
+        "summary": "Police fired tear gas and arrested hundreds as anti-government protests swept across France.",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france?traffic_source=rss",
+        "category": "Geopolitics",
+        "source": "Al Jazeera",
+        "tier": 1.1,
+        "published_iso": "2026-12-19T21:53:46+00:00",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1797717216.jpg?resize=1620%2C1080&amp;quality=80",
+        "corroborating_sources": [],
+        "score": 12.686,
+        "verified": false,
+        "sensitive": false,
+        "agreement": {
+          "reported": 1,
+          "agree": 1,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "Al Jazeera"
+          ],
+          "conflicts": []
+        }
+      }
+    },
+    {
+      "category": "Finance",
+      "post": "Today's top business headlines.\n• Anti-government protests across France disrupt the Christmas rush\n• Chile regulators want a 30-day halt at an Anglo American copper mine\n• The Guggenheim NYC cuts 14 percent of staff after its Abu Dhabi launch HEADLINNE.com #BusinessNews #Economy",
+      "hashtags": [
+        "BusinessNews",
+        "Economy"
+      ],
+      "scheduled_time": "2026-12-20T17:00:00+05:30",
+      "kind": "news",
+      "lead": "Today's top business headlines.",
+      "items": [
+        "Anti-government protests across France disrupt the Christmas rush",
+        "Chile regulators want a 30-day halt at an Anglo American copper mine",
+        "The Guggenheim NYC cuts 14 percent of staff after its Abu Dhabi launch"
+      ],
+      "image_file": null,
+      "story": {
+        "title": "Police arrest hundreds as anti-government protests erupt across France amid Christmas rush",
+        "summary": "",
+        "url": "https://www.investing.com/news/stock-market-news/french-cities-ramp-updefences-on-concern-new-unrest-could-disrupt-christmas-shopping-5096454",
+        "category": "Finance",
+        "source": "Investing.com",
+        "tier": 0.8,
+        "published_iso": "2026-12-19T19:30:22+00:00",
+        "image_url": "https://content-media.investing.com/trkd-images/LYNXMPEMBI08J_L.jpg",
+        "corroborating_sources": [],
+        "score": 12.154,
+        "verified": false,
+        "sensitive": false,
+        "agreement": {
+          "reported": 1,
+          "agree": 1,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "Investing.com"
+          ],
+          "conflicts": []
+        }
+      }
+    }
+  ],
+  "linkedin": {
+    "title": "Most people feel overwhelmed by the news because they are reading the wrong things.",
+    "body": "It feels like we are drowning in information but starving for actual insight. The problem is not that there is too much news. The problem is that the news we see is designed for everyone, which means it is often relevant to no one.\n\nWhen you consume a generic feed, you spend half your time scrolling past topics that do not matter to your work, your interests, or your life. You end up exhausted rather than informed. True awareness does not come from reading more headlines. It comes from reading the right ones.\n\nPersonalization is not about building an echo chamber. It is about filtering out the noise so you can focus on the signals that actually impact your world. When an AI handles the heavy lifting of sorting through thousands of stories, you get back the time to actually understand what you are reading.\n\nStaying informed should feel like a competitive advantage, not a chore.",
+    "cta": "See how we are changing the way people read at HEADLINNE.com.",
+    "scheduled_time": "2026-12-20T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [
+    {
+      "slot": "instagram_1",
+      "category": "Geopolitics",
+      "num_slides": 5,
+      "title": "US considers deporting thousands of Somali refugees",
+      "slides": [
+        {
+          "role": "cover",
+          "headline": "US considers deporting thousands of Somali refugees",
+          "explanation": "",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d5f1/live/c31d2760-fb71-11f1-ac4f-8f30bb2726a5.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/instagram/instagram_1/slide_1.png",
+          "subtitle": "State Department cites a persistent terrorist threat",
+          "sources": "",
+          "index": 1,
+          "kicker": "GEOPOLITICS",
+          "pose": "alert",
+          "say": "This is a serious development.",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "scale",
+          "headline": "",
+          "explanation": "To put it in perspective, this number is large enough to fill a major sports stadium. It represents a significant shift in US policy.",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d5f1/live/c31d2760-fb71-11f1-ac4f-8f30bb2726a5.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/instagram/instagram_1/slide_2.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 2,
+          "kicker": "THE SCALE",
+          "pose": "",
+          "say": "",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "twist",
+          "headline": "The government claims a specific security risk",
+          "explanation": "Officials are not just citing general policy changes. They are pointing to a persistent terrorist threat as the primary justification for these potential deportations.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/instagram/instagram_1/slide_3.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 3,
+          "kicker": "WHAT YOU DID NOT KNOW",
+          "pose": "puzzled",
+          "say": "The reasons are specific.",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "sources",
+          "headline": "",
+          "explanation": "We verified this across BBC World, France 24, and the Guardian. When three major international outlets align on a story like this, it signals a major policy shift.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/instagram/instagram_1/slide_4.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 4,
+          "kicker": "SOURCES",
+          "pose": "verified",
+          "say": "3 of 3 agree",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "cta",
+          "headline": "",
+          "explanation": "",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/instagram/instagram_1/slide_5.png",
+          "subtitle": "Read the full breakdown on Headlinne.",
+          "sources": "",
+          "index": 5,
+          "kicker": "READ THE FULL STORY",
+          "pose": "carry",
+          "say": "Come and read it.",
+          "figure": "",
+          "unit": ""
+        }
+      ],
+      "caption": "The US State Department is signaling a major change in how it handles Somali refugees currently in the country.\n\nThousands of people could face deportation based on new assessments from US officials.\n\nThe government claims that Somali refugees now pose a persistent terrorist threat. This is a significant escalation that affects thousands of individuals and families who had sought safety in the US.\n\nWe are tracking how this policy develops and what it means for those impacted. How do you think this will change international refugee relations?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Politics",
+      "hashtags": [
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "Politics",
+        "Somalia",
+        "USNews",
+        "Refugees",
+        "ForeignPolicy",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-20T16:00:00+05:30",
+      "first_comment": "#Somalia #USNews #Refugees #ForeignPolicy #Headlinne",
+      "story": {
+        "title": "US says thousands of Somali refugees could be deported",
+        "summary": "The State Department claims Somali refugees present a \"persistent terrorist threat\" to the US.",
+        "url": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss",
+        "category": "Geopolitics",
+        "source": "BBC World",
+        "tier": 1.4,
+        "published_iso": "2026-12-19T07:27:23+00:00",
+        "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/d5f1/live/c31d2760-fb71-11f1-ac4f-8f30bb2726a5.jpg",
+        "corroborating_sources": [
+          "France 24",
+          "Guardian World"
+        ],
+        "score": 12.257,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 3,
+          "agree": 3,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "BBC World",
+            "Guardian World",
+            "France 24"
+          ],
+          "conflicts": []
+        }
+      },
+      "story_url": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss"
+    }
+  ],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Geopolitics",
+      "title": "Police fire tear gas as anti-government protests sweep France",
+      "hook": "Police fire tear gas as anti-government protests sweep France",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "Police fire tear gas as anti-government protests sweep France",
+          "detail": "",
+          "narration": "",
+          "seconds": 4.31,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {},
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": ""
+        },
+        {
+          "role": "hook",
+          "caption": "Hundreds arrested as protests sweep across France.",
+          "detail": "Police response turns physical in major cities.",
+          "narration": "That is enough people to pack a local high school gym. Hundreds are under arrest after protests hit France.",
+          "seconds": 3.63,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "FRANCE IN TURMOIL",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "street",
+            "hat": "cap",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Demonstrators oppose recent government decisions.",
+          "detail": "Streets filled with protesters and police.",
+          "narration": "Anti-government crowds are taking to the streets. Tensions are running high across the country today.",
+          "seconds": 2.95,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "FRANCE IN TURMOIL",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "street",
+            "hat": "cap",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "graphic",
+          "caption": "The clash happened fast in city centers.",
+          "detail": "Authorities moved to break up the gatherings.",
+          "narration": "The situation escalated quickly. Crowds gathered, police moved in, and tear gas was fired.",
+          "seconds": 3.63,
+          "graphic": "flow",
+          "data": {
+            "steps": [
+              "Crowds gather",
+              "Police deploy",
+              "Tear gas fired"
+            ]
+          },
+          "image_url": null,
+          "chapter": "HOW IT ESCALATED",
+          "pose": "present",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "street",
+            "hat": "cap",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Hundreds taken into custody by authorities.",
+          "detail": "Reports confirm police used tear gas.",
+          "narration": "Police confirmed hundreds of arrests. It is a sign of how intense these demonstrations have become.",
+          "seconds": 3.29,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "HUNDREDS ARRESTED",
+          "pose": "jump",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "scene": {
+            "set": "street",
+            "hat": "cap",
+            "pose": "alarm"
+          },
+          "stat": {},
+          "fact": "POLICE USE TEAR GAS",
+          "stamp": "ARRESTS",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Public anger is visible on the streets.",
+          "detail": "Protesters continue to voice their concerns.",
+          "narration": "Smoke filled the air in several cities. The government faces growing anger from people on the ground.",
+          "seconds": 3.63,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "HUNDREDS ARRESTED",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "street",
+            "hat": "cap",
+            "pose": "shake"
+          },
+          "stat": {},
+          "fact": "PROTESTS SWEEP NATION",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "A demanding crowd seeks government action.",
+          "detail": "Protests show deep divisions in the country.",
+          "narration": "This is the latest flashpoint in a long-running dispute. People are demanding change from their leaders.",
+          "seconds": 3.29,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHY IT MATTERS",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "street",
+            "hat": "cap",
+            "pose": "think"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Check headlinne.com for the latest updates.",
+          "detail": "Keep up with the breaking news.",
+          "narration": "We are tracking this story as it develops. Get the full update at headlinne.com.",
+          "seconds": 3.29,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY INFORMED",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "street",
+            "hat": "cap",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "Police fire tear gas as anti-government protests sweep France\n\nWhat happens next in France?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #France",
+      "hashtags": [
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "France",
+        "News",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-20T09:30:00+05:30",
+      "first_comment": "#News #Headlinne",
+      "sources": "Al Jazeera",
+      "story_url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france?traffic_source=rss",
+      "dateline": "SUN 20 DEC",
+      "story": null,
+      "duration_seconds": 28.03,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": false
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Finance",
+    "headline": "Mass arrests as protests hit France during holidays",
+    "standfirst": "Anti-government demonstrations have broken out across French cities during the Christmas",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "French police have arrested hundreds of people following widespread anti-government protests."
+      },
+      {
+        "label": "How we got here",
+        "text": "The demonstrations erupted across the country right in the middle of the busy Christmas rush."
+      },
+      {
+        "label": "Why it matters",
+        "text": "Significant unrest during the holiday period can disrupt local economies and public travel."
+      },
+      {
+        "label": "What to watch",
+        "text": "Monitor reports for further police updates and potential impacts on holiday festivities."
+      }
+    ],
+    "caption": "Police in France have arrested hundreds of people as anti-government protests erupt during the Christmas season.\n\nThese demonstrations are causing significant disruptions across the country during one of the busiest times of the year. Authorities are currently managing the situation as crowds gather in various cities.\n\nDo you think holiday travel and traditions should be exempt from public protests?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#Finance #Markets #Economy #France",
+    "hashtags": [
+      "Finance",
+      "Markets",
+      "Economy",
+      "France",
+      "FrenchNews",
+      "Paris",
+      "Protests",
+      "BreakingNews",
+      "Europe",
+      "CurrentEvents",
+      "Christmas",
+      "CivilUnrest",
+      "GlobalNews",
+      "Headlinne",
+      "WorldNews",
+      "NewsExplained"
+    ],
+    "scheduled_time": "2026-12-20T21:30:00+05:30",
+    "first_comment": "#FrenchNews #Paris #Protests #BreakingNews #Europe #CurrentEvents #Christmas #CivilUnrest #GlobalNews #Headlinne #WorldNews #NewsExplained",
+    "sources": "Investing.com",
+    "story_url": "https://www.investing.com/news/stock-market-news/french-cities-ramp-updefences-on-concern-new-unrest-could-disrupt-christmas-shopping-5096454",
+    "image_url": "https://content-media.investing.com/trkd-images/LYNXMPEMBI08J_L.jpg",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/story_card/story_card.png",
+    "story": null
+  }
+}

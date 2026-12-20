@@ -1,0 +1,227 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Geopolitics",
+    "title": "Police fire tear gas as anti-government protests sweep France",
+    "hook": "Police fire tear gas as anti-government protests sweep France",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Police fire tear gas as anti-government protests sweep France",
+        "detail": "",
+        "narration": "",
+        "seconds": 4.31,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "Hundreds arrested as protests sweep across France.",
+        "detail": "Police response turns physical in major cities.",
+        "narration": "That is enough people to pack a local high school gym. Hundreds are under arrest after protests hit France.",
+        "seconds": 3.63,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "FRANCE IN TURMOIL",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Demonstrators oppose recent government decisions.",
+        "detail": "Streets filled with protesters and police.",
+        "narration": "Anti-government crowds are taking to the streets. Tensions are running high across the country today.",
+        "seconds": 2.95,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "FRANCE IN TURMOIL",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "The clash happened fast in city centers.",
+        "detail": "Authorities moved to break up the gatherings.",
+        "narration": "The situation escalated quickly. Crowds gathered, police moved in, and tear gas was fired.",
+        "seconds": 3.63,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Crowds gather",
+            "Police deploy",
+            "Tear gas fired"
+          ]
+        },
+        "image_url": null,
+        "chapter": "HOW IT ESCALATED",
+        "pose": "present",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Hundreds taken into custody by authorities.",
+        "detail": "Reports confirm police used tear gas.",
+        "narration": "Police confirmed hundreds of arrests. It is a sign of how intense these demonstrations have become.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "HUNDREDS ARRESTED",
+        "pose": "jump",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "alarm"
+        },
+        "stat": {},
+        "fact": "POLICE USE TEAR GAS",
+        "stamp": "ARRESTS",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Public anger is visible on the streets.",
+        "detail": "Protesters continue to voice their concerns.",
+        "narration": "Smoke filled the air in several cities. The government faces growing anger from people on the ground.",
+        "seconds": 3.63,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "HUNDREDS ARRESTED",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "shake"
+        },
+        "stat": {},
+        "fact": "PROTESTS SWEEP NATION",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "A demanding crowd seeks government action.",
+        "detail": "Protests show deep divisions in the country.",
+        "narration": "This is the latest flashpoint in a long-running dispute. People are demanding change from their leaders.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Check headlinne.com for the latest updates.",
+        "detail": "Keep up with the breaking news.",
+        "narration": "We are tracking this story as it develops. Get the full update at headlinne.com.",
+        "seconds": 3.29,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "Police fire tear gas as anti-government protests sweep France\n\nWhat happens next in France?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #France",
+    "hashtags": [
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "France",
+      "News",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-20T09:30:00+05:30",
+    "first_comment": "#News #Headlinne",
+    "sources": "Al Jazeera",
+    "story_url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france?traffic_source=rss",
+    "dateline": "SUN 20 DEC",
+    "story": null,
+    "duration_seconds": 28.03,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-20/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
