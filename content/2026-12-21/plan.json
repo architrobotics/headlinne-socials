@@ -1,0 +1,309 @@
+{
+  "day": "2026-12-21",
+  "is_promo_day": true,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Promo",
+      "post": "Ever read a news story and wish you could just ask the reporter a few questions? Our Deep Dive mode lets you do exactly that, plus adds visuals to help make complex topics much easier to understand. HEADLINNE.com #News #Learning",
+      "hashtags": [
+        "News",
+        "Learning"
+      ],
+      "scheduled_time": "2026-12-21T13:00:00+05:30",
+      "kind": "promo",
+      "lead": "Ask questions to understand the news",
+      "items": [],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-21/x/x_1.png",
+      "story": null
+    }
+  ],
+  "linkedin": {
+    "title": "Most news algorithms treat you like a demographic, not a person.",
+    "body": "We have all been there. You click on one article about electric vehicles, and suddenly your feed is flooded with dozens of irrelevant stories about cars. It feels like the algorithm is guessing what you like based on a broad category, rather than learning what you actually find valuable.\n\nAt Headlinne, we built our recommendation engine differently. Instead of just tracking clicks, we focus on the nuance of your reading habits. We look at the depth of your attention. Do you read the whole piece? Do you skip certain topics even when they appear in your feed? Our system learns these subtle preferences over time.\n\nThis is not about trapping you in a bubble of things you already agree with. It is about respecting your time. When the machine actually understands what matters to you, it stops serving you noise and starts finding the signal. The goal is to make your daily news habit feel like a conversation with an editor who knows exactly what you care about.",
+    "cta": "See how your own personalized feed takes shape at HEADLINNE.com.",
+    "scheduled_time": "2026-12-21T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Geopolitics",
+      "title": "US Senate passes export-control bill amid Nvidia concerns",
+      "hook": "US Senate passes export-control bill amid Nvidia concerns",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "US Senate passes export-control bill amid Nvidia concerns",
+          "detail": "",
+          "narration": "",
+          "seconds": 4.52,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {},
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": ""
+        },
+        {
+          "role": "hook",
+          "caption": "How US export laws actually work",
+          "detail": "A look at the latest Senate moves",
+          "narration": "Here is how the US government stops advanced tech from reaching competitors.",
+          "seconds": 3.74,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "BLOCKING CHIPS",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Senate passes new export bill",
+          "detail": "Lawmakers push to restrict Chinese access",
+          "narration": "The US Senate just passed a new bill to control chip exports.",
+          "seconds": 3.35,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "BLOCKING CHIPS",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "press",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "SENATE PASSES EXPORT BILL",
+          "stamp": "APPROVED",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "graphic",
+          "caption": "Keeping advanced tech secure",
+          "detail": "Focusing on sensitive American microchips",
+          "narration": "This is about keeping powerful American hardware out of the wrong hands.",
+          "seconds": 2.97,
+          "graphic": "flow",
+          "data": {
+            "steps": [
+              "US chip design",
+              "Export controls",
+              "Access blocked"
+            ]
+          },
+          "image_url": null,
+          "chapter": "THE FLOW OF TECH",
+          "pose": "present",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Pressure mounts to limit access",
+          "detail": "Legislation now heads to the House",
+          "narration": "Lawmakers are rushing to clamp down on Chinese access to these chips.",
+          "seconds": 3.35,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE FLOW OF TECH",
+          "pose": "jump",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "LEGISLATION MOVES TO HOUSE",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Nvidia faces growing scrutiny",
+          "detail": "A scandal surrounds the chipmaker",
+          "narration": "This push comes as chip giant Nvidia faces significant scrutiny.",
+          "seconds": 2.97,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "NVIDIA IN FOCUS",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "none",
+            "pose": "alarm",
+            "trend": "down"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Swift action on tech security",
+          "detail": "Lawmakers act amid mounting pressure",
+          "narration": "The bill is moving fast to address these tech security concerns.",
+          "seconds": 3.35,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "NVIDIA IN FOCUS",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "none",
+            "pose": "scan",
+            "trend": "down"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Get the full story at Headlinne.com",
+          "detail": "Smart news for curious people",
+          "narration": "Follow the full story and more at headlinne.com.",
+          "seconds": 3.74,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY INFORMED",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "press",
+            "pose": "cheer"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "US Senate passes export-control bill amid Nvidia concerns\n\nShould trade rules be stricter?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #TechNews",
+      "hashtags": [
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "TechNews",
+        "USPolitics",
+        "Nvidia",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-21T09:30:00+05:30",
+      "first_comment": "#USPolitics #Nvidia #Headlinne",
+      "sources": "Guardian World · Investing.com · TechCrunch",
+      "story_url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+      "dateline": "MON 21 DEC",
+      "story": null,
+      "duration_seconds": 28.0,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-21/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-21/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": false
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Technology",
+    "headline": "US Senate backs new chip export rules",
+    "standfirst": "Congress is tightening rules on technology exports to protect national security.",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "The US Senate approved new legislation to restrict the export of advanced computer chips."
+      },
+      {
+        "label": "How we got here",
+        "text": "Lawmakers have been debating how to manage the global supply and trade of critical semiconductor tech."
+      },
+      {
+        "label": "Why it matters",
+        "text": "This move aims to control which countries gain access to high-end hardware used for advanced computing."
+      },
+      {
+        "label": "What to watch",
+        "text": "The House of Representatives could vote on this bill as early as this coming Monday."
+      }
+    ],
+    "caption": "The US Senate has officially passed a new bill focused on chip export controls for advanced technology.\n\nThis legislative move is part of an ongoing effort to regulate the global semiconductor market. If the House approves the bill next week, it will move one step closer to becoming law.\n\nDo you think government restrictions on tech exports are effective for national security?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#TechNews #Tech #AI #USSenate",
+    "hashtags": [
+      "TechNews",
+      "Tech",
+      "AI",
+      "USSenate",
+      "ChipExports",
+      "Semiconductors",
+      "Congress",
+      "TradePolicy",
+      "TechPolicy",
+      "NationalSecurity",
+      "GlobalTrade",
+      "BusinessNews",
+      "Technology",
+      "WashingtonDC",
+      "NewsExplained",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-21T21:30:00+05:30",
+    "first_comment": "#ChipExports #Semiconductors #Congress #TradePolicy #TechPolicy #NationalSecurity #GlobalTrade #BusinessNews #Technology #WashingtonDC #NewsExplained #Headlinne",
+    "sources": "TechCrunch · Guardian World",
+    "story_url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+    "image_url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2264644532.jpg?resize=1200,800",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-21/story_card/story_card.png",
+    "story": null
+  }
+}
