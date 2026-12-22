@@ -1,0 +1,526 @@
+{
+  "day": "2026-12-22",
+  "is_promo_day": false,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Tech",
+      "post": "The chip wars just hit a new peak.\n• Congress passed three bills to tighten AI chip exports to China\n• China is promising retaliation against the new US export laws\n• Nvidia's recent security scandal pushed Congress to act fast HEADLINNE.com #TechNews #Chips",
+      "hashtags": [
+        "TechNews",
+        "Chips"
+      ],
+      "scheduled_time": "2026-12-22T13:00:00+05:30",
+      "kind": "news",
+      "lead": "The chip wars just hit a new peak.",
+      "items": [
+        "Congress passed three bills to tighten AI chip exports to China",
+        "China is promising retaliation against the new US export laws",
+        "Nvidia's recent security scandal pushed Congress to act fast"
+      ],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/x/x_1.png",
+      "story": {
+        "title": "China vows measures against US laws to restrict AI chip exports",
+        "summary": "It comes after Nvidia's Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.",
+        "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+        "category": "Technology",
+        "source": "BBC Technology",
+        "tier": 1.4,
+        "published_iso": "2026-12-21T15:54:41+00:00",
+        "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/afb6/live/2a17c490-fd14-11f1-adc9-23e6e114da34.jpg",
+        "corroborating_sources": [
+          "Al Jazeera",
+          "Wired"
+        ],
+        "score": 13.951,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 3,
+          "agree": 3,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "BBC Technology",
+            "Wired",
+            "Al Jazeera"
+          ],
+          "conflicts": []
+        }
+      }
+    },
+    {
+      "category": "Geopolitics",
+      "post": "The US is locking down AI chip exports.\n• The House voted to tighten rules on AI chip sales to China\n• Beijing is threatening retaliation over the new export limits\n• The bill passed unanimously as a rebuke to Trump's policies HEADLINNE.com #Geopolitics #TechNews",
+      "hashtags": [
+        "Geopolitics",
+        "TechNews"
+      ],
+      "scheduled_time": "2026-12-22T17:00:00+05:30",
+      "kind": "news",
+      "lead": "The US is locking down AI chip exports.",
+      "items": [
+        "The House voted to tighten rules on AI chip sales to China",
+        "Beijing is threatening retaliation over the new export limits",
+        "The bill passed unanimously as a rebuke to Trump's policies"
+      ],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/x/x_2.png",
+      "story": {
+        "title": "US House votes to tighten AI chip exports to China amid Nvidia scandal",
+        "summary": "The new measures would give Congress greater oversight of AI chip exports and require companies to track certain chips.",
+        "url": "https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal?traffic_source=rss",
+        "category": "Geopolitics",
+        "source": "Al Jazeera",
+        "tier": 1.1,
+        "published_iso": "2026-12-21T21:55:59+00:00",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1440",
+        "corroborating_sources": [
+          "BBC Business",
+          "BBC Technology",
+          "France 24",
+          "Guardian World",
+          "The Verge",
+          "Wired"
+        ],
+        "score": 14.569,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 7,
+          "agree": 7,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "Al Jazeera",
+            "Guardian World",
+            "France 24",
+            "BBC Technology",
+            "The Verge",
+            "Wired",
+            "BBC Business"
+          ],
+          "conflicts": []
+        }
+      }
+    }
+  ],
+  "linkedin": {
+    "title": "Searching for news is changing from a scavenger hunt into a conversation.",
+    "body": "For years we have been trained to search by typing keywords into a box and hoping the results match our intent. We scroll through links and piece together the answer ourselves. It is a slow process that often buries the actual news under noise and SEO-driven content.\n\nAI changes that dynamic. Instead of just finding a list of articles, we can now ask for the synthesis of what is happening. We can ask about the nuance of a policy or the history behind a conflict and get a direct, readable answer back. The goal is no longer just finding a source. The goal is understanding the event.\n\nThis shift puts the reader in control. It means you spend less time filtering through headlines that do not matter and more time engaging with the stories that actually affect your life. We are moving toward a world where information meets you where you are, rather than forcing you to dig for it.\n\nWe built Headlinne because we believe news should be personal, not a chore. Technology should make it easier to stay informed, not harder.",
+    "cta": "See how we are rethinking the news experience at HEADLINNE.com.",
+    "scheduled_time": "2026-12-22T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [
+    {
+      "slot": "instagram_1",
+      "category": "Finance",
+      "num_slides": 5,
+      "title": "US Congress restricts AI chip exports to China",
+      "slides": [
+        {
+          "role": "cover",
+          "headline": "US Congress restricts AI chip exports to China",
+          "explanation": "",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/570f/live/829ab9b0-fd82-11f1-993b-a72b9521925d.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/instagram/instagram_1/slide_1.png",
+          "subtitle": "New legislation follows scandal involving Nvidia technology",
+          "sources": "",
+          "index": 1,
+          "kicker": "FINANCE",
+          "pose": "alert",
+          "say": "New rules for tech exports.",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "scale",
+          "headline": "",
+          "explanation": "This policy shift marks a significant escalation in the ongoing global race to control the hardware that powers artificial intelligence.",
+          "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/570f/live/829ab9b0-fd82-11f1-993b-a72b9521925d.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/instagram/instagram_1/slide_2.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 2,
+          "kicker": "THE SCALE",
+          "pose": "",
+          "say": "",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "twist",
+          "headline": "The Nvidia scandal triggered this policy shift",
+          "explanation": "Lawmakers were spurred into action after recent reports highlighted how sensitive technology was slipping through existing oversight gaps.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/instagram/instagram_1/slide_3.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 3,
+          "kicker": "WHAT YOU DID NOT KNOW",
+          "pose": "puzzled",
+          "say": "Details matter in tech trade.",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "sources",
+          "headline": "",
+          "explanation": "We verified this report across four independent outlets including BBC Business and The Verge. When major newsrooms align on these details, it confirms the policy change is official.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/instagram/instagram_1/slide_4.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 4,
+          "kicker": "SOURCES",
+          "pose": "verified",
+          "say": "4 of 4 agree",
+          "figure": "",
+          "unit": ""
+        },
+        {
+          "role": "cta",
+          "headline": "",
+          "explanation": "",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/instagram/instagram_1/slide_5.png",
+          "subtitle": "Read the full breakdown on Headlinne.",
+          "sources": "",
+          "index": 5,
+          "kicker": "READ THE FULL STORY",
+          "pose": "carry",
+          "say": "Come and read it.",
+          "figure": "",
+          "unit": ""
+        }
+      ],
+      "caption": "The US government is tightening its grip on the artificial intelligence supply chain.\n\nNew restrictions on AI chip exports to China have been passed by Congress this week.\n\nThis decision stems from growing anxiety among lawmakers about the United States losing its technological advantage. The move directly responds to a recent scandal involving Nvidia chips, which highlighted critical weaknesses in current export controls.\n\nIt represents a major escalation in the global battle for dominance in computing power. How do you think this will impact the future of AI development?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Finance #Markets #Business #Economy",
+      "hashtags": [
+        "Finance",
+        "Markets",
+        "Business",
+        "Economy",
+        "TechNews",
+        "AI",
+        "Headlinne",
+        "USPolitics"
+      ],
+      "scheduled_time": "2026-12-22T16:00:00+05:30",
+      "first_comment": "#TechNews #AI #Headlinne #USPolitics",
+      "story": {
+        "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+        "summary": "Lawmakers have been increasingly concerned in recent weeks about the US maintaining its edge over China in the battle for chip technology.",
+        "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+        "category": "Finance",
+        "source": "BBC Business",
+        "tier": 1.4,
+        "published_iso": "2026-12-21T22:52:24+00:00",
+        "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/570f/live/829ab9b0-fd82-11f1-993b-a72b9521925d.jpg",
+        "corroborating_sources": [
+          "Al Jazeera",
+          "BBC World",
+          "Guardian World",
+          "The Verge"
+        ],
+        "score": 13.892,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 4,
+          "agree": 4,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "BBC Business",
+            "The Verge",
+            "Guardian World",
+            "Al Jazeera"
+          ],
+          "conflicts": []
+        }
+      },
+      "story_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
+    }
+  ],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Geopolitics",
+      "title": "US House votes to tighten AI chip exports to China amid Nvidia scandal",
+      "hook": "US House votes to tighten AI chip exports to China amid Nvidia scandal",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal",
+          "detail": "",
+          "narration": "",
+          "seconds": 5.0,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {},
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": ""
+        },
+        {
+          "role": "hook",
+          "caption": "New US export rules are coming.",
+          "detail": "Congress is changing how chips are sold.",
+          "narration": "If this holds, global tech supply chains shift. Here is why.",
+          "seconds": 2.9,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "AI EXPORT VOTE",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Lawmakers are reacting to recent chip controversies.",
+          "detail": "The vote follows reports on chip exports.",
+          "narration": "A scandal involving Nvidia chips pushed Congress to act fast.",
+          "seconds": 3.2,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE NVIDIA SCANDAL",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "alarm"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "New export limits are now official.",
+          "detail": "The vote tightens measures on AI hardware.",
+          "narration": "The House just voted to restrict AI chip exports to China.",
+          "seconds": 2.9,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "TIGHTENING THE RULES",
+          "pose": "present",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "press",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "HOUSE VOTES TO TIGHTEN EXPORTS",
+          "stamp": "PASSED",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "graphic",
+          "caption": "This creates a clearer paper trail.",
+          "detail": "Oversight of exports is now much tighter.",
+          "narration": "These rules force companies to track where their chips go.",
+          "seconds": 2.9,
+          "graphic": "flow",
+          "data": {
+            "steps": [
+              "Chip is made",
+              "Congress tracks it",
+              "Export is verified"
+            ]
+          },
+          "image_url": null,
+          "chapter": "HOW IT CHANGES",
+          "pose": "jump",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "server",
+            "hat": "hardhat",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Lawmakers want more control over tech sales.",
+          "detail": "New measures give Congress more power.",
+          "narration": "Congress now demands greater oversight on these powerful AI components.",
+          "seconds": 3.2,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "MORE OVERSIGHT",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "GREATER OVERSIGHT FOR CONGRESS",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Tracking requirements are getting stricter.",
+          "detail": "Companies must report on their chip shipments.",
+          "narration": "Companies must now track specific chips to ensure they stay compliant.",
+          "seconds": 2.6,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "TRACKING TECHNOLOGY",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "trading",
+            "hat": "none",
+            "pose": "scan"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Get the full story on Headlinne.",
+          "detail": "We track the news so you do not.",
+          "narration": "See the full report on these changes at headlinne.com.",
+          "seconds": 2.9,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY UPDATED",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "none",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal\n\nWill this cool the chip war?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #AI",
+      "hashtags": [
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "AI",
+        "TechNews",
+        "Chips",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-22T09:30:00+05:30",
+      "first_comment": "#TechNews #Chips #Headlinne",
+      "sources": "Al Jazeera · Guardian World · France 24 · BBC Technology +3",
+      "story_url": "https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal?traffic_source=rss",
+      "dateline": "TUE 22 DEC",
+      "story": null,
+      "duration_seconds": 25.6,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": false
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Technology",
+    "headline": "China pushes back on US chip export bans",
+    "standfirst": "Beijing is promising retaliation as tensions rise over high-end AI processor sales.",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "China is planning measures to counter new US laws restricting AI chip exports to the country."
+      },
+      {
+        "label": "How we got here",
+        "text": "US lawmakers recently grilled Nvidia CEO Jensen Huang over reports of chips being smuggled."
+      },
+      {
+        "label": "Why it matters",
+        "text": "These chips are essential for AI development. Both nations are locked in a struggle for tech."
+      },
+      {
+        "label": "What to watch",
+        "text": "Look for which specific actions Beijing takes to disrupt the flow of these critical components."
+      }
+    ],
+    "caption": "China is responding to US restrictions on the export of advanced AI chips to the country.\n\nTensions are high after US officials questioned Nvidia leadership about how their technology ends up in China. This move signals a deeper standoff over the future of global AI development.\n\nDo you think export bans are an effective way to control AI development?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#TechNews #Tech #AI #technology",
+    "hashtags": [
+      "TechNews",
+      "Tech",
+      "AI",
+      "technology",
+      "china",
+      "usa",
+      "nvidia",
+      "semiconductors",
+      "business",
+      "geopolitics",
+      "chips",
+      "trade",
+      "news",
+      "techpolicy",
+      "NewsExplained",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-22T21:30:00+05:30",
+    "first_comment": "#china #usa #nvidia #semiconductors #business #geopolitics #chips #trade #news #techpolicy #NewsExplained #Headlinne",
+    "sources": "BBC Technology · Wired · Al Jazeera",
+    "story_url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+    "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/afb6/live/2a17c490-fd14-11f1-adc9-23e6e114da34.jpg",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-22/story_card/story_card.png",
+    "story": null
+  }
+}
