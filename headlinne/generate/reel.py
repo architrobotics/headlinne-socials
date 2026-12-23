@@ -478,7 +478,8 @@ WEAK_DAY_SCORE = 6.0
 _SAYS_NOTHING = re.compile(
     r"watching (?:this |very |it )?closely|we(?:'re| are) watching|"
     r"what happens next|only time will tell|remains to be seen|"
-    r"why does (?:this|it|that) matter|trouble ahead|"
+    r"why (?:does|should) (?:this|it|that|we|you) (?:matter|care)|trouble ahead|"
+    r"it(?:'s| is) official|"
     r"stay (?:tuned|informed)|this changes (?:everything|which|how)|"
     r"get the full story|here's (?:what|why|the)|did you know|"
     r"much harder|game.changer|the chain of events|officially getting", re.I)
@@ -575,11 +576,12 @@ def _check_the_screen(client: GeminiClient, data: dict, story: Story) -> None:
     A reel whose voice said China "may wait" ran "RETALIATION RISKS REMAIN HIGH"
     under it, because only the voice was being checked. The writer gets one try
     at a label that fails. One that fails twice comes off, since a beat works
-    without its label and not with a false one.
+    without its label and not with a false one. A blank title keeps the one
+    before it, and a blank cover falls back to the first spoken line.
     """
     beats = [b for b in (data.get("beats") or [])[:DAILY_BEATS] if isinstance(b, dict)]
     words = [(beat, key) for beat in beats
-             for key in ("fact", "stamp", "detail", "stat", "caption", "data")
+             for key in ("chapter", "fact", "stamp", "detail", "stat", "caption", "data")
              if _shown(beat.get(key)) and (key != "data" or beat.get("graphic"))]
     sentences = [s for s in _SENTENCES.split(sanitize(str(data.get("caption") or ""))) if s]
     if not words and not sentences:
@@ -615,6 +617,8 @@ def _check_the_screen(client: GeminiClient, data: dict, story: Story) -> None:
                 beat["graphic"], beat["data"] = "", {}
             else:
                 beat[key] = {"caption": beat.get("narration", ""), "stat": {}}.get(key, "")
+                if key == "chapter" and beat is beats[0]:
+                    beat[key] = _SENTENCES.split(str(beat.get("narration", "")))[0]
 
     kept = [s for n, s in enumerate(sentences, len(words)) if n not in why]
     if kept and len(kept) < len(sentences):

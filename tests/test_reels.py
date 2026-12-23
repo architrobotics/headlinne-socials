@@ -717,6 +717,19 @@ def test_unsupported_words_come_off_the_screen_and_out_of_the_caption():
     assert data["caption"] == "Congress passed a bill."
 
 
+def test_titles_are_checked_and_the_cover_is_never_left_blank():
+    """GLOBAL SUPPLY CHAINS stood over a line about a signature: nobody had said it."""
+    from headlinne.generate.reel import _check_the_screen
+
+    story = Story(category="Technology", title=CHIPS, summary="", url="u", source="S",
+                  tier=1.0, published_iso="2026-12-23T00:00:00Z")
+    data = {"beats": [{"narration": "Congress passed it. All of it.", "chapter": "It is law now"},
+                      {"narration": "b", "chapter": "Lost sales"},
+                      {"narration": "c", "chapter": "What it bans"}]}
+    _check_the_screen(_Checker(), data, story)
+    assert [b["chapter"] for b in data["beats"]] == ["Congress passed it.", "", "What it bans"]
+
+
 def test_a_label_gets_one_chance_to_be_put_right():
     """Dropping them outright cost the first reel it ran on all its diagrams."""
     steps = {"steps": ["Bill passes", "90 days to stop"]}
