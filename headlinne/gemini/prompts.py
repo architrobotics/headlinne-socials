@@ -699,14 +699,32 @@ APPROVED_SCRIPT = """
 
 
 def reel_script_edit_prompt(story_block: str, draft: list[tuple[str, str]],
-                            faults: list[str]) -> str:
+                            faults: list[str], *, sober: bool = False) -> str:
     """Send a reel's spoken script back once, with what is wrong with it.
 
-    `draft` is (what is on screen, what is said) for each beat.
+    `draft` is (what is on screen, what is said) for each beat. A `sober` story
+    is one where people died: its facts are corrected and nothing else is.
     """
     lines = "\n".join(f"{n}. [on screen: {screen}] {said}"
                       for n, (screen, said) in enumerate(draft, 1))
     wrong = "\n".join(f"- {f}" for f in faults)
+    if sober:
+        return f"""Correct the voiceover of a 30-second news video about a tragedy.
+
+THE STORY (the only facts you may use)
+{story_block}
+
+THE DRAFT
+{lines}
+
+WHAT IS WRONG WITH IT
+{wrong}
+
+Return exactly {len(draft)} lines in the same order. Change only the lines at fault,
+in plain full sentences of at most 140 characters. No drama. Keep headlinne.com in
+the last line.
+
+Return ONLY JSON: {{"narration": ["line 1", "line 2", ...]}}"""
     return f"""Rewrite the voiceover of a 30-second news video so it holds a listener.
 
 THE STORY (the only facts you may use)
@@ -738,6 +756,57 @@ RULES
   headlinne.com.
 
 Return ONLY JSON: {{"narration": ["line 1", "line 2", ...]}}"""
+
+
+def reel_fact_check_prompt(story_block: str, lines: list[str]) -> str:
+    """Ask which spoken lines say more than the material does."""
+    script = "\n".join(f"{n}. {line}" for n, line in enumerate(lines, 1))
+    return f"""You are the fact checker on a news desk. A writer turned the material below
+into a voiceover. Find every claim the material does not support.
+
+THE MATERIAL
+{story_block}
+
+THE VOICEOVER
+{script}
+
+Go line by line. Take each claim on its own: who, what, where, when, how, how many,
+why, and what it leads to. A claim passes only if the material states it or it
+follows directly. It is a problem if:
+- a detail was added: a place, a time, an order of events, a cause, a mechanism;
+- it is stronger than the material: "will" for "may", a passed bill called law,
+  "everything changes", "global trade is on edge";
+- it gives a verdict on a person, or states an accusation as fact;
+- it says how people, markets or governments feel or react and the material does not.
+Do not report: questions to the viewer, the mention of headlinne.com, plain rewording,
+rounding, or general knowledge nobody would dispute.
+
+Return ONLY JSON, with an empty list when every line holds up:
+{{"problems": [{{"line": 4, "claim": "the words at fault", "why": "short reason"}}]}}"""
+
+
+def reel_label_fix_prompt(story_block: str, failed: list[tuple[object, str]]) -> str:
+    """Ask for on-screen words again. `failed` is (the label or diagram, why)."""
+    import json
+
+    items = "\n".join(f"{n}. {json.dumps(label, ensure_ascii=False)}\n   Problem: {why}"
+                      for n, (label, why) in enumerate(failed, 1))
+    return f"""These words appear on screen in a news video, and a fact checker turned them
+down. Write each again so that every word is something the material states.
+
+THE MATERIAL
+{story_block}
+
+THE LABELS
+{items}
+
+- Keep each one's shape: a text stays a text, and an object keeps the same keys, the
+  same number of entries, and about the same length for each.
+- Pick a different fact from the material if the old idea has no support at all.
+- Do not add causes, feelings, consequences or figures the material does not give.
+- Labels, not sentences: short and concrete.
+
+Return ONLY JSON, one entry per label, in order: {{"fixed": [ ... ]}}"""
 
 
 def reel_daily_prompt(story_block: str, hook_brief: str, agreement_line: str,
@@ -815,6 +884,8 @@ Set "graphic" and "data" on those beats only; every other beat has
 "graphic": "" and "data": {{}}.
 
 {GRAPHIC_DEVICES}
+In this video "bars" needs a "value_label" on every bar, all in the same unit. Bars
+without figures are thrown away.
 
 The last beat is the sign-off and must mention headlinne.com.
 

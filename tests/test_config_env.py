@@ -50,6 +50,10 @@ class _Env:
                 os.environ.pop(key, None)
             else:
                 os.environ[key] = old
+        # The tests reload config while the block is open, and reloading it again
+        # in their own `finally` still sees these values. Doing it here, with the
+        # environment back, is what stops narration staying off for later tests.
+        importlib.reload(config)
         return False
 
 

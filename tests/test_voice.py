@@ -273,23 +273,25 @@ def test_a_rate_limited_model_falls_through_to_the_next_one():
     assert fake.tried == ["model-b"]
 
 
-def test_a_non_quota_error_does_not_burn_the_other_models():
+def test_a_malformed_request_does_not_burn_the_other_models(monkeypatch):
     # Another model will not fix a malformed request, so there is no point
-    # spending its quota finding that out.
-    from headlinne.gemini.tts import TTSClient
+    # spending its quota, or a minute of waiting, finding that out.
+    from headlinne.gemini import tts
 
-    tried: list[str] = []
+    tried, waited = [], []
+    monkeypatch.setattr(tts.time, "sleep", waited.append)
 
     class _Models:
-        def generate_content(self, *, model, contents, config):
+        def generate_content(self, *, model, **_kw):
             tried.append(model)
-            raise RuntimeError("400 INVALID_ARGUMENT")
+            raise _Refusal(400)
 
-    client = TTSClient(api_key="x", min_interval=0, fallback_models=("b", "c"))
+    client = tts.TTSClient(api_key="x", model="a", min_interval=0,
+                           fallback_models=("b", "c"))
     client._client = type("C", (), {"models": _Models()})()
     client._ensure_client = lambda: True
     assert client.synthesize("hello", voice="Kore") is None
-    assert tried.count("b") == 0
+    assert (tried, waited) == (["a"], [])
 
 
 class _Refusal(Exception):

@@ -587,25 +587,31 @@ def test_a_flat_script_is_told_what_is_wrong_with_it():
 
 
 class _Editor:
-    def __init__(self, *replies):
-        self.replies, self.asked = list(replies), []
+    """Hands back rewrites in order. `wrong` maps a spoken line to what is wrong."""
+
+    def __init__(self, *replies, wrong=()):
+        self.replies, self.asked, self.wrong = list(replies), [], wrong
 
     def generate_json(self, *, system, prompt, **kw):
+        if "fact checker" in prompt:
+            said = prompt.split("THE VOICEOVER")[1]
+            return {"problems": [{"line": n, "claim": line, "why": "not stated"}
+                                 for n, line in enumerate(self.wrong, 1) if line in said]}
         self.asked.append(prompt)
-        reply = self.replies.pop(0)
+        reply = self.replies.pop(0) if self.replies else RuntimeError("no more")
         if isinstance(reply, Exception):
             raise reply
         return {"narration": reply}
 
 
-def _edited(*replies, sensitive=False):
+def _edited(*replies, sensitive=False, wrong=()):
     from headlinne.generate.reel import _edit_script
 
     story = Story(category="Technology", title=CHIPS, summary="", url="u", source="S",
                   tier=1.0, published_iso="2026-12-23T00:00:00Z", sensitive=sensitive)
     data = {"beats": [{"chapter": f"PART {n}", "narration": line}
                       for n, line in enumerate(FLAT)]}
-    editor = _Editor(*replies)
+    editor = _Editor(*replies, wrong=wrong)
     _edit_script(editor, data, story)
     return [b["narration"] for b in data["beats"]], editor.asked
 
@@ -621,3 +627,114 @@ def test_a_rewrite_that_is_no_better_never_replaces_the_draft():
     assert _edited(RuntimeError("quota"))[0] == FLAT       # and a failure costs nothing
     lines, asked = _edited(SHARP, sensitive=True)
     assert lines == FLAT and asked == []                   # a sad story is read plainly
+
+
+def test_an_invented_claim_sends_the_script_back_and_outweighs_style():
+    invented = [*SHARP[:3], "Both stages were caught at once. It was perfect.", *SHARP[4:]]
+    lines, asked = _edited(invented, SHARP, wrong=[invented[3]])
+    assert lines == SHARP
+    assert "which the material does not support" in asked[1]
+    # Sharper but untrue loses to flat but true.
+    assert _edited(invented, wrong=[invented[3]])[0] == FLAT
+
+
+def test_a_fact_check_that_cannot_run_does_not_cost_the_reel():
+    from headlinne.generate.reel import unsupported_claims
+
+    class Down:
+        def generate_json(self, **_kw):
+            raise RuntimeError("quota")
+
+    assert unsupported_claims(Down(), SHARP, None) == []
+
+
+def test_the_voice_asks_the_question_the_end_card_types():
+    from headlinne.generate.reel import _edit_script
+
+    data = {"question": "Do you own tech stocks?",
+            "beats": [{"narration": line} for line in SHARP]}
+    asks = [*SHARP[:-1], "Do you own tech stocks? Every source is on headlinne.com."]
+    editor = _Editor(asks)
+    story = Story(category="Technology", title=CHIPS, summary="", url="u", source="S",
+                  tier=1.0, published_iso="2026-12-23T00:00:00Z")
+    _edit_script(editor, data, story)
+    assert 'exactly this: "Do you own tech stocks?"' in editor.asked[0]
+    assert data["beats"][-1]["narration"] == asks[-1]
+
+
+def test_a_sad_story_has_its_facts_corrected_and_nothing_else():
+    fixed = [*FLAT[:3], "Officials have not said why.", *FLAT[4:]]
+    lines, asked = _edited(fixed, sensitive=True, wrong=[FLAT[3]])
+    assert lines == fixed and len(asked) == 1
+    assert "about a tragedy" in asked[0] and "no turn" not in asked[0]
+
+
+def test_the_rewrites_stop_when_the_time_is_up(monkeypatch):
+    from headlinne.generate import reel
+
+    monkeypatch.setattr(reel, "SCRIPT_BUDGET_SECONDS", -1)
+    assert _edited(SHARP) == (FLAT, [])
+
+
+class _Checker:
+    """Turns down any line holding one of these, and offers `fixed` instead."""
+
+    BAD = ("REMAIN HIGH", "law now", "Lost sales", "furious")
+
+    def __init__(self, fixed=()):
+        self.fixed = list(fixed)
+
+    def generate_json(self, *, prompt, **_kw):
+        if "THE LABELS" in prompt:
+            return {"fixed": self.fixed}
+        said = prompt.split("THE VOICEOVER")[1].split("Go line by line")[0]
+        return {"problems": [
+            {"line": int(line.split(".")[0]), "claim": line, "why": "not stated"}
+            for line in said.strip().splitlines() if any(b in line for b in self.BAD)]}
+
+
+def _screened(fixed=()):
+    from headlinne.generate.reel import _check_the_screen
+
+    data = {"caption": "Congress passed a bill. Investors are furious.",
+            "beats": [{"narration": "It needs a signature.", "caption": "It is law now.",
+                       "fact": "RETALIATION RISKS REMAIN HIGH", "stat": {"value": "14"},
+                       "graphic": "flow", "data": {"steps": ["Rules", "Lost sales"]}},
+                      {"narration": "b", "caption": "14 kinds of chip", "fact": "90 DAYS"}]}
+    story = Story(category="Technology", title=CHIPS, summary="", url="u", source="S",
+                  tier=1.0, published_iso="2026-12-23T00:00:00Z")
+    _check_the_screen(_Checker(fixed), data, story)
+    return data
+
+
+def test_unsupported_words_come_off_the_screen_and_out_of_the_caption():
+    data = _screened()
+    first, second = data["beats"]
+    assert (first["fact"], first["graphic"]) == ("", "")
+    assert first["caption"] == "It needs a signature."      # what is said, instead
+    assert first["stat"] == {"value": "14"}
+    assert second["fact"] == "90 DAYS" and second["caption"] == "14 kinds of chip"
+    assert data["caption"] == "Congress passed a bill."
+
+
+def test_a_label_gets_one_chance_to_be_put_right():
+    """Dropping them outright cost the first reel it ran on all its diagrams."""
+    steps = {"steps": ["Bill passes", "90 days to stop"]}
+    first = _screened(["SELLERS GET 90 DAYS", "Congress passed it.", steps])["beats"][0]
+    assert first["fact"] == "SELLERS GET 90 DAYS"
+    assert (first["graphic"], first["data"]) == ("flow", steps)
+    # Still untrue, the wrong shape, or too few: off they come.
+    first = _screened(["RISKS REMAIN HIGH", "Congress passed it.", {"steps": "x"}])["beats"][0]
+    assert (first["fact"], first["graphic"]) == ("", "")
+    assert _screened([steps])["beats"][0]["graphic"] == ""
+
+
+def test_bars_are_drawn_from_their_figures_or_not_at_all():
+    from headlinne.generate.reel import _measured_bars
+
+    def bars(*labels):
+        return _measured_bars({"bars": [{"label": "x", "weight": 0.5, "value_label": v}
+                                        for v in labels]})
+
+    assert bars("", "") == bars("$2bn") == bars("$2bn", "$800m") == bars("5%", "90") == {}
+    assert [b["weight"] for b in bars("$1,000", "$250")["bars"]] == [1.0, 0.25]

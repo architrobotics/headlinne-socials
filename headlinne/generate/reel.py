@@ -23,13 +23,15 @@ chart stops looking hypothetical.
 from __future__ import annotations
 
 import re
+import time
 from datetime import date
 
 from ..config import (BRAND, CATEGORY_LABELS, EDUCATION_TOPICS, EducationTopic)
 from ..gemini.client import GeminiClient
 from ..gemini.prompts import (STYLE_GUIDE, reel_daily_prompt,
-                              reel_education_prompt,
-                              reel_news_prompt, reel_script_edit_prompt,
+                              reel_education_prompt, reel_fact_check_prompt,
+                              reel_label_fix_prompt, reel_news_prompt,
+                              reel_script_edit_prompt,
                               stories_block)
 from ..logging_setup import get_logger
 from ..models import NewsDigest, Reel, ReelBeat, Story
@@ -413,7 +415,8 @@ DAILY_BEATS = 7
 # rather than trust in the prompt, because "how visual is this account" is a
 # design decision and the model does not get to drift it.
 MAX_GRAPHIC_BEATS = 3
-MAX_SCRIPT_EDITS = 2      # one small text request each, and only for a weak draft
+MAX_SCRIPT_EDITS = 3      # two small text requests each, and only for a weak draft
+SCRIPT_BUDGET_SECONDS = 240     # a careful check can take 100 seconds on a slow day
 
 # The studio furniture, capped like the graphics: a stat card on every beat is
 # a spreadsheet, and a stamp on every beat stops meaning "this is the turn".
@@ -516,19 +519,157 @@ def script_faults(lines: list[str], material: str) -> list[str]:
     return faults
 
 
-def _edit_script(client: GeminiClient, data: dict, story: Story) -> None:
-    """Send a weak script back, and keep whichever version has fewer faults.
+def _fact_check(client: GeminiClient, lines: list[str],
+                story: Story) -> list[tuple[int, str, str]]:
+    """(line index, the words at fault, why) for each claim nobody reported.
 
-    Never costs the reel: any failure leaves the draft as it was. A sensitive
-    story is read plainly, so it is not given turns and questions.
+    A check that cannot run finds nothing and says so in the log.
+    """
+    try:
+        reply = client.generate_json(
+            system="You check facts. You are careful, literal and brief.",
+            thinking_level="high", temperature=0.0,
+            prompt=reel_fact_check_prompt(stories_block([story]), lines))
+        return [(int(p["line"]) - 1, str(p["claim"]), str(p.get("why", "not stated")))
+                for p in reply["problems"] if 1 <= int(p["line"]) <= len(lines)]
+    except Exception as exc:  # noqa: BLE001 - never costs the reel
+        log.warning("reel: the words were not fact checked: %s", exc)
+        return []
+
+
+def unsupported_claims(client: GeminiClient, lines: list[str], story: Story) -> list[str]:
+    """Anything the script says that the reporting does not, as notes to the writer.
+
+    Asking for a punchier script is asking for invention: the first rewrites had
+    two rocket stages caught "simultaneously during re-entry", which nobody
+    reported.
+    """
+    return [f'Line {i + 1} says "{claim}", which the material does not support '
+            f'({why}). Say only what it does.'
+            for i, claim, why in _fact_check(client, lines, story)]
+
+
+def _shown(value) -> str:
+    """A label, a figure or a diagram as the words a viewer reads."""
+    if isinstance(value, dict):
+        return ". ".join(filter(None, map(_shown, value.values())))
+    if isinstance(value, list):
+        return ", then ".join(filter(None, map(_shown, value)))
+    return "" if value is None else str(value)
+
+
+def _same_shape(new, old) -> bool:
+    if isinstance(old, dict):
+        return isinstance(new, dict) and new.keys() == old.keys() \
+            and all(_same_shape(new[k], old[k]) for k in old)
+    if isinstance(old, list):
+        return isinstance(new, list) and len(new) == len(old) \
+            and all(map(_same_shape, new, old))
+    return isinstance(new, str) and 0 < len(new) <= max(len(old) + 12, 24) \
+        if isinstance(old, str) else True
+
+
+def _check_the_screen(client: GeminiClient, data: dict, story: Story) -> None:
+    """Hold the words on screen, and the post's caption, to the same reporting.
+
+    A reel whose voice said China "may wait" ran "RETALIATION RISKS REMAIN HIGH"
+    under it, because only the voice was being checked. The writer gets one try
+    at a label that fails. One that fails twice comes off, since a beat works
+    without its label and not with a false one.
     """
     beats = [b for b in (data.get("beats") or [])[:DAILY_BEATS] if isinstance(b, dict)]
-    lines = [sanitize(str(b.get("narration", ""))) for b in beats]
-    if getattr(story, "sensitive", False) or not all(lines):
+    words = [(beat, key) for beat in beats
+             for key in ("fact", "stamp", "detail", "stat", "caption", "data")
+             if _shown(beat.get(key)) and (key != "data" or beat.get("graphic"))]
+    sentences = [s for s in _SENTENCES.split(sanitize(str(data.get("caption") or ""))) if s]
+    if not words and not sentences:
         return
-    faults = script_faults(lines, story.material)
+    problems = _fact_check(client, [_shown(beat[key]) for beat, key in words] + sentences,
+                           story)
+    why = {i: f"{claim}: {reason}" for i, claim, reason in problems}
+
+    failed = [i for i in sorted(why) if i < len(words)]
+    if failed:
+        old = [words[i][0][words[i][1]] for i in failed]
+        try:
+            fixed = client.generate_json(
+                system=STYLE_GUIDE, thinking_level="medium",
+                prompt=reel_label_fix_prompt(
+                    stories_block([story]), list(zip(old, (why[i] for i in failed)))))["fixed"]
+            fixed = fixed if len(fixed) == len(failed) else []
+        except Exception as exc:  # noqa: BLE001 - the labels come off instead
+            log.warning("reel: the labels could not be rewritten: %s", exc)
+            fixed = []
+        usable = {i: new for i, new, was in zip(failed, fixed, old) if _same_shape(new, was)}
+        again = list(usable)
+        still = {again[n] for n, _, _ in _fact_check(
+            client, [_shown(usable[i]) for i in again], story)} if again else set()
+        for i in failed:
+            beat, key = words[i]
+            if i in usable and i not in still:
+                log.info("reel: %r is now %r", _shown(beat[key]), _shown(usable[i]))
+                beat[key] = usable[i]
+                continue
+            log.info("reel: taking %r off (%s)", _shown(beat[key]), why[i])
+            if key == "data":
+                beat["graphic"], beat["data"] = "", {}
+            else:
+                beat[key] = {"caption": beat.get("narration", ""), "stat": {}}.get(key, "")
+
+    kept = [s for n, s in enumerate(sentences, len(words)) if n not in why]
+    if kept and len(kept) < len(sentences):
+        data["caption"] = " ".join(kept)
+
+
+_AMOUNT = re.compile(r"([^\d]*)(\d[\d,]*(?:\.\d+)?)\s*(.*)")
+
+
+def _measured_bars(payload: dict) -> dict:
+    """The bars at the heights their own figures give them, or nothing.
+
+    A height is a claim. "Nvidia" drawn half as tall again as "Other chips",
+    with no figure on either, told viewers something nobody had reported.
+    """
+    bars = payload.get("bars") or []
+    read = [_AMOUNT.fullmatch(str(b.get("value_label") or "").strip()) for b in bars]
+    if len(bars) < 2 or not all(read):
+        return {}
+    if len({(m[1].strip(), m[3].strip().lower()) for m in read}) != 1:
+        return {}                        # $2bn beside $800m, or a % beside a count
+    values = [float(m[2].replace(",", "")) for m in read]
+    if not max(values):
+        return {}
+    return {"bars": [{**b, "weight": v / max(values)} for b, v in zip(bars, values)]}
+
+
+def _edit_script(client: GeminiClient, data: dict, story: Story) -> None:
+    """Send a weak script back, and keep the version with the fewest faults.
+
+    An unsupported claim outweighs any number of faults of style.
+
+    Never costs the reel: any failure leaves the draft as it was. A sensitive
+    story is read plainly, so only its facts are corrected.
+    """
+    until = time.monotonic() + SCRIPT_BUDGET_SECONDS
+    sober = bool(getattr(story, "sensitive", False))
+    # The end card types this out, so the voice has to be asking the same thing.
+    question = sanitize(str(data.get("question") or "")).strip()
+    beats = [b for b in (data.get("beats") or [])[:DAILY_BEATS] if isinstance(b, dict)]
+    lines = [sanitize(str(b.get("narration", ""))) for b in beats]
+    if not all(lines):
+        return
+
+    def review(script: list[str]) -> tuple[tuple[int, int], list[str]]:
+        claims = unsupported_claims(client, script, story)
+        style = [] if sober else script_faults(script, story.material)
+        if question and not sober and question.lower() not in script[-1].lower():
+            style.append(f'The last line must ask exactly this: "{question}"')
+        return (len(claims), len(style)), [*claims, *style]
+
+    score, faults = review(lines)
+    invented: list[str] = []             # said by a rewrite that was turned down
     for _ in range(MAX_SCRIPT_EDITS):
-        if not faults:
+        if not faults or time.monotonic() > until:
             break
         log.info("reel: sending the script back (%s)", " ".join(faults))
         screen = [str(b.get("chapter") or b.get("caption") or "") for b in beats]
@@ -536,15 +677,21 @@ def _edit_script(client: GeminiClient, data: dict, story: Story) -> None:
             reply = client.generate_json(
                 system=STYLE_GUIDE, thinking_level="medium",
                 prompt=reel_script_edit_prompt(
-                    stories_block([story]), list(zip(screen, lines)), faults))
+                    stories_block([story]), list(zip(screen, lines)),
+                    [*faults, *invented], sober=sober))
             better = [sanitize(str(line)) for line in reply["narration"]]
         except Exception as exc:  # noqa: BLE001 - the draft still works
             log.warning("reel: the script could not be rewritten: %s", exc)
             break
-        left = script_faults(better, story.material)
-        if len(better) == len(lines) and all(better) and len(left) < len(faults) \
-                and "headlinne" in better[-1].lower():
-            lines, faults = better, left
+        if len(better) != len(lines) or not all(better) \
+                or "headlinne" not in better[-1].lower():
+            continue
+        new_score, left = review(better)
+        if new_score < score:
+            lines, score, faults = better, new_score, left
+        else:
+            invented = [f"Your last rewrite was turned down. {claim}"
+                        for claim in left[:new_score[0]]]
     for beat, line in zip(beats, lines):
         beat["narration"] = line
     log.info("reel: script settled with %d fault(s) left %s", len(faults), faults or "")
@@ -585,6 +732,10 @@ def _daily_beats(data: dict, story: Story) -> list[ReelBeat]:
         graphic, payload = verify_graphic(
             str(item.get("graphic", "")), item.get("data") or {},
             source_text, allow_figures=not sensitive)
+
+        if graphic == "bars":
+            payload = _measured_bars(payload)
+            graphic = graphic if payload else ""
 
         # The old counter-only field, still honoured so a model that answers in
         # the previous shape is not silently reduced to plain type.
@@ -696,6 +847,7 @@ def generate_daily(client: GeminiClient, digest: NewsDigest, day: date, *,
                                      _agreement_line(story), DAILY_BEATS),
         )
         _edit_script(client, data, story)
+        _check_the_screen(client, data, story)
         beats = _daily_beats(data, story)
     except Exception as exc:  # noqa: BLE001 - the fallback is the whole point
         log.error("reel: the news reel could not be written (%s)", exc,
