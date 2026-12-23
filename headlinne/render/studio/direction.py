@@ -113,7 +113,52 @@ _POSE_MAP = {"walk": "talk", "cta": "cheer", "": "talk"}
 # Pip's block size by beat kind. A graphic beat shares the frame with a board,
 # so he steps back and down.
 PIP_CELL = 22
-PIP_CELL_BOARD = 12
+PIP_CELL_BOARD = 25
+
+# How close the camera stands. Every beat used to be the same full-length shot
+# of a small figure in the middle of a room, so seven cuts looked like one and
+# the bottom third of the frame was floor. (cell size, where the top of his head
+# sits in the 1920 frame, how far the set behind is enlarged, its blur.) Heads
+# are placed clear of the title above and the word chips at 1316 below; bodies
+# run on down through the part of the frame Instagram's caption covers.
+SHOTS = {
+    "hook": (42, 850, 1.45, 6),
+    "close": (48, 780, 1.60, 7),
+    "medium": (37, 850, 1.40, 2),
+    "raised": (35, 716, 1.40, 2),     # clear of a lower third at 1104
+    "wide": (29, 980, 1.30, 0),
+}
+# On a board beat he stands in front of the board's lower edge and presents it.
+BOARD_HEAD = 1046
+_SHOT_CYCLE = ("medium", "wide", "close")
+# Past this long, a beat gets a second framing half way through.
+PUNCH_MIN_SECONDS = 3.0
+PUNCH_ZOOM = 1.11
+
+
+def shots(beats) -> list[str]:
+    """One shot per beat, never the same twice running."""
+    out: list[str] = []
+    turn = 0
+    for i, beat in enumerate(beats):
+        if beat.graphic and beat.graphic != "counter":
+            shot = "board"
+        elif i == 0:
+            shot = "hook"
+        elif i == len(beats) - 1 or beat.stamp:
+            shot = "wide"             # the comment box or the stamp needs the room
+        elif beat.fact:
+            shot = "raised"
+        else:
+            after = beats[i + 1]
+            around = {out[-1], "wide" if after.stamp or i + 2 == len(beats) else ""}
+            for _ in _SHOT_CYCLE:
+                shot = _SHOT_CYCLE[turn % len(_SHOT_CYCLE)]
+                turn += 1
+                if shot not in around:
+                    break
+        out.append(shot)
+    return out
 
 
 @dataclass(frozen=True)
@@ -125,6 +170,7 @@ class Look:
     zoom: tuple[float, float]
     pan: tuple[float, float]
     chapter_start: bool  # the first beat of its chapter: titles and cuts animate
+    shot: str = "wide"   # a key of SHOTS, or "board"
 
 
 def chapters(reel) -> list[str]:
@@ -188,6 +234,7 @@ def plan(reel, story=None, day_ordinal: int = 0) -> list[Look]:
     current_set = primary
     last_chapter = None
     titles = chapters(reel)
+    framing = shots(beats)
     for i, beat in enumerate(beats):
         scene = getattr(beat, "scene", None) or {}
         chapter = titles[i].lower() or f"beat-{i}"
@@ -203,7 +250,11 @@ def plan(reel, story=None, day_ordinal: int = 0) -> list[Look]:
                 current_set = primary
             else:
                 # Primary, then its neighbours in turn, then back home.
-                ring = (primary, *_NEIGHBOURS.get(primary, ("newsroom",)))
+                # Which neighbour comes first turns with the day, so two days
+                # on one subject do not tour the same rooms in the same order.
+                near = _NEIGHBOURS.get(primary, ("newsroom",))
+                k = day_ordinal % len(near)
+                ring = (primary, *near[k:], *near[:k])
                 current_set = ring[chapter_index % len(ring)]
                 if sensitive and current_set not in sets.SOBER_SETS:
                     current_set = primary
@@ -221,7 +272,8 @@ def plan(reel, story=None, day_ordinal: int = 0) -> list[Look]:
                             trend=trend, board=board, variant=variant,
                             sober=sensitive)
 
-        hat = _valid_hat(scene.get("hat"))
+        # No hat at a board: it would stand in front of what he is showing.
+        hat = "" if board else _valid_hat(scene.get("hat"))
         if hat is None:
             hat = _SET_HAT.get(current_set, "")
         pose = "" if sensitive else _valid_pose(
@@ -234,8 +286,10 @@ def plan(reel, story=None, day_ordinal: int = 0) -> list[Look]:
         z1 = z0 + rng.uniform(0.04, 0.07)
         pan = (rng.uniform(-30, 30), rng.uniform(-20, 10))
         looks.append(Look(spec=spec, hat=hat, pose=pose,
-                          cell=PIP_CELL_BOARD if board else PIP_CELL,
-                          zoom=(z0, z1), pan=pan, chapter_start=starts))
+                          cell=PIP_CELL_BOARD if board else
+                          SHOTS.get(framing[i], (PIP_CELL,))[0],
+                          zoom=(z0, z1), pan=pan, chapter_start=starts,
+                          shot="wide" if sensitive and not board else framing[i]))
     return looks
 
 

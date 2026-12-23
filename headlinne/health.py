@@ -80,6 +80,11 @@ TRIGGERED_SLOTS = {
 # numbers above stayed inside their thresholds the whole time.
 DARK_SLOT_DAYS = 4
 
+# Reels in a row without a voice before it counts as a fault. The render falls
+# back to silence on purpose, so one is a bad morning. It ran to forty-six once,
+# on green builds, because nothing counted them.
+MUTE_REELS = 3
+
 # A day with no generated content at all. One is a miss; two in a row is an
 # outage, because the backup cron should have caught the first.
 SILENCE_ALARM_DAYS = 2
@@ -90,6 +95,8 @@ class DayRecord:
     day: date
     generated: bool
     published: set[str] = field(default_factory=set)
+    # Whether the day's reel was narrated. None when it had no reel to ask.
+    voiced: bool | None = None
 
     @property
     def discovery(self) -> set[str]:
@@ -161,6 +168,15 @@ class Report:
                 out.append((slot, dark))
         return out
 
+    def mute_reels(self) -> int:
+        """How many of the most recent reels, unbroken, had no narration."""
+        streak = 0
+        for d in reversed(self.days):
+            if d.voiced:
+                break
+            streak += d.voiced is False
+        return streak
+
     # -- verdict ----------------------------------------------------------- #
     def problems(self) -> list[str]:
         """Everything wrong enough to be worth failing a build over."""
@@ -178,6 +194,13 @@ class Report:
                 f"only surface that reaches people who do not already follow, so "
                 f"the other {self.window - self.discovery_days} days reached "
                 f"almost nobody new.")
+        from . import config
+
+        mute = self.mute_reels()
+        if config.REEL_VOICEOVER and mute >= MUTE_REELS:
+            out.append(
+                f"the last {mute} reels had no voice. Narration is switched on, "
+                f"so speech is failing - search the generate log for 'TTS'.")
         for slot, dark in self.dark_slots():
             last = self.last_published(slot)
             out.append(
@@ -187,6 +210,14 @@ class Report:
                 f"format this quiet is broken, not unlucky - check the generate "
                 f"log for the line that drops it.")
         return out
+
+
+def _voiced(folder: Path) -> bool | None:
+    try:
+        reels = json.loads((folder / "reels.json").read_text(encoding="utf-8"))
+        return bool(reels[0]["has_voiceover"]) if reels else None
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return None
 
 
 def scan(days: int = 30, today: date | None = None,
@@ -204,7 +235,8 @@ def scan(days: int = 30, today: date | None = None,
             published = {p.stem for p in pub_dir.glob("*.json")}
         records.append(DayRecord(day=day,
                                  generated=(folder / "plan.json").exists(),
-                                 published=published))
+                                 published=published,
+                                 voiced=_voiced(folder)))
     records.reverse()
     return Report(days=records, today=today)
 

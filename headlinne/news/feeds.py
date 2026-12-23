@@ -6,6 +6,7 @@ source never takes down the run.
 
 from __future__ import annotations
 
+import html
 import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -52,8 +53,9 @@ def _clean(text: str | None) -> str:
     # feedparser already strips most HTML for titles; summaries can carry tags.
     import re
 
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"&[a-z]+;", " ", text)
+    # Decoded, not deleted: some feeds escape twice, which left "Burnham&#039;s"
+    # in the copy and turned "AT&amp;T" into "AT T".
+    text = re.sub(r"<[^>]+>", " ", html.unescape(text))
     return re.sub(r"\s+", " ", text).strip()
 
 

@@ -39,6 +39,9 @@ HOOKS AND ENGAGEMENT (this is how we earn attention honestly)
 - Always answer "why should someone care?" in plain terms.
 - No clickbait, no exaggeration, no fake urgency, no invented drama, no
   exclamation spam.
+- Never ask for a like, a share, a save, a tag or a comment. A real question is
+  welcome, an instruction to engage is not: Instagram stops recommending posts
+  that carry one, and it reads as begging.
 
 ACCURACY (non-negotiable, it is the whole brand)
 - Never invent facts, numbers, names, quotes, dates or statistics. Use ONLY what
@@ -56,6 +59,31 @@ Return ONLY the JSON described in the user message. No extra text, no markdown.
 # --------------------------------------------------------------------------- #
 # Helpers
 # --------------------------------------------------------------------------- #
+# What the accounts that win on Instagram do with the one line on the image,
+# written as rules. Shared by the reel, the carousel and the story card, because
+# all three are met the same way: mid-scroll, in under a second.
+COVER_LINE = """
+THE COVER LINE
+It is the only thing most people will read, so it carries the story by itself.
+- Start with the person, company, place or thing people already know by name.
+  Not with a process or an institution ("lawmakers", "officials", "new rules").
+- Finish the thought. Say the surprising part outright; never tease it.
+- 4 to 9 words, present tense, everyday verbs: bans, loses, pays, quits, wins.
+- Use the one detail only this story has - a number, a first, a name - and only
+  if it is in the material.
+- Never: amid, sparks, concerns, measures, policy shift, tensions, landscape.
+- If people died, say it plainly and leave out everything above about surprise.
+- Wrap the one to three words that carry the surprise in *asterisks*. They are
+  printed on colour: "TikTok fined \u20ac1.9bn for being *too addictive*".
+""".strip()
+
+
+# Pip's face on a still. Only expressions that read at arm's length, and only
+# ones that cannot be mistaken for a comment on the news. "alert" is not here:
+# its lids are half down, and close up it looks bored.
+PIP_MOODS = ("shocked", "happy", "thinking", "money", "chart_up", "chart_down")
+
+
 def stories_block(stories: list[Story]) -> str:
     """Compact, model-friendly rendering of the source material."""
     lines = []
@@ -66,14 +94,25 @@ def stories_block(stories: list[Story]) -> str:
         verified = (f"  Verified across {s.source_count} independent sources"
                     if s.source_count >= 2 else "")
         summary = (s.summary or "").strip()
-        if len(summary) > 320:
-            summary = summary[:320].rsplit(" ", 1)[0] + "..."
+        # One story gets everything on hand. A roundup of several keeps each short.
+        limit = 600 if len(stories) == 1 else 320
+        if len(summary) > limit:
+            summary = summary[:limit].rsplit(" ", 1)[0] + "..."
         lines.append(
             f"STORY {i}\n"
             f"  Headline: {s.title}\n"
             f"  Detail: {summary or '(no extra detail provided)'}\n"
             f"  Reported by: {srcs}" + (f"\n{verified}" if verified else "")
         )
+        if len(stories) == 1 and s.reports:
+            lines.append(
+                "OTHER OUTLETS ON THE SAME STORY\n"
+                "Use their facts too: the specifics that make a post worth reading "
+                "are usually here. If one turns out to be about a different event, "
+                "ignore it. Where a figure differs between outlets, use STORY 1's.\n"
+                + "\n".join(f"- {r['source']}: {r['title']}"
+                            + (f" | {r['summary']}" if r.get("summary") else "")
+                            for r in s.reports))
     return "\n".join(lines)
 
 
@@ -510,8 +549,10 @@ STRUCTURE. Write exactly these {len(labels)} steps, in this order:
 Rules for every step:
 - Under {max_chars} characters. This is a hard limit, the text is drawn into a
   fixed space and longer text will not fit.
-- One or two short sentences. Plain spoken English. No jargon, no filler, no
-  throat-clearing like "it is important to note".
+- One short sentence, two at most. Plain spoken English. No jargon, no filler,
+  no throat-clearing like "it is important to note".
+- Each one carries a fact from the material: a name, a number, a date, a
+  decision. "This could have major effects" is not a fact.
 - Each step must add something the previous step did not say. Never restate.
 - Only use facts from the material above. If the material does not support a
   step, keep that step general and honest rather than inventing detail. For
@@ -519,10 +560,11 @@ Rules for every step:
   points to, and nothing beyond that.
 
 Also write:
-- "headline": the story in one line, under 62 characters, original wording, not
-  a copy of any source headline. Concrete, no hype.
-- "standfirst": one line of context under the headline, under 96 characters. It
-  should answer "why is this on my screen" in plain terms.
+- "headline": the cover line, under 62 characters, original wording, not a copy
+  of any source headline, its surprise words in *asterisks*.
+- "mood": the mascot's face, one of: {" | ".join(PIP_MOODS)}.
+- "standfirst": one complete line of context under the headline, under 60
+  characters, so it fits on one line. It should answer "why is this on my screen" in plain terms.
 - "caption_opener": the first line of the Instagram caption, under 120
   characters, written as a clear searchable sentence using the words someone
   would type to look this story up. No hashtags, no emoji.
@@ -531,9 +573,12 @@ Also write:
 - "question": one honest question that invites a real opinion in the comments.
 - "hashtags": 10 to 14 relevant tag words (no # symbol, no spaces).
 
+{COVER_LINE}
+
 Return JSON exactly like this:
 {{
   "headline": "...",
+  "mood": "...",
   "standfirst": "...",
   "steps": [
 {shape}
@@ -569,44 +614,61 @@ SOURCING
 Five slides. Each has a different job, and the order is the argument. Do not
 write five versions of the same thing.
 
-1. COVER - what happened. A headline of at most 9 words that states the event
-   plainly, and one line under it carrying the single most concrete fact
-   (a figure, a distance, a speed). Also write what the mascot says: a short,
-   plain remark of at most 6 words, no jokes.
-2. SCALE - how big. Pull ONE number out of the story and give it a comparison a
-   person can picture ("about the size of a school bus"). `figure` is just the
-   number, `unit` is what it counts. If the story has no real number, set both
-   to empty strings and explain the scale of the thing in words instead. Never
-   invent a figure, and never say that there is no figure: start with the
-   comparison itself. At most 150 characters, so it ends on a full sentence.
+1. COVER - what happened. The cover line (rules below), and one short line under
+   it with the most concrete fact the cover line left out. `mood` is the
+   mascot's face: {" | ".join(PIP_MOODS)}.
+2. SCALE - how big. Pull ONE number out of the story. It is printed the size of
+   the whole slide, so choose the one that makes somebody stop. `figure` is the
+   number as the material writes it, with its currency sign or scale ("\u20ac1.9bn",
+   "43%", "8,700"). `unit` is what it counts. `scale_text` says what that means
+   for a person, or gives a comparison they can picture ("about the size of a
+   school bus"). If the story has no real number, set both to empty strings and
+   say who or what this reaches, in words. Never invent a figure or a comparison
+   the story does not support, and never refer to "this number" when you have
+   not given one. At most 150 characters, so it ends on a full sentence.
 3. TWIST - the thing a reader does not already know. A prior mistake, a
    correction, a surprising cause, an unnoticed consequence. This is the slide
-   that earns the share, so it must be genuinely new information from the story
-   and not a restatement of the cover.
-4. SOURCES - why this is trustworthy. One or two sentences about what the
-   agreement between outlets means for this particular story.
-5. CTA - the sign-off. One line inviting a read.
+   people send to a friend, so it must be genuinely new information from the
+   story, not a restatement of the cover. `twist_kicker` is the label above it,
+   1 to 3 words that fit this story only: "The catch", "The real target", "Who
+   pays". Never "Did you know" or "What you did not know".
+4. SOURCES - the slide already shows each outlet's own headline. Add one line on
+   what a reader would notice comparing them: a figure they give differently,
+   what only one of them has, or what they all lead on.
+5. QUESTION - the slide that gets answered. `question` is one a stranger can
+   answer from their own life in two words, about this story, and not a quiz.
+   `choices` are the two honest answers, both ones a reasonable person would
+   pick. `next` is what happens now: the date, ruling, vote or deadline the
+   material points to. Leave it empty if the material gives none. Never ask for
+   a like, a share, a tag, a save or a comment anywhere, on a slide or in the
+   caption: Instagram stops recommending posts that do.
 
 VOICE
 Informational, and interesting because of the facts rather than the delivery.
 Explain, do not announce. Use because, and, which, so - one thought carried
-through, not eleven headlines. No jokes, no hype, no clickbait, no rhetorical
-questions as headlines.
+through, not eleven headlines. No jokes, no hype, no clickbait, and no question
+as a headline anywhere but slide 5. Every sentence needs a fact in it. Cut any
+line that would be true of a hundred other stories: "this marks a major shift",
+"experts are watching closely", "it remains to be seen".
+
+{COVER_LINE}
 
 Return ONLY JSON:
 {{
-  "cover_headline": "at most 9 words",
-  "cover_sub": "one line, the most concrete fact",
-  "cover_say": "at most 6 words",
-  "figure": "the number alone, or empty",
-  "unit": "what it counts, or empty",
-  "scale_text": "the comparison, one or two sentences",
-  "twist_headline": "at most 12 words",
-  "twist_text": "one or two sentences",
-  "twist_say": "at most 6 words",
-  "sources_text": "one or two sentences",
-  "cta_sub": "one line",
-  "caption": "3 or 4 short paragraphs ending in a genuine question",
+  "cover_headline": "at most 9 words, surprise words in *asterisks*",
+  "cover_sub": "at most 60 characters",
+  "mood": "one of the faces above",
+  "figure": "the number as printed, or empty",
+  "unit": "what it counts, at most 22 characters, or empty",
+  "scale_text": "one or two sentences",
+  "twist_kicker": "1 to 3 words",
+  "twist_headline": "at most 10 words, key words in *asterisks*",
+  "twist_text": "one or two sentences, under 150 characters",
+  "sources_text": "one line, under 80 characters",
+  "question": "at most 45 characters",
+  "choices": ["at most 24 characters", "at most 24 characters"],
+  "next": "one sentence, under 80 characters, or empty",
+  "caption": "2 or 3 short paragraphs that add facts the slides left out",
   "hashtags": ["Topical", "Tags"]
 }}"""
 
@@ -655,9 +717,12 @@ Each beat needs:
             punchy headline that names what this beat is about ("BRAZIL GOES TO
             A RUN-OFF", "WHO CAME FIRST", "WHY IT MATTERS"). Consecutive beats
             may share a chapter; the set changes when the chapter does. The FIRST
-            chapter is the video's title card - make it the strongest line.
+            chapter is the cover: up to 46 characters, set very large, and
+            written to the cover line rules below.
   narration what is said aloud, and what appears on the chips. At most 20 words.
-            Short spoken sentences. Plain words. No symbols the voice cannot say.
+            Short spoken sentences. Plain words, contractions, no brackets.
+            Write figures as figures ("$2 billion", "15%", "2042"): they are
+            read out properly, and they are quicker to read on a chip.
   caption   the same idea as an on-screen line, at most 14 words. Wrap ONE span
             in *asterisks* to mark the words that carry the meaning.
   detail    a supporting line of at most 9 words.
@@ -698,10 +763,27 @@ Set "graphic" and "data" on those beats only; every other beat has
 
 The last beat is the sign-off and must mention headlinne.com.
 
+{COVER_LINE}
+
+WRITING IT TO BE HEARD
+Half the audience hears this before they read it, and a flat script cannot be
+read well.
+- The FIRST narration has two seconds to stop a thumb. Open on the name people
+  know and the surprise, in one sentence of at most 10 words. Then turn it with
+  one or two very short ones: "Not tax them. Ban them, until 2042." Never open on
+  a date, a place, "today", "did you know" or "here's".
+- Mix the lengths. A long sentence, then one of two to four words.
+- Put the word that matters last in its sentence. The voice lands there.
+- Exactly one beat in the middle asks the question the viewer is already thinking
+  ("So why ban what nobody can buy?") and answers it straight away.
+- Beats 2 and 3 say what it changes for people, so there is a reason to stay.
+- Contractions, always. Nobody says "it is" to a friend.
+- If people died, none of this applies: plain full sentences, no turns.
+
 VOICE
-Informational and quick, like a smart friend catching you up. The interest
-lives in the facts, not the delivery. No jokes, no hype, no "here's my
-favourite part".
+Informational and quick, like a smart friend catching you up. The interest comes
+from the facts and the order you tell them in. No jokes, no hype, no exclamation
+marks, no "here's my favourite part".
 
 Return ONLY JSON:
 {{
@@ -711,7 +793,8 @@ Return ONLY JSON:
       "scene": {{"set": "...", "hat": "...", "pose": "..."}},
       "graphic": "", "data": {{}}}}
   ],
-  "caption": "3 short paragraphs ending in a genuine question",
-  "question": "that question again, at most 30 characters",
+  "caption_opener": "the story in one plain sentence, under 120 characters",
+  "caption_body": "two short sentences of specifics the video had no room for",
+  "question": "one a viewer can answer from their own life, at most 30 characters",
   "hashtags": ["Topical", "Tags"]
 }}"""

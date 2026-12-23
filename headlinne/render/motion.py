@@ -323,8 +323,14 @@ def _encode_command(binary: str, out_path: Path, size: tuple[int, int],
     if has_audio:
         # Meta's ceiling is 48 kHz, and the narration arrives at 24 kHz mono, so
         # it is resampled up to stereo here rather than shipped as-is.
+        #
+        # The narration is padded with silence without end, so the picture is
+        # always the shorter of the two. Unpadded, -shortest hangs up on the
+        # frame pipe when the voice runs out first - a tenth of a second is
+        # enough - and the whole reel is lost with two frames left to draw.
+        # It happens to any narration shorter than REEL_MIN_SECONDS.
         cmd += ["-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
-                "-shortest"]
+                "-af", "apad", "-shortest"]
     cmd += [str(out_path)]
     return cmd
 
@@ -368,7 +374,7 @@ def render_scenes(scenes: Sequence[Scene], out_path: Path, *,
                 proc.stdin.write(frame.tobytes())
             total_frames += count
             log.debug("scene %d/%d rendered (%d frames)", index + 1, len(scenes), count)
-    except BrokenPipeError as exc:
+    except OSError as exc:                # Windows says EINVAL, not EPIPE
         stderr = (proc.stderr.read() or b"").decode("utf-8", "replace")[-600:]
         raise VideoEncodeError(f"ffmpeg closed the stream early: {stderr}") from exc
     finally:

@@ -246,10 +246,11 @@ def _draw_header(canvas: Image.Image, draw: ImageDraw.ImageDraw, card: StoryCard
 
     if card.standfirst:
         y += 12
-        # One line. The rail's first stop is "what happened", so a two-line
-        # standfirst says the same thing twice and charges the rail for it.
+        # Two lines at most, which is what STANDFIRST_CHARS fits. It was cut to
+        # one, so the card read "forcing TikTok to redesign its app to stop
+        # addictive" and ended there, every day.
         sub_font = fonts.body_font(30, 500)
-        for line in fonts.wrap_text(sub_font, card.standfirst, CONTENT_W)[:1]:
+        for line in fonts.wrap_text(sub_font, card.standfirst, CONTENT_W)[:2]:
             draw.text((MARGIN, y), line, font=sub_font,
                       fill=theme.hex_to_rgb(theme.TEXT_SECONDARY))
             y += int(30 * 1.28)
@@ -260,10 +261,29 @@ def _draw_header(canvas: Image.Image, draw: ImageDraw.ImageDraw, card: StoryCard
 # Public entry point
 # --------------------------------------------------------------------------- #
 def render_story_card(card: StoryCard, out_path: Path, story=None,
-                      image_loader=None) -> Path:
-    """Render the card to `out_path` (PNG) and return the path."""
+                      image_loader=None, *, style: str | None = None) -> Path:
+    """Render the card to `out_path` (PNG) and return the path.
+
+    CAROUSEL_STYLE picks the look here too, so the grid is one account's. The
+    studio poster falls back to the paper card below rather than losing the post.
+    """
+    from ..config import CAROUSEL_STYLE
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     story = story if story is not None else getattr(card, "story", None)
+    if (style or CAROUSEL_STYLE) == "studio":
+        from .studio import poster
+
+        try:
+            img = poster.story_card(card, story,
+                                    date_text=_dateline(card.scheduled_time))
+            img.convert("RGB").save(out_path, "PNG")
+            card.image_file = str(out_path)
+            log.info("rendered story card -> %s (studio)", out_path.name)
+            return out_path
+        except Exception as exc:  # noqa: BLE001 - fall back, never lose the post
+            log.error("studio story card failed (%s), drawing the paper style",
+                      exc, exc_info=True)
     tone = theme.tone_for(story, category=card.category)
 
     canvas = theme.paper(SLIDE_W, SLIDE_H)

@@ -26,7 +26,8 @@ from ..config import (BRAND, CAROUSEL_SOURCE_BONUS,
                       CAROUSEL_SOURCE_BONUS_CAP, CATEGORY_LABELS,
                       INSTAGRAM_MAX_HASHTAGS)
 from ..gemini.client import GeminiClient
-from ..gemini.prompts import STYLE_GUIDE, carousel_prompt, stories_block
+from ..gemini.prompts import (PIP_MOODS, STYLE_GUIDE, carousel_prompt,
+                              stories_block)
 from ..logging_setup import get_logger
 from ..news.ranking import same_event
 from ..models import InstagramCarousel, NewsDigest, Slide, Story
@@ -35,7 +36,7 @@ from ..quality.sanitize import sanitize
 from ..render import receipt as receipt_mod
 from ..scheduling import slot_iso
 from . import hooks
-from .common import clamp_sentences, clamp_words
+from .common import clamp_sentences, clamp_words, lift_accent
 
 log = get_logger("generate.instagram")
 
@@ -117,7 +118,7 @@ def _hashtags(category: str, model_tags: list[str]) -> list[str]:
     base = _BASE_TAGS.get(category, [])
     seen: set[str] = set()
     out: list[str] = []
-    for tag in [*base, *model_tags, BRAND]:
+    for tag in [*hooks.order_tags(base, model_tags), BRAND]:
         clean = str(tag).lstrip("#").replace(" ", "")
         key = clean.lower()
         if clean and key not in seen:
@@ -127,6 +128,28 @@ def _hashtags(category: str, model_tags: list[str]) -> list[str]:
 
 
 _DIGITS = re.compile(r"\d[\d,.]*")
+
+# A figure written the way a headline writes it: sign, digits, scale. The sign
+# and the scale are part of the claim, so they are looked for in the source too.
+_WRITTEN = re.compile(r"^([€£$₹¥]?)\s*(\d[\d,.]*)\s*"
+                      r"(%|per cent|percent|k|m|mn|million|bn|b|billion|tn|trillion)?$",
+                      re.IGNORECASE)
+_SCALES = {"%": r"(?:%|per\s?cent)", "k": r"(?:k|thousand)\b",
+           "m": r"(?:mn?|million)\b", "b": r"(?:bn?|billion)\b",
+           "t": r"(?:tn?|trillion)\b"}
+
+
+def _written_in(figure: str, text: str) -> bool:
+    """Whether "€1.9bn" is what the source says, not just that it says 1.9."""
+    parts = _WRITTEN.match(figure.strip())
+    if not parts:
+        return False
+    sign, digits, scale = parts.groups()
+    digits = digits.replace(",", "").rstrip(".")
+    scale = (scale or "").lower()
+    tail = _SCALES["%" if scale.startswith(("%", "per")) else scale[:1]] if scale else ""
+    return re.search(rf"{re.escape(sign)}\s*(?<![\d.]){re.escape(digits)}(?![\d]|\.\d)\s*{tail}",
+                     text.replace(",", ""), re.IGNORECASE) is not None
 
 
 def verified_figure(figure: str, story: Story) -> str:
@@ -138,10 +161,14 @@ def verified_figure(figure: str, story: Story) -> str:
     """
     if not figure:
         return ""
-    digits = _DIGITS.findall(f"{story.title} {story.summary}")
+    # As written, first: a vote of 331-0 is one figure and not two numbers.
+    if any(c.isdigit() for c in figure) and re.search(
+            rf"(?<![\w.,]){re.escape(figure)}(?![\w]|[.,]\d)", story.material):
+        return figure
+    digits = _DIGITS.findall(story.material)
     normalised = {d.replace(",", "").rstrip(".") for d in digits}
     candidate = figure.replace(",", "").strip().rstrip(".")
-    if candidate in normalised:
+    if candidate in normalised or _written_in(figure, story.material):
         return figure
     # Spelled-out small numbers are common and safe ("four tonnes").
     words = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
@@ -153,11 +180,50 @@ def verified_figure(figure: str, story: Story) -> str:
     return ""
 
 
+_DANGLING = re.compile(r"\b(?:this|that|these|those|the)\s+"
+                       r"(?:number|figure|amount|total|sum)s?\b", re.IGNORECASE)
+
+
+def scale_text(text: str, figure: str, story: Story) -> str:
+    """The scale slide's copy, minus any talk of a figure it does not show.
+
+    Dropping an unverified figure used to leave its sentence behind: a slide
+    published on 2026-12-20 said "this number is large enough to fill a major
+    sports stadium" with no number on it, and nothing in the story to check the
+    stadium against. What is left is filled from the story's own summary.
+    """
+    text = sanitize(text)
+    if not figure:
+        kept = [s for s in re.split(r"(?<=[.!?])\s+", text)
+                if s and not _DANGLING.search(s)]
+        text = " ".join(kept) or sanitize(story.summary)
+    return clamp_sentences(text, 190)
+
+
+def _next(raw, story: Story) -> str:
+    """What happens now, or "" if it names a date or figure the story does not."""
+    text = clamp_sentences(sanitize(str(raw or "")), 100)
+    known = {d.replace(",", "").rstrip(".") for d in _DIGITS.findall(story.material)}
+    if any(d.replace(",", "").rstrip(".") not in known for d in _DIGITS.findall(text)):
+        log.info("carousel: dropping %r, its figure is not in the source", text)
+        return ""
+    return text
+
+
+def _choices(raw) -> list[str]:
+    """The last slide's two answers, or none: one answer is not a choice."""
+    if not isinstance(raw, (list, tuple)):
+        return []
+    out = [clamp_words(sanitize(str(c)), 26) for c in raw[:2]]
+    return out if len(out) == 2 and all(out) and out[0] != out[1] else []
+
+
 def _slides(data: dict, story: Story) -> list[Slide]:
     """Assemble the five slides, with a safe fallback for every field.
 
-    Sensitive stories lose the mascot and the speech bubbles entirely - pose and
-    say stay empty, which is what the renderer reads as "draw nothing".
+    Sensitive stories lose the mascot, the highlight, the giant number and the
+    choices entirely. The fields stay empty, which the renderer reads as "draw
+    nothing": a death toll is not a poster and grief is not a poll.
     """
     sensitive = bool(getattr(story, "sensitive", False))
     state = receipt_mod.state(story)
@@ -168,37 +234,57 @@ def _slides(data: dict, story: Story) -> list[Slide]:
     def say(key: str, limit: int = 34) -> str:
         return "" if sensitive else clamp_words(sanitize(data.get(key, "")), limit)
 
-    figure = verified_figure(str(data.get("figure", "")).strip(), story)
-    unit = clamp_words(sanitize(data.get("unit", "")), 18) if figure else ""
+    figure = "" if sensitive else verified_figure(
+        str(data.get("figure") or "").strip(), story)
+    unit = clamp_words(sanitize(data.get("unit", "")), 24) if figure else ""
 
-    cover_headline = (clamp_words(sanitize(data.get("cover_headline", "")), 70)
-                      or sanitize(story.title))
-    twist_headline = clamp_words(sanitize(data.get("twist_headline", "")), 90)
+    cover_line, cover_accent = lift_accent(data.get("cover_headline"))
+    cover_headline = clamp_words(cover_line, 70) or sanitize(story.title)
+    twist_line, twist_accent = lift_accent(data.get("twist_headline"))
+    twist_headline = clamp_words(twist_line, 80)
+    question, question_accent = lift_accent(data.get("question"))
+    question = clamp_words(question, 60)
+    if question and not question.endswith("?"):
+        question = question.rstrip(".!") + "?"
+    mood = str(data.get("mood") or "").strip().lower()
+    if state == "disputed":
+        mood = "puzzled"
+    elif mood not in PIP_MOODS:
+        mood = "shocked"
 
     return [
         Slide(role="cover", headline=cover_headline,
               subtitle=clamp_words(sanitize(data.get("cover_sub", "")), 90),
               kicker=receipt_mod.EYEBROW[state] if state != "unanimous"
               else (story.category or "").upper(),
-              pose=pose("alert" if state != "disputed" else "puzzled"),
+              pose=pose(mood), accent="" if sensitive else cover_accent,
               say=say("cover_say"),
               image_url=story.image_url, index=1),
-        Slide(role="scale", headline="", kicker="HOW BIG" if figure else "THE SCALE",
+        Slide(role="scale", headline="",
+              kicker="HOW BIG" if figure else "WHAT IT MEANS",
               figure=figure, unit=unit,
-              explanation=clamp_sentences(sanitize(data.get("scale_text", "")), 190),
+              pose=pose("money" if figure[:1] in "€£$₹¥" and figure else "idle"),
+              explanation=scale_text(data.get("scale_text", ""), figure, story),
               image_url=story.image_url, index=2),
         Slide(role="twist",
               headline=twist_headline or "There is more to it than the headline.",
-              kicker="WHAT YOU DID NOT KNOW",
+              kicker=(clamp_words(sanitize(data.get("twist_kicker", "")), 24)
+                      or "Worth knowing").upper(),
+              accent="" if sensitive else twist_accent,
               explanation=clamp_sentences(sanitize(data.get("twist_text", "")), 190),
               pose=pose("puzzled"), say=say("twist_say"), index=3),
-        Slide(role="sources", headline="", kicker="SOURCES",
-              explanation=clamp_sentences(sanitize(data.get("sources_text", "")), 190),
-              pose=pose("verified" if state == "unanimous" else "puzzled"),
+        Slide(role="sources", headline="", kicker="THE RECEIPTS",
+              explanation=clamp_sentences(sanitize(data.get("sources_text", "")), 120),
+              pose=pose({"unanimous": "verified", "disputed": "puzzled"}.get(
+                  state, "read")),
               say=say("sources_say") or ("" if sensitive else
                                          receipt_mod.short_label(story)),
               index=4),
-        Slide(role="cta", headline="",
+        Slide(role="cta",
+              headline="" if sensitive else question,
+              accent="" if sensitive else question_accent,
+              choices=[] if sensitive or not question else _choices(data.get("choices")),
+              explanation=_next(data.get("next"), story),
               subtitle=clamp_words(sanitize(data.get("cta_sub", "")), 120)
               or "Every source on this story, side by side.",
               kicker="READ THE FULL STORY",
@@ -230,7 +316,9 @@ def generate(client: GeminiClient, digest: NewsDigest, day: date, *,
     )
 
     slides = _slides(data, story)
+    ask = next((s.headline for s in slides if s.role == "cta"), "")
     caption = sanitize(data.get("caption", "")) or (
+        f"One {label} story, explained." if ask else
         f"One {label} story, explained. What did you make of it?")
     opener, _, remainder = caption.partition(". ")
     if remainder:
@@ -238,7 +326,9 @@ def generate(client: GeminiClient, digest: NewsDigest, day: date, *,
     else:
         opener, remainder = caption, ""
     caption_text, first_comment = hooks.build_caption(
-        opener=opener, body=remainder.strip(), question="",
+        opener=opener, body=remainder.strip(),
+        # The question on the last slide, so the caption is where it is answered.
+        question=ask,
         hashtags=_hashtags(story.category, data.get("hashtags", [])))
 
     # Resolve the article photograph once. The plate ladder in render/plate.py

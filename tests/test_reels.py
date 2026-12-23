@@ -480,3 +480,61 @@ def test_the_cover_frame_still_lands_after_the_line_has_settled():
         assert offset < seconds, f"cover at {offset:.2f}s is outside a {seconds}s beat"
         assert offset >= min(seconds * 0.5, seconds - 0.2), \
             f"cover at {offset:.2f}s lands before the line finishes"
+
+
+# --------------------------------------------------------------------------- #
+# The daily reel, as the model actually answers it
+# --------------------------------------------------------------------------- #
+class _Scripted:
+    """Answers the daily prompt with the keys that prompt asks for."""
+
+    def generate_json(self, *, system, prompt, **kw):
+        assert '"caption_body"' in prompt, "the prompt and the reader disagree"
+        beats = [{"chapter": f"Chapter {i}", "caption": f"*Line* {i}",
+                  "detail": "d", "narration": f"Spoken line {i}."}
+                 for i in range(7)]
+        beats[0]["chapter"] = "TikTok pays a record EU fine"
+        return {"beats": beats, "caption_opener": "TikTok was fined.",
+                "caption_body": "Two specifics live here.", "question": "Fair?",
+                "hashtags": ["TikTok"]}
+
+
+def _daily(story):
+    from headlinne.generate.reel import generate_daily
+
+    return generate_daily(_Scripted(), _digest_with(None, [story]),
+                          date(2026, 12, 18))
+
+
+def test_the_daily_reel_opens_on_its_own_line_and_not_the_wire_headline():
+    """The prompt never returned a "hook", so the code fell back to the RSS
+    title and put it, silent, in front of the opening the model had written."""
+    wire = "TikTok fined $2 billion - largest yet under strict EU tech law"
+    reel = _daily(_wire(wire, 12.0))
+    assert len(reel.beats) == 7
+    assert reel.hook == reel.beats[0].chapter == "TikTok pays a record EU fine"
+    assert reel.beats[0].narration
+    assert wire not in (reel.beats[0].caption, reel.hook)
+
+
+def test_the_daily_caption_keeps_its_middle():
+    assert "Two specifics live here." in _daily(_wire("TikTok fined", 12.0)).caption
+
+
+def test_the_reel_carries_its_story_so_nothing_else_repeats_it():
+    """The pipeline reads reel.story to steer the carousel and the card away.
+    It was always None, and 22 December 2026 ran one bill in all three."""
+    story = _wire("TikTok fined", 12.0)
+    assert _daily(story).story is story
+
+
+def test_a_cover_title_of_any_length_fits_its_strip():
+    from headlinne.render import fonts
+    from headlinne.render.studio import overlay
+
+    long = "META LOSES LEGAL CHALLENGE AGAINST OFCOM'S ONLINE SAFETY ACT FINES"
+    for text in ("FRANCE", "TIKTOK PAYS A RECORD EU FINE", long, long[:90]):
+        for hero in (False, True):
+            font, lines = overlay._fit_title(text, 800, hero)
+            assert " ".join(lines) == text, "words were lost"
+            assert max(fonts.text_width(font, ln) for ln in lines) <= 800

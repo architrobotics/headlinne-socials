@@ -627,7 +627,8 @@ def render_reel(reel: Reel, out_dir: Path, story=None, *,
         from .voice import build_voice_track
 
         track = build_voice_track(reel, out_dir / f"{reel.slot}.wav",
-                                  client=tts_client)
+                                  client=tts_client, turn=day_ordinal,
+                                  sober=bool(getattr(story, "sensitive", False)))
         if track is not None:
             plan_durations(reel, track)
             audio_path = track.path

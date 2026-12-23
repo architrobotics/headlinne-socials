@@ -45,6 +45,15 @@ jobs:
         run: |
           python -c "from headlinne.render.motion import ffmpeg_binary; print('ffmpeg:', ffmpeg_binary())"
 
+      # The backup voice runs on this machine (headlinne/render/local_voice.py).
+      # Its model is about 350 MB, fetched the first time Gemini cannot read a
+      # script, and kept between runs after that.
+      - name: Keep the backup voice between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/headlinne/kokoro
+          key: kokoro-v1.0
+
       - name: Generate content
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -64,11 +73,27 @@ jobs:
           REEL_STYLE: ${{ vars.REEL_STYLE }}
           CAROUSEL_STYLE: ${{ vars.CAROUSEL_STYLE }}
           REEL_VOICEOVER: ${{ vars.REEL_VOICEOVER }}
+          REEL_VOICE_ENGINE: ${{ vars.REEL_VOICE_ENGINE }}
+          REEL_VOICE_LONGEST_PAUSE: ${{ vars.REEL_VOICE_LONGEST_PAUSE }}
+          PIP_VOICE: ${{ vars.PIP_VOICE }}
+          PIP_VOICE_SPEED: ${{ vars.PIP_VOICE_SPEED }}
+          PIP_VOICE_SOBER: ${{ vars.PIP_VOICE_SOBER }}
           REEL_TTS_MODEL: ${{ vars.REEL_TTS_MODEL }}
           REEL_VOICE_NEWS: ${{ vars.REEL_VOICE_NEWS }}
           REEL_VOICE_EDUCATION: ${{ vars.REEL_VOICE_EDUCATION }}
+          REEL_VOICE_SOBER: ${{ vars.REEL_VOICE_SOBER }}
         run: |
           python -m headlinne generate
+
+      # What the last two months of posts earned, and which of Pip's voices is
+      # ahead. Written against the account's own typical reel, because this
+      # repository is public. Never costs the day its posts.
+      - name: See how recent posts did
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+        run: python -m headlinne results --save
 
       - name: Commit generated content
         run: |

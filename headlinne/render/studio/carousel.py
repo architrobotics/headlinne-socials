@@ -22,7 +22,7 @@ from ...config import SLIDE_H, SLIDE_W, WEBSITE
 from ...logging_setup import get_logger
 from ...models import InstagramCarousel, Slide
 from .. import fonts, pip as _pip, plate as plate_mod, theme
-from . import direction, overlay, paper, sets, voxel
+from . import assets, direction, overlay, paper, poster, sets, voxel
 
 log = get_logger("render.studio.carousel")
 
@@ -248,6 +248,8 @@ def _scale(slide, carousel, story, spec, loader):
     canvas.alpha_composite(note, (MARGIN - 40, y))
     y += note.height - 20
     room = SLIDE_H - 40 - y
+    if slide.asset and _place_asset(canvas, slide.asset, y, room):
+        return canvas
     plate_img = None
     if story is not None and room >= 300:
         ph = min(380, room - 20)
@@ -262,6 +264,16 @@ def _scale(slide, carousel, story, spec, loader):
     elif room >= 380:
         _place_pip(canvas, slide, spec)
     return canvas
+
+
+def _place_asset(canvas: Image.Image, path: str, top: int, room: int) -> bool:
+    """Lay a custom asset in the space under the cards. False if it cannot fit."""
+    img = assets.load(path)
+    if img is None or room < 240:
+        return False
+    img = assets.fit(img, CARD_W + 40, room)
+    canvas.alpha_composite(img, ((SLIDE_W - img.width) // 2, top + (room - img.height) // 2))
+    return True
 
 
 def _big_stat(figure: str, unit: str) -> Image.Image:
@@ -290,6 +302,9 @@ def _twist(slide, carousel, story, spec, loader):
                       head_start=80, head_min=48, max_h=700)
     canvas.alpha_composite(card, (MARGIN - 40, CARD_TOP))
     bottom = CARD_TOP + card.height
+    if slide.asset and _place_asset(canvas, slide.asset, bottom - 20,
+                                    SLIDE_H - 30 - (bottom - 20)):
+        return canvas
     if SLIDE_H - bottom >= 380:
         box = _place_pip(canvas, slide, spec)
         _say(canvas, slide, box)
@@ -340,6 +355,33 @@ _RENDERERS = {"cover": _cover, "scale": _scale, "twist": _twist,
               "sources": _sources, "cta": _cta}
 
 
+def _picture(slide, story, loader) -> Image.Image | None:
+    """The slide's own art: a custom asset first, then the article's photo.
+
+    Only the photo rung of the plate ladder. A generated scene or a chart beside
+    a number the size of the slide is decoration, and Pip does that better.
+    """
+    if slide.asset:
+        img = assets.load(slide.asset)
+        if img is not None:
+            return assets.fit(img, SLIDE_W - 2 * poster.EDGE, 520)
+    if slide.role != "scale" or story is None:
+        return None
+    img, rung = plate_mod.for_story(story, loader, width=700, height=430, angle=-1.6)
+    return img if rung == "photo" else None
+
+
+def _poster(slide, carousel, story, spec, loader) -> Image.Image:
+    """Draw the slide as a poster, or in the room it used to be if that fails."""
+    try:
+        return poster.slide(slide, carousel, story, spec,
+                            picture=_picture(slide, story, loader))
+    except Exception as exc:  # noqa: BLE001 - one bad slide must not cost the post
+        log.error("poster %s slide failed (%s), drawing the room", slide.role, exc,
+                  exc_info=True)
+        return _RENDERERS.get(slide.role, _twist)(slide, carousel, story, spec, loader)
+
+
 def render_carousel(carousel: InstagramCarousel, out_dir: Path, loader) -> list[Path]:
     """Render every slide to a PNG in the studio style."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -352,8 +394,7 @@ def render_carousel(carousel: InstagramCarousel, out_dir: Path, loader) -> list[
             # The second lock: generate/instagram.py clears these too.
             slide.pose, slide.say = "", ""
         spec = specs.get(slide.role, specs["cover"])
-        render = _RENDERERS.get(slide.role, _twist)
-        img = render(slide, carousel, story, spec, loader)
+        img = _poster(slide, carousel, story, spec, loader)
         path = out_dir / f"slide_{i}.png"
         img.convert("RGB").save(path, "PNG")
         slide.image_file = str(path)

@@ -217,13 +217,27 @@ Instagram's caption block, handle, audio strip and action rail sit exactly there
 
 **It is narrated, and the narration drives the edit.** Each cut lasts as long as
 the voice needs rather than as long as the code guesses the text takes to read.
-The whole script goes to Gemini TTS as **one request per reel** - it used to be
-one per beat plus the sign-off, which on the free tier's three-per-minute limit
-meant eight calls spaced 21 seconds apart and several minutes of waiting per run.
-The trade is that sync comes from word-count proportions rather than measured
-clips, which is imperceptible for kinetic text and nothing is lip-synced. If
-speech fails for any reason the reel still ships: it falls back to reading-speed
-pacing and a silent track, and the burned-in captions carry it.
+Gemini TTS reads the whole script in **one request per reel**, as one continuous
+performance. The script carries its own pause marks (`transcript` in
+`render/voice.py`): one at every cut, and one before the last sentence of the
+opening and of the turn. The cuts are then found by matching each sentence to the
+pause that ends it (`split_takes`), so the picture changes on the word, and any
+silence over half a second is trimmed (`tighten`). The style line is kept to a few words, because
+long character notes make the voice drift.
+
+Two voices take turns, one day each: Puck, who is upbeat, and Algieba, who sounds
+like the news. `python -m headlinne results` asks Buffer what each post earned and
+compares them, with the old silent reels as the baseline. It runs after every
+daily job and says nothing is decided until each voice has ten reels. This
+repository is public, so there it writes every figure against the account's own
+typical reel; run it on your own machine, with `BUFFER_ACCESS_TOKEN` in `.env`, for
+the real numbers.
+
+If Gemini cannot, a small open model on the rendering machine reads it
+(`render/local_voice.py`, Kokoro). It needs no key and has no quota, but it sounds
+synthetic, so it is only the backup. It gets names and figures wrong unless they
+are respelled first (`say_as`); add a name there when it does. If both fail the
+reel still ships, with reading-speed pacing and a silent track.
 
 On a thin news day, when the top story scores below the bar, the reel teaches an
 evergreen idea from `config.EDUCATION_TOPICS` instead. A news explainer is worth
@@ -234,19 +248,33 @@ loans exist.
 
 One carousel, **one story**, five slides doing five different jobs:
 
-| Slide | Job | Tone |
+| Slide | Job | What it looks like |
 | --- | --- | --- |
-| `cover` | what happened | coral |
-| `scale` | how big, one number set enormous and what it compares to | terracotta |
-| `twist` | the thing you did not already know | marigold |
-| `sources` | the receipt, in full, with every outlet named | mint |
-| `cta` | the domain, as the loudest object on the slide | terracotta |
+| `cover` | what happened | Pip close up on a set, the headline on torn paper strips, the surprise words on colour |
+| `scale` | how big | one number the size of the slide, exactly as the source writes it |
+| `twist` | the thing you did not already know | a label written for this story, a line, a sentence |
+| `sources` | the receipts | each outlet's own headline pinned to a board |
+| `cta` | the question | two honest answers, and what happens next |
+
+They are drawn by `render/studio/poster.py`. A slide that fails there is drawn
+the way it used to be (`render/studio/carousel.py`), and a carousel that fails
+there falls back to the paper style.
+
+**No post asks for a like, a share, a save, a tag or a comment.** Instagram says
+it may stop recommending posts that explicitly ask for engagement, and an account
+this size reaches new people only by being recommended. A real question is fine.
+
+**The writer gets every outlet's report, not just one.** `news/corroborate.py`
+attaches up to five other write-ups of the same event (`Story.reports`), and a
+figure from any of them counts as sourced. They never change the count on the
+source strip, which stays with the strict match, but an outlet whose figure is
+printed is always named.
 
 That shape is the whole change. The old carousel was a listicle, a cover then
 three or five unrelated stories under identical layouts, and a list has no reason
 to be swiped past its second entry. An argument does: each slide answers the
 question the previous one raised, which is what carries a reader to the last
-slide where the call to action lives.
+slide, where there is something to answer.
 
 The order is enforced. `quality/visual.py` rejects a carousel whose roles are out
 of sequence, because the order *is* the argument.
@@ -254,17 +282,18 @@ of sequence, because the order *is* the argument.
 ### The story card (1 a day, 9:30 PM IST)
 
 One article, walked through from start to finish, on a single image. A carousel
-asks for a swipe, and every swipe is another chance to leave. This asks for a
-save instead, which is worth far more to a post's reach.
+asks for a swipe, and every swipe is another chance to leave. This one is worth
+saving on its own.
 
 The rail is always the same four stops, fixed in code and not up to the model:
 **what happened**, **how we got here**, **why it matters**, **what to watch**. A
 reader who has seen one knows where the "does this affect me" line will be before
 they have finished the headline.
 
-The layout measures the steps first and hands the headline whatever is left, and
-it **shrinks the type rather than cutting a line**. The step most likely to run
-long is "why it matters", which is the one a reader came for.
+The top half is a poster, Pip and the headline, and the four stops sit below as
+notes. Each stop is capped at 78 characters so it can be read on a phone, and the
+layout **shrinks the type rather than cutting a line**. The step most likely to
+run long is "why it matters", which is the one a reader came for.
 
 ### The X cards (1200 x 675)
 
@@ -514,8 +543,8 @@ Every post follows the same voice, enforced in code:
 
 The shared style guide also pushes for **honest hooks** (lead with the most
 interesting concrete fact, create curiosity through substance rather than
-withholding), **engagement** (captions end with a genuine question, carousels
-invite a follow and a save) and **accuracy** (only claim what the sources
+withholding), **engagement** (captions end with a genuine question and never beg
+for a share or a save) and **accuracy** (only claim what the sources
 support, never overstate certainty). Impressions are earned by being genuinely
 interesting and correct, not by hyping.
 
@@ -716,14 +745,23 @@ Add these as **variables** (plain, non-secret):
 | `REEL_STYLE` | `studio` | `studio`: Pip on a cut-paper set with taped titles, word chips and a lower third. `paper`: the earlier flat page |
 | `REEL_CRF` | `20` | x264 quality for paper-style reels (lower is better and bigger) |
 | `REEL_STUDIO_CRF` | `23` | x264 quality for studio reels, whose textures cost more bitrate |
-| `CAROUSEL_STYLE` | `studio` | `studio`: each slide on a cut-paper set with paper cards and papercraft Pip. `paper`: the earlier flat page |
+| `CAROUSEL_STYLE` | `studio` | Carousel and story card. `studio`: posters, with papercraft Pip close up and the headline on paper strips. `paper`: the earlier flat page |
 | `REEL_PRESET` | `veryfast` | x264 speed preset |
-| `REEL_VOICEOVER` | `true` | Narrate reels with Gemini TTS |
-| `REEL_TTS_MODEL` | `gemini-3.1-flash-tts-preview` | Speech model |
-| `REEL_VOICE_NEWS` | `Charon` | Voice for the morning news reel |
-| `REEL_VOICE_EDUCATION` | `Kore` | Voice for the evening lesson |
+| `REEL_VOICEOVER` | `true` | Narrate reels |
+| `REEL_VOICE_ENGINE` | `gemini` | Who reads first. The other one, `local`, is the backup |
+| `REEL_TTS_MODEL` | `gemini-3.8-flash-tts` | Gemini speech model |
+| `REEL_VOICE_NEWS` | `Puck,Algieba` | Pip's voices on the news reel, taking turns day by day. One name keeps him to one. Audition others with `python -m headlinne voices` |
+| `REEL_VOICE_EDUCATION` | `Puck,Algieba` | The same, for the evergreen lesson |
+| `REEL_VOICE_SOBER` | `Algieba` | Voice for sensitive stories, which Pip is kept out of |
+| `REEL_VOICE_LONGEST_PAUSE` | `0.55` | Longest silence left inside a Gemini reading, in seconds |
+| `PIP_VOICE` | `am_fenrir` | The backup voice, or a blend such as `am_fenrir:0.7+am_puck:0.3` |
+| `PIP_VOICE_SPEED` | `1.05` | How fast the backup talks |
+| `PIP_VOICE_SOBER` | `bf_emma` | The backup for sensitive stories |
+| `REEL_MUSIC` | `false` | Lay a licensed Instagram track under the reel. Needs the Buffer channel connected through Facebook |
+| `REEL_MUSIC_QUERY` | `lofi instrumental` | What to search Instagram's music library for |
+| `REEL_MUSIC_VOLUME` | `12` | Music volume under the voice, out of 100 |
 | `REEL_TTS_MIN_INTERVAL` | `21` | Seconds between speech calls. Rarely applies now that a reel costs one call |
-| `REEL_TTS_FALLBACK_MODELS` | `gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts` | Comma-separated models to fall through to when the primary hits its quota |
+| `REEL_TTS_FALLBACK_MODELS` | `gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview` | Comma-separated models to fall through to when the primary hits its quota |
 | `FFMPEG_BINARY` | empty | Path to ffmpeg, if it is not on `PATH` |
 | `REDDIT_ENGAGEMENT_CAP` | `12` | Max Reddit drafts per run (hard-capped at 25) |
 
@@ -938,6 +976,7 @@ headlinne-social/
 │   │   ├── story_card.py    The single-image walk-through layout
 │   │   ├── motion.py        Encoder, easing, frames piped into ffmpeg
 │   │   ├── graphics.py      Explanatory devices for educational reels
+│   │   ├── local_voice.py   The backup voice, and how names and figures are said
 │   │   ├── voice.py         Narration track, and the pacing it dictates
 │   │   └── reel.py          Frame rendering, the element trace, the encode
 │   ├── reddit/              Reddit opportunity finder + human-review assistant
@@ -1058,17 +1097,23 @@ browser window to check it plays.
 available". On a runner this should never happen, since `imageio-ffmpeg` is in
 `requirements.txt`. Locally, install ffmpeg or set `FFMPEG_BINARY`.
 
-**Reels publish but are silent.** Look for "falling back to silence" in the
-generate log, which names the beat that failed. In order of likelihood:
+**Reels publish but are silent.** The run shows a "Reel has no voice" warning on
+its summary page, `python -m headlinne status` reports three in a row, and the
+generate log has the reason beside "TTS". Both voices have to fail for this: look
+for "the local voice could not narrate" and the line above it for why. For Gemini,
+in order of likelihood:
 
-1. **Speech quota.** The free tier is three TTS requests a minute and a daily
+1. **A 404 on every speech model.** Speech is only served on the `v1beta` API,
+   which `gemini/tts.py` pins, and models retire: compare `REEL_TTS_MODEL` with
+   https://ai.google.dev/gemini-api/docs/deprecations.
+2. **Speech quota.** The free tier is three TTS requests a minute and a daily
    cap on top of that. A reel costs **one** request, so hitting this now means
    either the daily cap or a key without speech access - check the next item
    before touching `REEL_TTS_MIN_INTERVAL`.
-2. **Model access.** `REEL_TTS_MODEL` must be a model your key can reach. The
+3. **Model access.** `REEL_TTS_MODEL` must be a model your key can reach. The
    speech models are separate from the text model, so a `GEMINI_API_KEY` that
    generates copy fine does not by itself guarantee TTS access.
-3. **An empty repository variable.** Only if you have created `REEL_VOICEOVER`
+4. **An empty repository variable.** Only if you have created `REEL_VOICEOVER`
    and left it blank, which now reads as "not configured" rather than "off".
 
 The reel is still correct and still publishes either way, it just loses the

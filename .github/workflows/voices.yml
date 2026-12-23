@@ -1,0 +1,46 @@
+name: Audition voices for Pip
+
+# Speaks one line in several voices and attaches the WAVs to the run, so Pip's
+# voice can be chosen by ear. Gemini's names (Puck) need the key that only lives
+# here. To switch, set the REEL_VOICE_NEWS and REEL_VOICE_EDUCATION repository
+# variables. Names like am_fenrir are the backup voice's, set with PIP_VOICE.
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: "Comma-separated voice names, Kokoro or Gemini"
+        required: true
+        default: "Puck,Achird,Zubenelgenubi,Sadachbia,Algieba"
+
+permissions:
+  contents: read
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Keep the backup voice between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/headlinne/kokoro
+          key: kokoro-v1.0
+
+      - name: Speak
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOICES: ${{ inputs.voices }}
+        run: python -m headlinne voices --voices "$VOICES"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pip-voices
+          path: preview/voices/

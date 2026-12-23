@@ -28,13 +28,13 @@ import math
 import re
 from functools import lru_cache
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from ...config import REEL_H, REEL_MAX_SECONDS, REEL_MIN_SECONDS, REEL_VOICE_LEAD_IN, REEL_W
 from ...logging_setup import get_logger
 from ...models import Reel, ReelBeat
-from .. import graphics, theme
-from . import direction, overlay, paper, sets, voxel
+from .. import graphics, pip as _pip, theme
+from . import direction, overlay, paper, poster, sets, voxel
 
 log = get_logger("render.studio")
 
@@ -48,7 +48,7 @@ STAT_POS = (44, 404)
 SOURCE_TOP = 430
 LOWER_THIRD_TOP = 1104
 CHIPS_TOP = 1316
-STAMP_CENTRE = (720, 880)
+STAMP_CENTRE = (REEL_W // 2, 760)
 COMMENT_TOP = 556
 
 # How long the chapter change whips, and how far.
@@ -107,6 +107,47 @@ def _put(frame: Image.Image, img: Image.Image, x: int, y: int) -> None:
 _GRADE: list = []
 
 
+def _window(spec, scale: float) -> tuple[float, float]:
+    """The corner of the set a camera this close sees, in set coordinates.
+
+    Framed so the floor line lands four fifths of the way down. From further
+    back it sat at two thirds, and the rest of every frame was floorboards.
+    """
+    built = sets.build(spec)
+    w, h = sets.SET_W / scale, sets.SET_H / scale
+    return (max(0.0, min(sets.SET_W - w, built.pip[0] - w / 2)),
+            max(0.0, min(sets.SET_H - h, sets.FLOOR_MARK - h * 0.80)))
+
+
+@lru_cache(maxsize=16)
+def _closer(spec, scale: float, blur: int, front: bool) -> Image.Image | None:
+    """The set as a nearer camera sees it: enlarged, and soft behind Pip.
+
+    `front` asks for whatever stands before him instead, enlarged to match.
+    """
+    built = sets.build(spec)
+    layer = built.front if front else built.back
+    if layer is None:
+        return None
+    x0, y0 = _window(spec, scale)
+    if front:
+        full = Image.new("RGBA", (sets.SET_W, sets.SET_H), (0, 0, 0, 0))
+        full.paste(layer, built.front_at)
+        layer = full
+    out = layer.transform((sets.SET_W, sets.SET_H), Image.AFFINE,
+                          (1 / scale, 0, x0, 0, 1 / scale, y0), resample=Image.BICUBIC)
+    if blur and not front:
+        out = out.filter(ImageFilter.GaussianBlur(blur))
+    return out
+
+
+@lru_cache(maxsize=64)
+def _crown(cell: int) -> int:
+    """How far below the top of a hatless figure his head starts."""
+    box = voxel.figure(theme.CYCLES["idle"]()[0], cell=cell).getchannel("A").getbbox()
+    return box[1]
+
+
 @lru_cache(maxsize=4)
 def _sheet(w: int, h: int) -> Image.Image:
     return paper.rect(w, h, (246, 242, 232), key=("sheet", w, h))
@@ -119,6 +160,12 @@ def _grade_layer() -> Image.Image:
         layer.alpha_composite(paper.vignette(REEL_W, REEL_H))
         _GRADE.append(layer)
     return _GRADE[0]
+
+
+@lru_cache(maxsize=8)
+def _hook_title(text: str, accent: str) -> Image.Image:
+    return poster.headline_strips(text, accent, width=REEL_W - 2 * MARGIN, height=500,
+                                  start=176, minimum=72, max_lines=4, centre=True)
 
 
 def _ease(t: float) -> float:
@@ -190,6 +237,13 @@ class StudioFrames:
         if not groups:
             return []
         start, end = self._beat_span(index)
+        if self.reel.has_voiceover and \
+                len(beat.word_starts) == sum(len(g) for g in groups):
+            out, first = [], 0
+            for g in groups:
+                out.append((start + beat.word_starts[first], g))
+                first += len(g)
+            return out
         lead = REEL_VOICE_LEAD_IN if index == 0 else 0.0
         speak = max(0.4, (end - start) - lead - 0.25)
         total = sum(len(g) for g in groups)
@@ -218,16 +272,34 @@ class StudioFrames:
         seconds_in = t - start
 
         built = sets.build(look.spec)
-        scene = built.back.copy()
-        board_box = self._draw_board(scene, built, beat, local)
-        self._blink(scene, built, t)
-        self._draw_pip(scene, built, look, t)
-        if built.front is not None and board_box is None:
-            # A board beat drops the foreground props: the board is the
-            # subject, and a desk in front of it is clutter.
-            scene.alpha_composite(built.front, built.front_at)
+        framing = direction.SHOTS.get(look.shot)
+        if framing:
+            _cell, _head, scale, blur = framing
+            scene = _closer(look.spec, scale, blur, False).copy()
+            board_box = None
+            if not blur:
+                x0, y0 = _window(look.spec, scale)
+                self._blink(scene, built, t, scale, x0, y0)
+            self._draw_pip(scene, built, look, t)
+            # In a medium shot he stands behind the desk. Closer than that the
+            # camera has moved past it.
+            front = _closer(look.spec, scale, blur, True) if scale < 1.3 else None
+            if front is not None:
+                scene.alpha_composite(front)
+        else:
+            scene = built.back.copy()
+            board_box = self._draw_board(scene, built, beat, local)
+            self._blink(scene, built, t)
+            self._draw_pip(scene, built, look, t)
+            if built.front is not None and board_box is None:
+                # A board beat drops the foreground props: the board is the
+                # subject, and a desk in front of it is clutter.
+                scene.alpha_composite(built.front, built.front_at)
 
-        frame, cam = self._camera(scene.convert("RGB"), look, local, seconds_in, index)
+        punch = board_box is None and end - start >= direction.PUNCH_MIN_SECONDS \
+            and local >= 0.5
+        frame, cam = self._camera(scene.convert("RGB"), look, local, seconds_in, index,
+                                  punch=direction.PUNCH_ZOOM if punch else 1.0)
         self._finish(frame, t)
         if board_box is not None:
             self._note(f"graphic-{beat.graphic}", *self._to_frame(board_box, cam))
@@ -258,27 +330,61 @@ class StudioFrames:
             dark = False
         accent = theme.safe_fill(self.looks[0].spec.accent, theme.DISPLAY_ONLY_MIN_PX)
         progress = _ease((local - GRAPHIC_FROM) / (GRAPHIC_TO - GRAPHIC_FROM))
+        if device == "split":
+            poster.versus(scene, progress, area=(x0, y0, x1, y1), data=beat.data or {})
+            return (x0, y0, x1, y1)
         graphics.draw_device(scene, device, progress, area=(x0, y0, x1, y1),
                              data=beat.data or {}, accent=accent, dark=dark)
         return (x0, y0, x1, y1)
 
-    def _blink(self, scene, built, t) -> None:
+    def _blink(self, scene, built, t, scale: float = 1.0, x0: float = 0.0,
+               y0: float = 0.0) -> None:
         if not built.lights:
             return
         d = ImageDraw.Draw(scene)
         for k, (x, y, r) in enumerate(built.lights):
+            x, y, r = (x - x0) * scale, (y - y0) * scale, r * scale
             if int(t * 3 + k * 7) % 5 == 0:
                 d.ellipse([x - r, y - r, x + r, y + r], fill=(30, 40, 50))
+
+    def _hook_face(self, t: float) -> str:
+        """Wide eyes for the opening, with one blink in the middle of it.
+
+        The alarm cycle's lids are half shut, which reads as bored close up. So
+        the blink stays clear of the first frame, which is what stops a scroll,
+        and of the cover, which is taken late in the beat and is permanent.
+        """
+        blink = 0.45 * self._beat_span(0)[1]
+        return "alert" if blink <= t < blink + 0.16 else "shocked"
 
     def _draw_pip(self, scene, built, look, t) -> None:
         if not look.pose or self.sensitive:
             return
         grid = theme.pip_frame(self._cycle(look.pose), t)
+        if look.shot == "hook" and look.pose in ("alarm", "jump", "bounce", "talk"):
+            grid = _pip.SPRITES[self._hook_face(t)]
         fig = voxel.figure(grid, cell=look.cell, hat=look.hat)
         fx, fy = built.pip
-        if look.cell == direction.PIP_CELL_BOARD:
-            # Under the board's corner, presenting it rather than blocking it.
-            fx, fy = sets.SET_W - 250, sets.FLOOR_MARK + 30
+        head_at = direction.BOARD_HEAD if look.shot == "board" else \
+            direction.SHOTS.get(look.shot, (0, 0))[1]
+        if head_at:
+            # Placed by the top of his head: the face is the shot, and it has to
+            # land between the title and the word chips whatever he is wearing.
+            bare = voxel.figure(grid, cell=look.cell)
+            head = int(head_at * 1.047) + 50             # frame to set space
+            y = head - _crown(look.cell) - (fig.height - bare.height)
+            lean = 0.0 if look.shot == "board" else 0.35
+            x = int(sets.SET_W / 2 + (fx - sets.SET_W / 2) * lean) - fig.width // 2
+            y += int(5 * math.sin(t * 2.4))
+            shadow = voxel.contact_shadow(int(fig.width * 0.72))
+            scene.alpha_composite(shadow, (x + (fig.width - shadow.width) // 2,
+                                           min(sets.SET_H - shadow.height - 1,
+                                               y + fig.height - shadow.height // 2
+                                               - int(look.cell * 0.6))))
+            layer = Image.new("RGBA", scene.size, (0, 0, 0, 0))
+            layer.paste(fig, (x, y))
+            scene.alpha_composite(layer)
+            return
         bob = int(3 * math.sin(t * 2.4))
         shadow = voxel.contact_shadow(int(fig.width * 0.72))
         scene.alpha_composite(shadow, (fx - shadow.width // 2, fy - shadow.height // 2))
@@ -287,9 +393,9 @@ class StudioFrames:
         scene.alpha_composite(fig, (fx - fig.width // 2, fy - fig.height + pad + bob))
 
     # ---- camera ----------------------------------------------------------- #
-    def _camera(self, scene, look, local, seconds_in, index):
+    def _camera(self, scene, look, local, seconds_in, index, punch: float = 1.0):
         z0, z1 = look.zoom
-        z = z0 + (z1 - z0) * _ease_in_out(local)
+        z = (z0 + (z1 - z0) * _ease_in_out(local)) * punch
         # z=1.0 shows the whole set; z=1.1 shows exactly 1080x1920 of it at 1:1.
         cw, ch = sets.SET_W / z, sets.SET_H / z
         px, py = look.pan
@@ -350,7 +456,14 @@ class StudioFrames:
         text = self._chapter_text(index, beat)
         if not text:
             return
-        img = overlay.title(text, max_w=REEL_W - 2 * MARGIN + 40)
+        # The opening strip is the cover. A board on the same beat needs the
+        # room, so there it stays a normal title.
+        hero = index == 0 and not beat.graphic
+        if hero:
+            # The same type as the covers in the grid: this frame is one of them.
+            img = _hook_title(text, "" if self.sensitive else beat.accent)
+        else:
+            img = overlay.title(text, max_w=REEL_W - 2 * MARGIN + 40)
         age = self._chapter_age(index, seconds_in)
         e = _ease(age / 0.22)
         x = (REEL_W - img.width) // 2
@@ -359,8 +472,15 @@ class StudioFrames:
             img = img.copy()
             img.putalpha(img.getchannel("A").point(lambda a: int(a * e)))
         _put(frame, img, x, y)
-        # Traced as the paper strip, not the tape scraps or the shadow.
-        self._note("title", x + 40, y + 30, x + img.width - 40, y + img.height - 26)
+        # Traced as the paper, not the tape scraps or the shadow.
+        inked = img.getchannel("A").point(lambda a: 255 if a > 200 else 0).getbbox() \
+            if hero and e >= 1 else (40, 30, img.width - 40, img.height - 26)
+        self._note("title", x + inked[0], y + inked[1], x + inked[2], y + inked[3])
+
+    def _below_title(self, top: int) -> int:
+        """`top`, pushed down when the title above it runs past one line."""
+        title = next((b for b in self.trace if b[0] == "title"), None)
+        return max(top, title[4] + 4) if title else top
 
     def _stat_for(self, index: int) -> dict:
         beat = self.reel.beats[index]
@@ -387,7 +507,7 @@ class StudioFrames:
         img = overlay.stat_card(str(stat["value"]), str(stat.get("label", "")),
                                 progress=count)
         x = STAT_POS[0] - int((1 - p) * 420)
-        y = STAT_POS[1]
+        y = self._below_title(STAT_POS[1])
         _put(frame, img, x, y)
         pad = paper.pad_for((5, 10), 10)
         self._note("stat", max(x + pad, MARGIN - 30), y + pad,
@@ -399,7 +519,7 @@ class StudioFrames:
             return
         img = overlay.source_tag(self.reel.sources, max_w=420)
         x = REEL_W - MARGIN - img.width + 20
-        y = SOURCE_TOP
+        y = self._below_title(SOURCE_TOP)
         pad = paper.pad_for((3, 6), 6)
         box = (x + pad, y + pad, x + img.width - pad, y + img.height - pad)
         if has_stat:
@@ -430,12 +550,11 @@ class StudioFrames:
         s = overlay.slam_scale(age)
         if s <= 0:
             return
-        img = overlay.stamp(beat.stamp, beat.stamp_tone or "neutral")
+        img = overlay.stamp_slip(beat.stamp, beat.stamp_tone or "neutral")
         if abs(s - 1) > 0.01:
             img = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))),
                              Image.BILINEAR)
         cx, cy = STAMP_CENTRE
-        cx = min(cx, REEL_W - MARGIN - img.width // 2 + 20)
         x, y = cx - img.width // 2, cy - img.height // 2
         _put(frame, img, x, y)
         if s == 1.0:

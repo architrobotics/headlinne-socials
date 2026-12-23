@@ -554,6 +554,19 @@ _RENDERERS = {
     "split": draw_split,
 }
 
+
+def _draw_asset(canvas, t, *, area, accent, data):
+    # A custom piece made for one story (render/studio/assets.py). Imported
+    # late: the studio package imports this module.
+    from .studio.assets import draw_asset
+
+    draw_asset(canvas, t, area=area, accent=accent, data=data)
+
+
+# Not in DEVICES on purpose: the script model never proposes it. Only a
+# hand-made (Claude-directed) reel supplies an asset, with a real file behind it.
+_RENDERERS["asset"] = _draw_asset
+
 # The devices that box a label and so have to know which ground they are on.
 # The rest draw bars, dots and type straight onto it and read correctly either
 # way, so they are not given a parameter they would ignore.

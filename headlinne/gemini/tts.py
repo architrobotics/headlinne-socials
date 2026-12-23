@@ -11,15 +11,26 @@ worse reel. A run that dies because a speech endpoint was busy is a lost day. So
 every failure here is recoverable by the caller, which falls back to a silent
 track and still ships the video.
 
-**The style direction is a prompt, not a parameter.** Gemini TTS takes
-plain-language delivery notes in the text itself, and without one it reads news
-copy with an advertisement's cadence. The direction lives in
-``config.REEL_VOICE_STYLE`` so it can be tuned without touching this file.
+**The style direction is data, and where it goes depends on the model.** Without
+one, Gemini reads news copy with an advertisement's cadence. The 3.8 models take
+it as `speech_metadata.style` beside a transcript they read *verbatim*; the
+older ones take it as a line of prose above the script. Sending a 3.8 model the
+old shape would have it read the stage direction aloud, so each family has its
+own request below. The words live in ``config.REEL_VOICE_STYLE``.
+
+**The API version is pinned, on purpose.** Speech only exists on ``v1beta``.
+google-genai 3.0.0 (6 Nov 2026) moved the SDK's default to ``v1``, requirements
+asked for any version, and from the next morning every speech call was a 404 and
+every reel went out silent for six weeks on a green build.
 """
 
 from __future__ import annotations
 
+import base64
+import io
+import re
 import time
+import wave
 
 from ..config import (REEL_TTS_FALLBACK_MODELS, REEL_TTS_MAX_RETRIES,
                       REEL_TTS_MIN_INTERVAL, REEL_TTS_MODEL, REEL_VOICE_STYLE,
@@ -28,12 +39,40 @@ from ..logging_setup import get_logger
 
 log = get_logger("gemini.tts")
 
+# See the module docstring: the SDK's own default serves no speech models.
+API_VERSION = "v1beta"
+
 _BYTES_PER_SECOND = TTS_SAMPLE_RATE * TTS_SAMPLE_WIDTH * TTS_CHANNELS
 
 # Quota detection lives in client.py so the text and speech clients cannot
 # disagree about what "out of quota" looks like. It was written here first.
 from .client import is_rate_limit as _is_rate_limit  # noqa: E402
 from .client import retry_after as _retry_after  # noqa: E402
+
+
+def _status(exc: Exception) -> int:
+    """The HTTP status an SDK error carries, or 0 when it has none.
+
+    The two halves of the SDK raise different classes (`code` on one,
+    `status_code` on the other), and both print the number first.
+    """
+    for name in ("code", "status_code"):
+        value = getattr(exc, name, None)
+        if isinstance(value, int):
+            return value
+    match = re.match(r"\D{0,24}([45]\d\d)\b", str(exc))
+    return int(match.group(1)) if match else 0
+
+
+def _is_permanent(exc: Exception) -> bool:
+    """A refusal that waiting cannot fix: a retired model, a bad request."""
+    return 400 <= _status(exc) < 500 and not _is_rate_limit(exc)
+
+
+def speaks_interactions(model: str) -> bool:
+    """Whether a model takes the Interactions request (Gemini 3.8 and later)."""
+    match = re.match(r"gemini-(\d+)(?:\.(\d+))?", model or "")
+    return bool(match) and (int(match.group(1)), int(match.group(2) or 0)) >= (3, 8)
 
 
 def pcm_seconds(pcm: bytes) -> float:
@@ -100,27 +139,32 @@ class TTSClient:
         except ImportError:  # pragma: no cover - dependency is in requirements
             log.warning("google-genai is not installed, so reels will have no voiceover.")
             return False
-        self._client = genai.Client(api_key=self._api_key)
+        self._client = genai.Client(api_key=self._api_key,
+                                    http_options={"api_version": API_VERSION})
         return True
 
-    def synthesize(self, text: str, *, voice: str, style: str = "") -> bytes | None:
-        """Speak one line. Returns raw PCM, or None if it could not be produced.
-
-        `style` is a key into ``config.REEL_VOICE_STYLE`` ("news" or "education"),
-        not the direction itself, so both reels stay consistent with whatever is
-        configured there.
-        """
-        text = (text or "").strip()
-        if not text:
-            return None
-        if not self._ensure_client():
-            return None
-
-        direction = REEL_VOICE_STYLE.get(style, "")
-        prompt = f"{direction}\n\n{text}" if direction else text
+    def _speak(self, model: str, text: str, voice: str,
+               direction: str) -> bytes | None:
+        """One request to one model, in the shape that model expects."""
+        if speaks_interactions(model):
+            part: dict = {"type": "text", "text": text}
+            if direction:
+                part["annotations"] = [{"type": "speech_metadata",
+                                        "style": direction}]
+            reply = self._client.interactions.create(
+                model=model,
+                input=[{"type": "user_input", "content": [part]}],
+                response_format={"type": "audio", "mime_type": "audio/l16",
+                                 "sample_rate": TTS_SAMPLE_RATE},
+                generation_config={"speech_config": [{"voice": voice}]},
+            )
+            return _as_pcm(getattr(getattr(reply, "output_audio", None),
+                                   "data", None))
 
         from google.genai import types
 
+        # The older models read the 3.8 pause marks out loud.
+        text = re.sub(r"\s*<[a-z -]+>", "", text)
         config = types.GenerateContentConfig(
             response_modalities=["AUDIO"],
             speech_config=types.SpeechConfig(
@@ -129,8 +173,26 @@ class TTSClient:
                 )
             ),
         )
+        prompt = f"{direction}\n\n{text}" if direction else text
+        return _as_pcm(_extract_audio(self._client.models.generate_content(
+            model=model, contents=prompt, config=config)))
 
+    def synthesize(self, text: str, *, voice: str, style: str = "") -> bytes | None:
+        """Speak one line. Returns raw PCM, or None if it could not be produced.
+
+        `style` is a key into ``config.REEL_VOICE_STYLE``, not the direction
+        itself, so every reel stays consistent with whatever is configured there.
+        """
+        text = (text or "").strip()
+        if not text:
+            return None
+        if not self._ensure_client():
+            return None
+
+        direction = REEL_VOICE_STYLE.get(style, "")
         last_err: Exception | None = None
+        # Models that refused for a reason no wait will change.
+        gone: set[str] = set()
         for round_number in range(1, REEL_TTS_MAX_RETRIES + 1):
             waits: list[float] = []
 
@@ -139,12 +201,12 @@ class TTSClient:
             # so we move on immediately and only sleep once nothing is left.
             for index in range(self._model_index, len(self.models)):
                 model = self.models[index]
+                if model in gone:
+                    continue
                 self._wait_for_slot()
                 try:
-                    response = self._client.models.generate_content(
-                        model=model, contents=prompt, config=config)
+                    pcm = self._speak(model, text, voice, direction)
                     self._last_call = time.monotonic()
-                    pcm = _extract_audio(response)
                     if pcm:
                         if index != self._model_index:
                             log.info("TTS now using %s", model)
@@ -157,12 +219,24 @@ class TTSClient:
 
                 if _is_rate_limit(last_err):
                     waits.append(_retry_after(last_err) or 30.0)
-                    if index + 1 < len(self.models):
-                        log.info("%s is rate limited, trying %s",
-                                 model, self.models[index + 1])
+                    log.info("%s is rate limited", model)
                     continue
-                break  # a real error, not quota: another model will not help
+                if _is_permanent(last_err):
+                    log.warning("%s refused outright, not retrying it: %s",
+                                model, last_err)
+                    gone.add(model)
+                    if _status(last_err) != 404:
+                        # A request it calls malformed is malformed for every
+                        # model that takes the same shape. A missing model says
+                        # nothing about the next one, so 404 only rules out one.
+                        gone.update(m for m in self.models
+                                    if speaks_interactions(m)
+                                    == speaks_interactions(model))
+                    continue
+                break  # a server or network fault: wait, then try again
 
+            if gone.issuperset(self.models[self._model_index:]):
+                break
             if round_number >= REEL_TTS_MAX_RETRIES:
                 break
 
@@ -173,9 +247,29 @@ class TTSClient:
                         "rate limited" if waits else "error", wait)
             time.sleep(wait)
 
-        log.error("TTS failed for %r after %d rounds across %d model(s): %s",
-                  text[:60], REEL_TTS_MAX_RETRIES, len(self.models), last_err)
+        log.error("TTS failed for %r across %d model(s): %s",
+                  text[:60], len(self.models), last_err)
         return None
+
+
+def _as_pcm(data) -> bytes | None:
+    """Raw 24 kHz mono PCM, whatever wrapper the audio arrived in.
+
+    The newer endpoint returns base64 text, and a WAV file when it ignores the
+    format we asked for. A RIFF header written into the track as samples is an
+    audible click, and a different rate is Pip at the wrong speed.
+    """
+    if not data:
+        return None
+    if isinstance(data, str):
+        data = base64.b64decode(data)
+    if not data.startswith(b"RIFF"):
+        return data
+    with wave.open(io.BytesIO(data), "rb") as wf:
+        shape = (wf.getframerate(), wf.getsampwidth(), wf.getnchannels())
+        if shape != (TTS_SAMPLE_RATE, TTS_SAMPLE_WIDTH, TTS_CHANNELS):
+            raise RuntimeError(f"unexpected audio format {shape}")
+        return wf.readframes(wf.getnframes())
 
 
 def _extract_audio(response) -> bytes | None:

@@ -199,3 +199,20 @@ def test_days_that_never_generated_are_reported_as_silence_not_dead_formats(tmp_
 
     assert report.silent_days == 6
     assert report.dark_slots() == []
+
+
+def test_a_run_of_reels_without_a_voice_is_a_problem(tmp_path):
+    """Forty-six went out silent on green builds because nothing counted them."""
+    today = date(2026, 12, 22)
+    for back in range(5):
+        d = today - timedelta(days=back)
+        _day(tmp_path, d, published=["reel_1", "instagram_1", "story_card"])
+        (tmp_path / d.isoformat() / "reels.json").write_text(
+            json.dumps([{"has_voiceover": back >= 3}]))
+    report = health.scan(days=5, today=today, root=tmp_path)
+    assert report.mute_reels() == 3
+    assert any("no voice" in p for p in report.problems())
+
+    (tmp_path / today.isoformat() / "reels.json").write_text(
+        json.dumps([{"has_voiceover": True}]))
+    assert health.scan(days=5, today=today, root=tmp_path).problems() == []

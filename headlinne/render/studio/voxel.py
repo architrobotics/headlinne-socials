@@ -292,9 +292,13 @@ def contact_shadow(width: int, *, strength: int = 120) -> Image.Image:
     """The soft dark ellipse that stands him on the floor."""
     w = max(8, width)
     h = max(6, int(w * 0.16))
-    img = Image.new("L", (w + 40, h + 40), 0)
-    ImageDraw.Draw(img).ellipse([20, 20, 20 + w, 20 + h], fill=strength)
-    img = img.filter(ImageFilter.GaussianBlur(max(4, w // 18)))
+    # Room for the blur to reach nothing. A fixed 20px was enough for a small
+    # figure and cut a hard-edged box around a large one.
+    soft = max(4, w // 18)
+    m = max(20, soft * 3)
+    img = Image.new("L", (w + 2 * m, h + 2 * m), 0)
+    ImageDraw.Draw(img).ellipse([m, m, m + w, m + h], fill=strength)
+    img = img.filter(ImageFilter.GaussianBlur(soft))
     shadow = Image.new("RGBA", img.size, (20, 10, 4, 0))
     shadow.putalpha(img)
     return shadow

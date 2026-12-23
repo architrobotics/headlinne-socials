@@ -176,6 +176,16 @@ class Story:
     sensitive: bool = False
     # Who reported this and whether they agree. Filled by news.corroborate.
     agreement: Agreement = field(default_factory=Agreement)
+    # What the other outlets wrote about it: {"source", "title", "summary"},
+    # closest first. Material for the writer, never a count to print.
+    reports: list[dict] = field(default_factory=list)
+
+    @property
+    def material(self) -> str:
+        """Every fact on hand, across outlets. What a figure is checked against."""
+        return " ".join([self.title, self.summary,
+                         *(f"{r.get('title', '')} {r.get('summary', '')}"
+                           for r in self.reports)])
 
     @property
     def source_count(self) -> int:
@@ -304,6 +314,13 @@ class Slide:
     # renderer never has to parse a number back out of a sentence.
     figure: str = ""
     unit: str = ""
+    # A custom per-story image (render/studio/assets.py) for the slide's open
+    # space. Empty for every generated slide; set only when an asset was made.
+    asset: str = ""
+    # The words of the headline that carry the surprise, set on colour.
+    accent: str = ""
+    # The last slide's two answers to its question.
+    choices: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -364,6 +381,9 @@ class ReelBeat:
     # text: a line written to be read at a glance and a line written to be
     # spoken are rarely the same sentence.
     narration: str = ""
+    # When each word of it is said, in seconds from the cut. Empty unless the
+    # voice was measured (render/local_voice.py).
+    word_starts: list[float] = field(default_factory=list)
     seconds: float = 3.0
     graphic: str = ""               # "" | bars | counter | flow | timeline | split
     data: dict[str, Any] = field(default_factory=dict)  # payload for the graphic
@@ -393,6 +413,9 @@ class ReelBeat:
     # fact   the lower third: one hard fact in a few words. Any digits in it
     #        are verified against the source the same way.
     # stamp  one word slammed onto the frame, and the ink it is slammed in.
+    #
+    # accent the words of the opening line set on colour, like the covers'.
+    accent: str = ""
     scene: dict[str, Any] = field(default_factory=dict)
     stat: dict[str, Any] = field(default_factory=dict)
     fact: str = ""
@@ -431,6 +454,7 @@ class Reel:
     cover_file: Optional[str] = None   # rendered cover PNG for the Reels tab
     audio_file: Optional[str] = None   # narration WAV, kept for debugging
     has_voiceover: bool = False        # False means the MP4 carries silence
+    voice: str = ""                    # who read it, so results.py can compare
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -481,6 +505,8 @@ class StoryCard:
     image_url: Optional[str] = None   # article photo, framed as a plate
     image_file: Optional[str] = None  # rendered PNG, relative to the day folder
     story: Optional[Story] = None     # for the source strip and Pip's pose
+    accent: str = ""                  # the headline words set on colour
+    pose: str = ""                    # Pip's expression, see prompts.PIP_MOODS
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

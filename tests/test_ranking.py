@@ -131,3 +131,40 @@ def test_the_days_news_outranks_a_single_outlet_paper():
               key=lambda s: s.score)
     assert top.title.startswith("Brazil election")
 
+
+def test_two_outlets_wording_one_event_differently_are_one_event():
+    """Pairs that both published on one day in December 2026."""
+    from types import SimpleNamespace as S
+
+    from headlinne.news.ranking import same_event
+
+    def same(a, b):
+        return same_event(S(title=a), S(title=b))
+
+    assert same("TikTok fined $2 billion, largest yet under strict EU tech law",
+                "TikTok hit with record 1.9bn EU fine over impact of app")
+    assert same("Google agrees to $1 billion children's privacy settlement over AI search",
+                "Google to pay record $1bn over 'pushing' AI tools on children and schools")
+    assert same("US House votes to tighten AI chip exports to China amid Nvidia scandal",
+                "US House unanimously passes export-control bill in emphatic rebuke")
+    assert not same("BP inks $3.6 billion deal to exit North Sea production",
+                    "Google agrees to $1 billion children's privacy settlement")
+
+
+def test_a_country_and_its_people_are_one_subject():
+    """Six outlets on one weekend of protests read as unrelated stories."""
+    from headlinne.news.ranking import _by_country, same_event
+
+    assert _by_country("French police, Chinese cars") == "France police, China cars"
+    def _story(title):
+        from headlinne.models import Story
+
+        return Story(title=title, summary="", url=f"http://x/{len(title)}",
+                     category="Geopolitics", source="S", tier=1.0,
+                     published_iso="2026-12-20T06:00:00+00:00")
+
+    a = _story("Hundreds arrested in French cost-of-living protests")
+    b = _story("Police arrest hundreds as anti-government protests erupt across France")
+    c = _story("French parliament passes 2027 budget as no-confidence measures fail")
+    assert same_event(a, b)
+    assert not same_event(a, c)

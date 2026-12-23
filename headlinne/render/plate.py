@@ -201,14 +201,16 @@ def chart_scene(w=560, h=380, series=(3, 5, 4, 7, 9, 8, 12), px=8,
 SCENES: dict[str, Callable[..., Image.Image]] = {
     "Space": moon_scene,
     "Science": moon_scene,
-    "Technology": chart_scene,
-    "Finance": chart_scene,
     "Geopolitics": city_scene,
 }
+# Technology and Finance have no scene of their own. They were given the chart,
+# which takes no seed, so any such story without a usable photo or three figures
+# raised here - in every style, which cost the day its carousel. Had it drawn,
+# it would have been seven made-up bars. They take rung 4 instead.
 
 
 def scene_for(category: str, **kw) -> Image.Image:
-    return SCENES.get(category, chart_scene)(**kw)
+    return SCENES[category](**kw)
 
 
 # --------------------------------------------------------------------------- #

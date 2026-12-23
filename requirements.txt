@@ -1,4 +1,9 @@
-google-genai>=0.3.0
+# Capped below the next major version. This line used to accept anything, so CI
+# picked up 3.0.0 the night it was released and the reels lost their voice.
+google-genai>=3.12.0,<4
+# Pip's own voice (render/local_voice.py). Capped like the line above, so a new
+# release cannot change how he sounds overnight.
+kokoro-onnx>=0.6.1,<0.7
 feedparser>=6.0.0
 requests>=2.31.0
 beautifulsoup4>=4.12.0

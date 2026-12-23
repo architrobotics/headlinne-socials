@@ -14,9 +14,10 @@ from __future__ import annotations
 
 from datetime import date
 
-from ..config import BRAND, CATEGORY_LABELS
+from ..config import BRAND, CATEGORY_LABELS, INSTAGRAM_HANDLE
 from ..gemini.client import GeminiClient
-from ..gemini.prompts import STYLE_GUIDE, stories_block, story_card_prompt
+from ..gemini.prompts import (PIP_MOODS, STYLE_GUIDE, stories_block,
+                              story_card_prompt)
 from ..logging_setup import get_logger
 from ..news.ranking import same_event
 from ..models import NewsDigest, Story, StoryCard, StoryStep
@@ -24,7 +25,7 @@ from ..news.images import best_story_image
 from ..quality.sanitize import sanitize
 from ..scheduling import slot_iso
 from . import hooks
-from .common import clamp_words
+from .common import clamp_sentences, clamp_words, lift_accent
 from ..render import receipt as receipt_mod
 
 
@@ -45,12 +46,13 @@ STEP_LABELS = ("What happened", "How we got here", "Why it matters", "What to wa
 
 # Every card carries four steps, a headline and a standfirst inside one 1080x1350
 # frame. These limits are what that space actually holds at a size someone reads
-# on a phone, worked back from the layout in render/story_card.py. Longer text
-# does not overflow (the renderer shrinks the whole rail to fit), it just arrives
-# smaller than it should be, so the cut happens here instead.
-STEP_CHARS = 104
+# on a phone, worked back from the layout in render/studio/poster.py. Longer text
+# does not overflow (the renderer shrinks it to fit), it just arrives smaller
+# than it should be, so the cut happens here instead. 104 was four paragraphs at
+# 24px, which nobody scrolling a feed reads.
+STEP_CHARS = 78
 HEADLINE_CHARS = 64
-STANDFIRST_CHARS = 90
+STANDFIRST_CHARS = 110
 
 _BASE_TAGS = {
     "Technology": ["TechNews", "Tech", "AI"],
@@ -98,7 +100,7 @@ def _steps_from(data: dict) -> list[StoryStep]:
         raw = by_label.get(label.lower())
         if raw is None:
             raw = returned[i] if i < len(returned) else {}
-        text = clamp_words(sanitize(raw.get("text", "")), STEP_CHARS)
+        text = clamp_sentences(sanitize(raw.get("text", "")), STEP_CHARS)
         steps.append(StoryStep(label=label, text=text))
     return steps
 
@@ -106,7 +108,8 @@ def _steps_from(data: dict) -> list[StoryStep]:
 def _hashtags(category: str, model_tags: list[str]) -> list[str]:
     out: list[str] = []
     seen: set[str] = set()
-    for tag in [*_BASE_TAGS.get(category, []), *model_tags, "NewsExplained", BRAND]:
+    for tag in [*hooks.order_tags(_BASE_TAGS.get(category, []), model_tags),
+                "NewsExplained", BRAND]:
         clean = str(tag).lstrip("#").replace(" ", "")
         key = clean.lower()
         if clean and key not in seen:
@@ -134,8 +137,10 @@ def generate(client: GeminiClient, digest: NewsDigest, day: date,
                                  STEP_CHARS, label),
     )
 
-    headline = clamp_words(sanitize(data.get("headline", "")), HEADLINE_CHARS) \
+    line, accent = lift_accent(data.get("headline", ""))
+    headline = clamp_words(line, HEADLINE_CHARS) \
         or clamp_words(sanitize(story.title), HEADLINE_CHARS)
+    mood = str(data.get("mood") or "").strip().lower()
     standfirst = clamp_words(sanitize(data.get("standfirst", "")), STANDFIRST_CHARS)
     steps = _steps_from(data)
 
@@ -153,7 +158,9 @@ def generate(client: GeminiClient, digest: NewsDigest, day: date,
         body=sanitize(data.get("caption_body", "")),
         question=sanitize(data.get("question", "")),
         hashtags=hashtags,
-        cta="Save this one. Follow for the daily card.",
+        # No "save this": Instagram's recommendation rules treat asking for an
+        # action as bait, and non-followers are the whole point of the post.
+        cta=f"Follow {INSTAGRAM_HANDLE} for one like this every day.",
     )
 
     card = StoryCard(
@@ -169,6 +176,11 @@ def generate(client: GeminiClient, digest: NewsDigest, day: date,
         story_url=story.url,
         image_url=best_story_image(story),
         scheduled_time=slot_iso(day, "story_card"),
+        accent="" if story.sensitive else accent,
+        pose="" if story.sensitive else (mood if mood in PIP_MOODS else "shocked"),
     )
+    # The renderer draws the source strip, and keeps Pip off a sensitive story,
+    # from this. It was never set, so no published card has shown its sources.
+    card.story = story
     log.info("story card [%s] %r (%d steps)", story.category, headline, len(filled))
     return card

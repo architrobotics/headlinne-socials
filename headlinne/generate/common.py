@@ -52,6 +52,27 @@ def clamp_words(text: str, max_chars: int) -> str:
     return cut.rstrip(",.:;- ").strip() or text[:max_chars]
 
 
+_MARKED = re.compile(r"\*+([^*]+?)\*+")
+
+
+def lift_accent(text) -> tuple[str, str]:
+    """Split "TikTok fined for being *too addictive*" into the line and its accent.
+
+    The words the model stars are the ones the renderer sets on colour. Read
+    before sanitize(), which strips the stars, and dropped when most of the line
+    is starred: highlighting everything highlights nothing.
+    """
+    raw = str(text or "")
+    found = _MARKED.search(raw)
+    clean = sanitize(raw).replace("*", "")
+    if not found:
+        return clean, ""
+    accent = sanitize(found.group(1)).strip(" .,:;!?")
+    if len(accent.split()) > max(1, len(clean.split()) * 0.6):
+        return clean, ""
+    return clean, accent
+
+
 def clamp_sentences(text: str, max_chars: int) -> str:
     """Trim a paragraph to its last whole sentence under `max_chars`.
 

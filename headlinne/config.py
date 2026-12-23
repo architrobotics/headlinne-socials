@@ -414,9 +414,9 @@ REEL_VOICEOVER = _env_flag("REEL_VOICEOVER", True)
 #           pixel Pip and diagrams. REEL_COLLAGE below only affects this one.
 REEL_STYLE = _env_str("REEL_STYLE", "studio").lower()
 
-# Which renderer draws the carousel. studio (default) puts each of the five
-# slides on a cut-paper set with papercraft Pip, a taped title and the words on
-# paper cards (render/studio/carousel.py); paper is the earlier flat page.
+# Which renderer draws the carousel and the story card. studio (default) draws
+# them as posters, papercraft Pip close up and the headline on paper strips
+# (render/studio/poster.py); paper is the earlier flat page.
 CAROUSEL_STYLE = _env_str("CAROUSEL_STYLE", "studio").lower()
 
 # The cut-paper treatment on the paper style (render/collage.py): grained
@@ -424,7 +424,26 @@ CAROUSEL_STYLE = _env_str("CAROUSEL_STYLE", "studio").lower()
 # Pip as a die-cut sticker. Set REEL_COLLAGE=false to render the flat approved
 # samples. Ignored by the studio style.
 REEL_COLLAGE = _env_flag("REEL_COLLAGE", True)
-REEL_TTS_MODEL = _env_str("REEL_TTS_MODEL", "gemini-3.1-flash-tts-preview")
+
+# Who reads the reel. The other one is the backup, and only if both fail does the
+# reel go out silent.
+#
+#   gemini  (default) gemini/tts.py, with the REEL_TTS_* and REEL_VOICE_* settings.
+#           Much closer to a person in blind listening tests.
+#   local   render/local_voice.py: Kokoro, on the machine doing the rendering. No
+#           key and no quota, but it sounds synthetic.
+REEL_VOICE_ENGINE = _env_str("REEL_VOICE_ENGINE", "gemini").lower()
+
+# The backup voice, and the one that reads stories Pip is kept out of. A Kokoro
+# voice name, or a blend such as "am_fenrir:0.7+am_puck:0.3".
+PIP_VOICE = _env_str("PIP_VOICE", "am_fenrir")
+PIP_VOICE_SPEED = _env_number("PIP_VOICE_SPEED", 1.05, float)
+PIP_VOICE_SOBER = _env_str("PIP_VOICE_SOBER", "bf_emma")
+PIP_VOICE_SOBER_SPEED = _env_number("PIP_VOICE_SOBER_SPEED", 0.98, float)
+# Where the voice model is kept between runs (about 350 MB, fetched once).
+KOKORO_DIR = _env_str("KOKORO_DIR", "~/.cache/headlinne/kokoro")
+
+REEL_TTS_MODEL = _env_str("REEL_TTS_MODEL", "gemini-3.8-flash-tts")
 
 # Speech quota is counted per model, so a second model is a second allowance.
 # This mattered far more when a day cost fourteen speech calls; at one call a day
@@ -434,7 +453,8 @@ REEL_TTS_MODEL = _env_str("REEL_TTS_MODEL", "gemini-3.1-flash-tts-preview")
 REEL_TTS_FALLBACK_MODELS = tuple(
     m.strip() for m in _env_str(
         "REEL_TTS_FALLBACK_MODELS",
-        "gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts").split(",")
+        # The 3.1 preview shuts down on 30 January 2027; drop it then.
+        "gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview").split(",")
     if m.strip()
 )
 
@@ -462,20 +482,37 @@ TTS_SAMPLE_RATE = 24000
 TTS_SAMPLE_WIDTH = 2
 TTS_CHANNELS = 1
 
-# Prebuilt voices. Audition them before settling: the two formats deliberately
-# use different voices so the morning news reel and the evening lesson do not
-# sound like the same person reading two scripts.
-REEL_VOICE_NEWS = _env_str("REEL_VOICE_NEWS", "Charon")
-REEL_VOICE_EDUCATION = _env_str("REEL_VOICE_EDUCATION", "Kore")
+# Pip's voices when Gemini reads the reel, taking turns reel by reel. The founder
+# picked both by ear from six real takes: Puck is upbeat, Algieba sounds like the
+# news. One name, or several separated by commas. Audition others with
+# `python -m headlinne voices`, and see which does better with
+# `python -m headlinne results`.
+REEL_VOICE_NEWS = _env_str("REEL_VOICE_NEWS", "Puck,Algieba")
+REEL_VOICE_EDUCATION = _env_str("REEL_VOICE_EDUCATION", "Puck,Algieba")
 
-# Delivery direction, prepended to each line. Gemini TTS takes plain-language
-# style instructions, and without one it reads news copy like an advertisement.
+# Deaths and disasters, which Pip is kept out of: always the same voice, read
+# calmly. The one of the two that sounds like a newsreader.
+REEL_VOICE_SOBER = _env_str("REEL_VOICE_SOBER", "Algieba")
+
+# How it is said. Short on purpose: Google's guide says long character notes make
+# the voice drift, and who he is comes from the voice itself. Pauses are marked in
+# the script (render/voice.py), never asked for here.
 REEL_VOICE_STYLE = {
-    "news": "Read this as a calm, credible news presenter. Clear and unhurried, "
-            "no hype, no salesy lift at the end of sentences.",
-    "education": "Read this warmly, like someone explaining an idea to a friend "
-                 "who is genuinely curious. Relaxed, never lecturing.",
+    "news": "relaxed and conversational, like telling a friend something surprising",
+    "education": "relaxed and curious, like explaining something to a friend",
+    "sober": "calm, measured and respectful",
 }
+
+# Music under a reel, from Instagram's own licensed library, attached by Buffer
+# when it publishes. Off until the Buffer channel is connected through Facebook:
+# Instagram-login channels cannot use the library. Reels only - Instagram gives
+# no tool a way to add music to a photo or a carousel.
+REEL_MUSIC = _env_flag("REEL_MUSIC", False)
+REEL_MUSIC_QUERY = _env_str("REEL_MUSIC_QUERY", "lofi instrumental")
+# Out of 100. The first sits under Pip's voice; the second is for a reel that
+# lost its narration, where the music is all there is to hear.
+REEL_MUSIC_VOLUME = _env_number("REEL_MUSIC_VOLUME", 12, int)
+REEL_MUSIC_VOLUME_SILENT = 70
 
 # Air around each spoken line: a moment for the cut to land before the voice
 # starts, and a moment to breathe before the next one. Small numbers, but they
@@ -483,6 +520,11 @@ REEL_VOICE_STYLE = {
 # between them.
 REEL_VOICE_LEAD_IN = 0.25
 REEL_VOICE_TAIL = 0.45
+# Between two cuts, when the backup voice speaks each line on its own.
+REEL_VOICE_GAP = 0.26
+# The longest silence left inside a Gemini reading. It leaves about a second
+# between lines, which on a reel is dead air.
+REEL_VOICE_LONGEST_PAUSE = _env_number("REEL_VOICE_LONGEST_PAUSE", 0.55, float)
 
 # Fallback when the voiceover is off or unavailable. Meta's spec expects an
 # audio stream and some clients reject a video-only MP4, so a silent track is

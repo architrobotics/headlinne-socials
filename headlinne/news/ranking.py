@@ -359,6 +359,36 @@ def _log_decisions(by_category: dict[str, list[Story]], top: int = 3) -> None:
 SAME_EVENT_SIM = 0.30
 
 
+# A country and its people are one subject. "French protests" and "protests
+# sweep France" shared no name at all, so six outlets on one weekend of protests
+# read as unrelated: the card would have called it single source, and nothing
+# stopped the day covering it twice.
+_PEOPLES = {
+    "french": "france", "chinese": "china", "russian": "russia",
+    "ukrainian": "ukraine", "israeli": "israel", "palestinian": "palestine",
+    "german": "germany", "british": "britain", "uk": "britain",
+    "american": "us", "iranian": "iran", "indian": "india",
+    "japanese": "japan", "korean": "korea", "canadian": "canada",
+    "mexican": "mexico", "brazilian": "brazil", "turkish": "turkey",
+    "spanish": "spain", "italian": "italy", "polish": "poland",
+    "dutch": "netherlands", "swedish": "sweden", "australian": "australia",
+    "syrian": "syria", "lebanese": "lebanon", "egyptian": "egypt",
+    "saudi": "saudi", "pakistani": "pakistan", "taiwanese": "taiwan",
+    "venezuelan": "venezuela", "colombian": "colombia", "sudanese": "sudan",
+    "nigerian": "nigeria", "greek": "greece", "hungarian": "hungary",
+    "european": "europe", "eu": "europe",
+}
+_PEOPLE_RE = re.compile(r"\b(" + "|".join(_PEOPLES) + r")s?\b", re.IGNORECASE)
+
+
+def _by_country(title: str) -> str:
+    def swap(m):
+        name = _PEOPLES[m.group(1).lower()]
+        return name.upper() if name == "us" else name.capitalize()
+
+    return _PEOPLE_RE.sub(swap, title)
+
+
 def same_event(a: Story, b: Story) -> bool:
     """Whether two stories are two outlets covering one thing.
 
@@ -367,7 +397,8 @@ def same_event(a: Story, b: Story) -> bool:
     neither a URL nor, necessarily, a category - the black hole star above was
     filed under Technology by one and Science by the other.
     """
-    ta, tb = _tokens(a.title), _tokens(b.title)
+    title_a, title_b = _by_country(a.title), _by_country(b.title)
+    ta, tb = _tokens(title_a), _tokens(title_b)
     if not ta or not tb:
         return False
     if len(ta & tb) / len(ta | tb) >= SAME_EVENT_SIM:
@@ -378,8 +409,27 @@ def same_event(a: Story, b: Story) -> bool:
     # the story card on one replayed day once significance began ranking the
     # day's real news, which is exactly the kind of story every outlet words
     # differently. The same generous match coverage uses applies here.
-    return significance_mod.same_event_loose(significance_mod._keys(a.title),
-                                             significance_mod._keys(b.title))
+    ka, kb = significance_mod._keys(title_a), significance_mod._keys(title_b)
+    # "TikTok fined" against "TikTok hit with a fine" share one token as typed
+    # and two once endings are off. Only here, not in the coverage count: a
+    # false match costs this function a skipped story, and costs that one a
+    # wrong ranking.
+    return (significance_mod.same_event_loose(ka, kb)
+            or significance_mod.same_event_loose(_stemmed(ka), _stemmed(kb)))
+
+
+def _stemmed(keys: tuple[set[str], set[str]]) -> tuple[set[str], set[str]]:
+    """The same tokens with endings off and "export-control" as two words."""
+    return tuple({_stem(part) for t in group for part in t.split("-")
+                  if len(part) >= 3} for group in keys)
+
+
+def _stem(token: str) -> str:
+    token = re.sub(r"['\u2019]s?$", "", token)
+    for ending in ("ing", "ed", "es", "s", "e"):
+        if token.endswith(ending) and len(token) - len(ending) >= 3:
+            return token[:-len(ending)]
+    return token
 
 
 def strongest_categories(digest: NewsDigest, n: int = 2) -> list[str]:

@@ -295,3 +295,31 @@ def test_the_pipeline_calls_generate_with_arguments_it_declares():
     params = inspect.signature(gen.generate).parameters
     for name in ("exclude_urls", "exclude_stories"):
         assert name in params, f"pipeline passes {name}=, generate() drops it"
+
+
+def test_the_scale_slide_never_talks_about_a_number_it_does_not_show():
+    from types import SimpleNamespace as S
+
+    from headlinne.generate.instagram import scale_text
+
+    story = S(summary="Officials cite a security threat. More to follow.")
+    said = ("To put it in perspective, this number is large enough to fill a "
+            "major sports stadium. It reaches every refugee in the programme.")
+    assert scale_text(said, "", story) == "It reaches every refugee in the programme."
+    assert "stadium" in scale_text(said, "60,000", story)
+    assert scale_text("This figure is huge.", "", story).startswith("Officials")
+
+
+def test_every_label_the_app_can_print_passes_its_own_gate():
+    """One did not, and four finished carousels in a week were thrown away."""
+    from types import SimpleNamespace as S
+
+    from headlinne.models import Agreement
+    from headlinne.quality.visual import VisualReport, check_receipt
+
+    for reported, agree in ((3, 3), (4, 1), (4, 2), (2, 1)):
+        record = Agreement(reported=reported, agree=agree, conflict=0,
+                           outlets=[f"Outlet {i}" for i in range(reported)])
+        report = VisualReport()
+        check_receipt(S(agreement=record, sensitive=False), report)
+        assert report.ok, (record.label(), report.errors)

@@ -42,6 +42,12 @@ TAPE = (214, 196, 150)
 
 TITLE_SIZE = 58
 TITLE_MIN = 32
+# Below this a one-line title is harder to read than the same words on two.
+TITLE_WRAP = 44
+# The opening title is the cover on the profile grid, so it is set to be read at
+# thumbnail size.
+HERO_SIZE = 104
+TITLE_LINES = 3
 CHIP_SIZE = 66
 CHIP_GAP = 12
 
@@ -77,24 +83,56 @@ def tape_piece(w: int = 92, h: int = 40, *, key="", angle: float = 0) -> Image.I
 
 
 @lru_cache(maxsize=32)
-def title(text: str, max_w: int = 960) -> Image.Image:
+def _balanced(font, text: str, width: int) -> list[str]:
+    """Wrap to the fewest lines, then even them up so none is left a stub."""
+    lines = fonts.wrap_text(font, text, width)
+    for narrower in range(width - 20, width // 3, -20):
+        tried = fonts.wrap_text(font, text, narrower)
+        if len(tried) > len(lines) or max(
+                fonts.text_width(font, ln) for ln in tried) > narrower:
+            break
+        lines = tried
+    return lines
+
+
+def _fit_title(text: str, width: int, hero: bool):
+    """The font and lines a title is set in. It always fits the strip.
+
+    One line where that stays readable, then two or three. It used to be one
+    line at any length: past the smallest size the strip was clipped to the
+    frame, and the published covers were missing both ends of their headline.
+    """
+    if not hero:
+        for size in range(TITLE_SIZE, TITLE_WRAP - 1, -2):
+            font = fonts.label_font(size, 800)
+            if fonts.text_width(font, text) <= width:
+                return font, [text]
+    for size in range(HERO_SIZE if hero else TITLE_SIZE, TITLE_MIN - 1, -2):
+        font = fonts.label_font(size, 800)
+        lines = _balanced(font, text, width)
+        if len(lines) <= (2 if size > TITLE_SIZE else TITLE_LINES) and max(
+                fonts.text_width(font, ln) for ln in lines) <= width:
+            return font, lines
+    return font, lines[:TITLE_LINES]
+
+
+def title(text: str, max_w: int = 960, *, hero: bool = False) -> Image.Image:
     """The chapter title on a taped paper strip, ready to lay on the frame."""
     text = " ".join(text.upper().split())
     pad_x, pad_y = 34, 20
-    size = TITLE_SIZE
-    font = fonts.label_font(size, 800)
-    while size > TITLE_MIN and fonts.text_width(font, text) + 2 * pad_x > max_w:
-        size -= 2
-        font = fonts.label_font(size, 800)
-    tw = fonts.text_width(font, text)
+    font, lines = _fit_title(text, max_w - 2 * pad_x, hero)
+    tw = max(fonts.text_width(font, ln) for ln in lines)
     asc, desc = font.getmetrics()
     w = max(int(max_w * 0.62), tw + 2 * pad_x)
     w = min(w, max_w)
-    h = asc + 2 * pad_y
+    step = int(asc * 1.02)
+    h = asc + step * (len(lines) - 1) + 2 * pad_y
     m = paper.torn_mask(w, h, key=("title", text), jag=4, edges="tb", step=18)
     strip = _crumple(paper.cut(m, CREAM_PAPER, key=("titlepaper", text)), text)
-    ImageDraw.Draw(strip).text((w / 2, h / 2 + 2), text, font=font, fill=INK,
-                               anchor="mm")
+    draw = ImageDraw.Draw(strip)
+    for i, line in enumerate(lines):
+        y = h / 2 + 2 + (i - (len(lines) - 1) / 2) * step
+        draw.text((w / 2, y), line, font=font, fill=INK, anchor="mm")
     out = Image.new("RGBA", (w + 80, h + 70), (0, 0, 0, 0))
     out.alpha_composite(paper.shadowed(strip, offset=(4, 8), blur=8, strength=0.5),
                         (40 - paper.pad_for((4, 8), 8), 34 - paper.pad_for((4, 8), 8)))
@@ -161,10 +199,26 @@ def stat_card(value: str, label: str, *, progress: float = 1.0) -> Image.Image:
 
 @lru_cache(maxsize=256)
 def _stat_card(value: str, label: str, shown: str) -> Image.Image:
-    nf = fonts.label_font(78, 800)
-    final_w = fonts.text_width(nf, value)
-    card = stat_base(label, final_w).copy()
-    ImageDraw.Draw(card).text((36 + badge().width + 22, 14), shown, font=nf, fill=INK)
+    # Sized for a phone held at arm's length. It was 78px with a label a fifth of
+    # that, which is a caption, and this is the number people screenshot.
+    size = 190
+    while size > 96 and fonts.text_width(fonts.chyron_font(size), value) > 700:
+        size -= 6
+    nf = fonts.chyron_font(size)
+    box = nf.getbbox("0")
+    cap, tw = box[3] - box[1], fonts.text_width(nf, value)
+    lf = fonts.label_font(36, 800)
+    label = label.upper()
+    lw = fonts.text_width(lf, label) if label else 0
+    w, h = max(tw + 76, lw + 56), cap + 56 + (62 if label else 0)
+    card = _crumple(paper.cut(paper.torn_mask(w, h, key=("stat", value, label), jag=4,
+                                              edges="tblr", step=22),
+                              CREAM_PAPER, key=("stat", value)), value)
+    d = ImageDraw.Draw(card)
+    d.text((38, 28 - box[1]), shown, font=nf, fill=INK)
+    if label:
+        d.rectangle([0, h - 66, w, h], fill=CHIP_FILL)
+        d.text((28, h - 34), label, font=lf, fill=CHIP_TEXT, anchor="lm")
     return paper.rotated(paper.shadowed(card, offset=(5, 10), blur=10, strength=0.5),
                          -1.2)
 
@@ -172,6 +226,9 @@ def _stat_card(value: str, label: str, shown: str) -> Image.Image:
 # --------------------------------------------------------------------------- #
 # Word chips
 # --------------------------------------------------------------------------- #
+CHIP_RIM = 5
+
+
 @lru_cache(maxsize=512)
 def chip(word: str, seed: int = 0, size: int = CHIP_SIZE) -> Image.Image:
     """One spoken word on a scrap of torn terracotta paper.
@@ -197,8 +254,17 @@ def chip(word: str, seed: int = 0, size: int = CHIP_SIZE) -> Image.Image:
     # A darker torn lip along the bottom, the edge of the sheet it came from.
     d.line([quad[3], quad[2]], fill=shade(CHIP_FILL, 0.78), width=4)
     d.text((w / 2, h / 2 + 1), word, font=font, fill=CHIP_TEXT, anchor="mm")
+    # A cream rim. Pip's jacket is the same terracotta, and now that he fills the
+    # shot the words land on it.
+    r = CHIP_RIM
+    rim = [(x + dx, y + dy) for (x, y), (dx, dy) in
+           zip(quad, ((0, 0), (2 * r, 0), (2 * r, 2 * r), (0, 2 * r)))]
+    backed = paper.cut(paper.mask_of(w + 2 * r, h + 2 * r,
+                                     lambda d: d.polygon(rim, fill=255)),
+                       CREAM_PAPER, key=("chiprim", word, seed))
+    backed.alpha_composite(piece, (r, r))
     angle = rng.uniform(-3.2, 3.2)
-    return paper.rotated(paper.shadowed(piece, offset=(3, 6), blur=5, strength=0.45),
+    return paper.rotated(paper.shadowed(backed, offset=(3, 6), blur=5, strength=0.45),
                          angle)
 
 
@@ -281,6 +347,22 @@ def stamp(text: str, tone: str = "neutral") -> Image.Image:
     alpha = Image.composite(img.getchannel("A"), Image.new("L", (w, h), 0), noise)
     img.putalpha(alpha.point(lambda a: int(a * 0.92)))
     return paper.rotated(img, -9)
+
+
+@lru_cache(maxsize=16)
+def stamp_slip(text: str, tone: str = "neutral") -> Image.Image:
+    """The stamp on a slip of paper. Straight onto a set, red ink on a sunset or
+    a stack of containers could not be read at all."""
+    ink = stamp(text, tone)
+    flat = paper.rotated(ink, 9)
+    core = flat.crop(flat.getchannel("A").getbbox())
+    slip = paper.cut(paper.torn_mask(core.width + 44, core.height + 40,
+                                     key=("slip", text), jag=5, edges="tblr", step=22),
+                     CREAM_PAPER, key=("slip", text))
+    slip = paper.rotated(paper.shadowed(slip, offset=(5, 10), blur=10, strength=0.5), -9)
+    slip.alpha_composite(ink, ((slip.width - ink.width) // 2,
+                               (slip.height - ink.height) // 2))
+    return slip
 
 
 def slam_scale(age: float) -> float:

@@ -37,7 +37,7 @@ from ..render.graphics import DEVICES, LABEL_ONLY_DEVICES
 from ..scheduling import slot_iso
 from ..render import receipt as receipt_mod
 from . import hooks
-from .common import clamp_words
+from .common import clamp_words, lift_accent
 
 
 def source_line(story: Story) -> str:
@@ -47,6 +47,15 @@ def source_line(story: Story) -> str:
     so a syndicated wire carried by six outlets is named once.
     """
     return receipt_mod.named(story, limit=4)
+
+
+def credit_line(story: Story, beats: list[ReelBeat]) -> str:
+    """source_line, plus any other outlet whose figure the reel says or shows."""
+    said = " ".join(f"{b.chapter} {b.narration} {b.caption} {b.detail} {b.fact} "
+                    f"{b.stat.get('value', '')}" for b in beats)
+    listed = receipt_mod.outlets(story)
+    extra = [n for n in receipt_mod.credited(story, said) if n not in listed]
+    return " · ".join([source_line(story), *extra])
 
 log = get_logger("generate.reel")
 
@@ -176,7 +185,8 @@ def _hashtags(category: str, model_tags: list[str], *, extra: list[str] | None =
               limit: int = 16) -> list[str]:
     out: list[str] = []
     seen: set[str] = set()
-    for tag in [*(extra or []), *_BASE_TAGS.get(category, []), *model_tags, BRAND]:
+    for tag in [*(extra or []),
+                *hooks.order_tags(_BASE_TAGS.get(category, []), model_tags), BRAND]:
         clean = str(tag).lstrip("#").replace(" ", "")
         key = clean.lower()
         if clean and key not in seen:
@@ -221,17 +231,30 @@ def _beats_from(data: dict, *, source_text: str, allow_figures: bool,
 
 def _assemble(*, slot: str, kind: str, category: str, title: str, data: dict,
               beats: list[ReelBeat], day: date, sources: str = "",
-              story_url: str = "", extra_tags: list[str] | None = None) -> Reel:
+              story_url: str = "", extra_tags: list[str] | None = None,
+              opens_itself: bool = False) -> Reel:
+    """Order the beats and write the caption.
+
+    `opens_itself` is for a script whose first beat already is the opening. The
+    daily prompt writes one, but a second was prepended regardless, from a
+    "hook" field that prompt never asks for - so every daily reel opened on the
+    raw wire headline, unnarrated, for five seconds, and that was the cover.
+    """
     hook = clamp_words(sanitize(data.get("hook", "")), HOOK_CHARS) or title
     hook_detail = clamp_words(sanitize(data.get("hook_detail", "")),
                               HOOK_DETAIL_CHARS)
     payoff = clamp_words(sanitize(data.get("payoff", "")), PAYOFF_CHARS)
 
-    ordered = [ReelBeat(
-        role="hook", caption=hook, detail=hook_detail,
-        narration=clamp_words(sanitize(data.get("hook_narration", "")),
-                              NARRATION_CHARS))]
-    ordered.extend(beats)
+    if opens_itself and beats:
+        first = beats[0]
+        hook = first.chapter or clamp_words(first.caption.replace("*", ""),
+                                            HOOK_CHARS)
+        ordered = list(beats)
+    else:
+        ordered = [ReelBeat(
+            role="hook", caption=hook, detail=hook_detail,
+            narration=clamp_words(sanitize(data.get("hook_narration", "")),
+                                  NARRATION_CHARS)), *beats]
     if payoff:
         ordered.append(ReelBeat(
             role="payoff", caption=payoff,
@@ -307,7 +330,7 @@ def generate_news(client: GeminiClient, digest: NewsDigest, day: date,
         return None
 
     label = CATEGORY_LABELS.get(story.category, story.category)
-    source_text = f"{story.title} {story.summary}"
+    source_text = story.material
 
     data = client.generate_json(
         system=STYLE_GUIDE,
@@ -460,7 +483,7 @@ def _daily_beats(data: dict, story: Story) -> list[ReelBeat]:
     printed figures, so a death toll is never set at display size and counted
     up like a scoreboard.
     """
-    source_text = f"{story.title} {story.summary}"
+    source_text = story.material
     digits = set(_digits(source_text))
     sensitive = bool(getattr(story, "sensitive", False))
 
@@ -521,12 +544,16 @@ def _daily_beats(data: dict, story: Story) -> list[ReelBeat]:
         stamps += bool(stamp)
         tone = str(item.get("stamp_tone") or "").strip().lower()
 
+        opening, accent = lift_accent(item.get("chapter")) if index == 0 else ("", "")
         beats.append(ReelBeat(
-            role=role,
+            role=role, accent="" if sensitive else accent,
             stat=stat, fact=fact, stamp=stamp.upper(),
             stamp_tone=tone if tone in _STAMP_TONES else "neutral",
             scene=_scene(item.get("scene")),
-            chapter=clamp_words(sanitize(str(item.get("chapter", ""))), CHAPTER_CHARS),
+            # The first strip is the cover and is set large over two lines, so
+            # it has room for a whole thought rather than a label.
+            chapter=clamp_words(opening or sanitize(str(item.get("chapter", ""))),
+                                HOOK_CHARS if index == 0 else CHAPTER_CHARS),
             caption=caption,
             detail=clamp_words(sanitize(str(item.get("detail", ""))), 70),
             narration=clamp_words(sanitize(str(item.get("narration", ""))), 150),
@@ -601,11 +628,18 @@ def generate_daily(client: GeminiClient, digest: NewsDigest, day: date, *,
         return fallback
 
     _place_plates(beats, story)
+    # The prompt used to ask for "caption" and nothing read it, so the published
+    # captions were a headline and a question with nothing in between.
+    data.setdefault("caption_body", data.get("caption", ""))
 
     reel = _assemble(slot="reel_1", kind="news", category=story.category,
                      title=clamp_words(sanitize(story.title), 90), data=data,
-                     beats=beats, day=day, sources=source_line(story),
-                     story_url=story.url)
+                     beats=beats, day=day, sources=credit_line(story, beats),
+                     story_url=story.url, opens_itself=True)
+    # Carried whole, as models.Reel says it is. The pipeline reads it to keep
+    # the carousel and the card off the reel's story, and the renderer reads it
+    # for the photo and the sober treatment. Left unset, it did none of those.
+    reel.story = story
     reel.dateline = _dateline(day)
     return reel
 

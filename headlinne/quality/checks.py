@@ -78,12 +78,16 @@ def check_instagram(carousel: InstagramCarousel) -> QualityReport:
         r.error(f"instagram: caption {len(carousel.caption)} exceeds {INSTAGRAM_CAPTION_LIMIT}")
     if not (2 <= len(carousel.slides) <= 11):  # cover + up to 5 stories + cta
         r.error(f"instagram: unexpected slide count {len(carousel.slides)}")
-    story_slides = [s for s in carousel.slides if s.role == "story"]
+    # Anything between the cover and the sign-off. It used to look for the role
+    # "story", which the five-slide carousel does not have, and so logged an
+    # error on every carousel it has published.
+    story_slides = [s for s in carousel.slides if s.role not in ("cover", "cta")]
     if not story_slides:
         r.error("instagram: no story slides")
     _common_text_checks(carousel.caption, "instagram caption", r)
     for i, s in enumerate(carousel.slides):
-        _common_text_checks(f"{s.headline} {s.explanation}", f"instagram slide {i+1}", r)
+        _common_text_checks(" ".join([s.headline, s.explanation, *s.choices]),
+                            f"instagram slide {i+1}", r)
     return r
 
 

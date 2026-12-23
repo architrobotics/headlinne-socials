@@ -69,11 +69,32 @@ mutation CreatePost($input: CreatePostInput!) {
 }
 """.strip()
 
+_SEARCH_AUDIO = """
+query SearchAudio($input: SearchInstagramAudioInput!) {
+  searchInstagramAudio(input: $input) {
+    __typename
+    ... on SearchInstagramAudioSuccess {
+      audio { id title displayArtist duration type }
+    }
+    ... on ChannelRefreshRequired { message }
+  }
+}
+""".strip()
+
+# One post's results, asked for once per post inside a single request.
+_POST_RESULTS = ('{alias}: post(input: {{ id: "{id}" }}) '
+                 "{{ id metrics {{ type value }} metricsUpdatedAt }}")
+_ALIASES = 25                            # Buffer allows 30 in a request
+
 _MAX_RETRIES = 4
 
 
 class BufferError(RuntimeError):
     pass
+
+
+class BufferRejected(BufferError):
+    """Buffer read the request and said no, so nothing was posted."""
 
 
 # --------------------------------------------------------------------------- #
@@ -172,8 +193,8 @@ class BufferClient:
             if 400 <= resp.status_code < 500:
                 # Client error (bad request, auth, not found). This is
                 # deterministic, so do not retry, and surface Buffer's reason.
-                raise BufferError(f"HTTP {resp.status_code} from Buffer: "
-                                  f"{detail or 'no detail provided'}")
+                raise BufferRejected(f"HTTP {resp.status_code} from Buffer: "
+                                     f"{detail or 'no detail provided'}")
             if resp.status_code >= 500:
                 last_err = BufferError(f"HTTP {resp.status_code} from Buffer: {detail}")
                 self._backoff(attempt, last_err)
@@ -182,9 +203,43 @@ class BufferClient:
             if body is None:
                 raise BufferError("empty or non-JSON response from Buffer")
             if body.get("errors"):
-                raise BufferError(f"GraphQL errors: {_error_detail(body)}")
+                raise BufferRejected(f"GraphQL errors: {_error_detail(body)}")
             return body
         raise BufferError(f"Buffer request failed after {_MAX_RETRIES} attempts: {last_err}")
+
+    def results(self, post_ids: list[str]) -> dict[str, dict[str, float]]:
+        """What each sent post has earned so far, by post id: views, reach and so on.
+
+        Buffer collects these once a day, so a new post has none for about a day.
+        One post it no longer knows fails the whole request, so a refused batch is
+        halved until the bad one is alone.
+        """
+        out: dict[str, dict[str, float]] = {}
+        post_ids = [p for p in post_ids if p.isalnum()]
+        batches = [post_ids[i:i + _ALIASES] for i in range(0, len(post_ids), _ALIASES)]
+        refused = 0
+        while batches:
+            batch = batches.pop(0)
+            query = "query Results { " + " ".join(
+                _POST_RESULTS.format(alias=f"p{n}", id=post_id)
+                for n, post_id in enumerate(batch)) + " }"
+            try:
+                data = self._graphql(query, {}).get("data") or {}
+            except BufferRejected as exc:
+                refused += 1
+                if refused > 12:         # not one bad post: the key or the query
+                    raise
+                if len(batch) == 1:
+                    log.warning("no results for %s: %s", batch[0], exc)
+                else:
+                    half = len(batch) // 2
+                    batches[:0] = [batch[:half], batch[half:]]
+                continue
+            for post in data.values():
+                if post and post.get("metrics"):
+                    out[post["id"]] = {m["type"]: float(m["value"] or 0)
+                                       for m in post["metrics"]}
+        return out
 
     @staticmethod
     def _backoff(attempt: int, exc: Exception) -> None:
@@ -250,7 +305,7 @@ class BufferClient:
                     thumbnail_offset_ms=thumbnail_offset_ms,
                     due_at_utc=due_at_utc,
                     metadata=_without_first_comment(metadata))
-            raise BufferError(message)
+            raise BufferRejected(message)
         log.info("Buffer post created id=%s status=%s due=%s assets=%d",
                  post.get("id"), post.get("status"), post.get("dueAt"),
                  len(post.get("assets") or []))
@@ -300,11 +355,51 @@ class BufferClient:
                                 metadata=self._instagram_metadata("post",
                                                                   first_comment))
 
+    def find_music(self, query: str, *, pick: int = 0,
+                   volume: int = 12, min_seconds: float = 30) -> dict | None:
+        """A licensed track from Instagram's library, ready to attach.
+
+        `pick` rotates through the first few results so a week of reels does not
+        share one song. Returns None for any problem at all: music is a garnish,
+        and no failure to find some may cost the day its reel.
+        """
+        try:
+            body = self._graphql(_SEARCH_AUDIO, {"input": {
+                "channelId": SECRETS.buffer_channel_instagram,
+                "audioType": "music", "query": query}})
+        except BufferError as exc:
+            log.warning("no music: the audio search failed (%s)", exc)
+            return None
+        result = (body.get("data") or {}).get("searchInstagramAudio") or {}
+        if result.get("__typename") == "ChannelRefreshRequired":
+            log.warning("no music: Instagram's library needs the Buffer channel "
+                        "to be connected through Facebook, not an Instagram "
+                        "login. Reconnect it in Buffer, then this works.")
+            return None
+        tracks = [a for a in result.get("audio") or []
+                  if a.get("id") and (a.get("duration") or 0) >= min_seconds * 1000]
+        if not tracks:
+            log.warning("no music: nothing usable for %r", query)
+            return None
+        track = tracks[pick % min(len(tracks), 5)]
+        log.info("music: %r by %s", track.get("title"), track.get("displayArtist"))
+        audio = {"audioId": track["id"], "title": track.get("title") or "",
+                 "duration": track["duration"], "type": track.get("type") or "music",
+                 "audioVolume": max(0, min(100, int(volume))), "videoVolume": 100}
+        if track.get("displayArtist"):
+            audio["displayArtist"] = track["displayArtist"]
+        return audio
+
     def post_instagram_reel(self, video_url: str, caption: str,
                             due_at_utc: str | None = None,
                             first_comment: str = "",
-                            thumbnail_offset_ms: int = 1200) -> dict:
+                            thumbnail_offset_ms: int = 1200,
+                            audio: dict | None = None) -> dict:
         """Publish an Instagram Reel from a public MP4 URL.
+
+        `audio` is a track from find_music. If Buffer turns the post down with
+        one attached, it goes out again without: only on a clear refusal, since
+        after a timeout the first attempt may have gone through.
 
         The default thumbnail offset lands just over a second in, by which point
         the hook text has finished animating on, so the cover frame reads as a
@@ -312,12 +407,18 @@ class BufferClient:
         """
         if not video_url:
             raise BufferError("Instagram reel needs a video URL.")
-        return self.create_post(channel_id=SECRETS.buffer_channel_instagram,
-                                text=caption, video_url=video_url,
-                                thumbnail_offset_ms=thumbnail_offset_ms,
-                                due_at_utc=due_at_utc,
-                                metadata=self._instagram_metadata("reel",
-                                                                  first_comment))
+        metadata = self._instagram_metadata("reel", first_comment)
+        post = dict(channel_id=SECRETS.buffer_channel_instagram, text=caption,
+                    video_url=video_url, thumbnail_offset_ms=thumbnail_offset_ms,
+                    due_at_utc=due_at_utc)
+        if audio:
+            with_music = {"instagram": {**metadata["instagram"], "audio": audio}}
+            try:
+                return self.create_post(**post, metadata=with_music)
+            except BufferRejected as exc:
+                log.warning("Buffer refused the reel with music (%s), "
+                            "publishing it without.", exc)
+        return self.create_post(**post, metadata=metadata)
 
 
 def build_caption(caption: str, hashtags: list[str]) -> str:

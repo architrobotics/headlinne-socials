@@ -321,3 +321,71 @@ def test_a_prepared_reel_is_rendered_from_the_days_file_and_saved_back(monkeypat
     assert [r.slot for r in saved["reels"]] == ["reel_1", "reel_2"]
     assert saved["reels"][1].video_file == "reel_2.mp4"
     assert saved["reels"][0].video_file is None          # the other slot untouched
+
+
+# --------------------------------------------------------------------------- #
+# Framing
+# --------------------------------------------------------------------------- #
+def _beats(*kinds):
+    from headlinne.models import ReelBeat
+
+    made = {"plain": {}, "board": {"graphic": "flow"}, "fact": {"fact": "BILL SENT"},
+            "stamp": {"stamp": "BANNED"}}
+    return [ReelBeat(role="point", caption="x", **made[k]) for k in kinds]
+
+
+def test_no_two_cuts_in_a_row_are_the_same_shot():
+    from headlinne.render.studio.direction import shots
+
+    for kinds in (["plain"] * 7, ["plain", "fact", "plain", "stamp", "board", "plain", "plain"],
+                  ["plain", "board", "plain", "plain", "plain", "plain", "plain"],
+                  ["plain", "plain", "plain", "plain", "plain", "stamp", "plain", "plain"]):
+        out = shots(_beats(*kinds))
+        assert out[0] == "hook" and out[-1] == "wide"
+        assert all(a != b for a, b in zip(out, out[1:])), out
+
+
+def test_every_shot_is_one_the_renderer_can_draw():
+    from headlinne.render.studio import direction
+
+    for shot in direction.shots(_beats("plain", "fact", "stamp", "board", "plain", "plain")):
+        assert shot == "board" or shot in direction.SHOTS
+
+
+def test_the_opening_line_is_set_like_a_cover_and_keeps_its_highlight():
+    from headlinne.generate.reel import _daily_beats
+
+    story = _story()
+    data = {"beats": [{"chapter": "Brazil heads to a *second round*", "caption": "c",
+                       "narration": "n"}, {"chapter": "*WHY* IT MATTERS", "caption": "c",
+                                           "narration": "n"}]}
+    first, second = _daily_beats(data, story)
+    assert (first.chapter, first.accent) == ("Brazil heads to a second round", "second round")
+    assert (second.chapter, second.accent) == ("WHY IT MATTERS", "")
+
+
+def test_a_reel_credits_the_outlet_whose_figure_it_says():
+    from headlinne.generate.reel import _daily_beats, credit_line
+
+    story = _story()
+    story.reports = [{"source": "Sky", "title": "Vote", "summary": "Turnout hit 81.5 percent."}]
+    beats = _daily_beats({"beats": [{"caption": "c", "narration": "Turnout hit 81.5 percent."}]},
+                         story)
+    assert credit_line(story, beats).endswith("Sky")
+    assert "Sky" not in credit_line(story, _daily_beats(
+        {"beats": [{"caption": "c", "narration": "People voted."}]}, story))
+
+
+def test_pip_never_opens_the_reel_or_sits_on_the_cover_mid_blink():
+    """The first frame stops the scroll and the cover is on the grid for good."""
+    from headlinne.render.reel import cover_offset_ms
+    from headlinne.render.studio.frames import StudioFrames
+
+    for seconds in (1.5, 2.4, 3.2, 4.8, 6.5, 8.0):
+        reel = _reel(_story())
+        reel.beats[0].seconds = seconds
+        frames = StudioFrames(reel, reel.story)
+        assert frames._hook_face(0.0) == "shocked"
+        assert frames._hook_face(cover_offset_ms(reel) / 1000) == "shocked"
+        # And he does blink, or a held face reads as a still picture.
+        assert "alert" in {frames._hook_face(i / 30) for i in range(int(seconds * 30))}

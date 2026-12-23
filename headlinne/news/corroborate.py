@@ -49,6 +49,7 @@ makes a claim the matching alone cannot support:
 
 from __future__ import annotations
 
+import html
 import math
 import re
 from collections import Counter
@@ -282,13 +283,29 @@ def collapse_syndication(reports: list[Story]) -> list[list[Story]]:
 # A figure with its unit and the words around it, which is what makes two
 # figures comparable: "12,000 jobs" and "4,000 jobs" are the same claim with
 # different answers; "12,000 jobs" and "4,000 miles" are two different facts.
+#
+# The currency is part of the unit. Outlets write one fine as "€1.9bn", "$2B"
+# and "£1.6bn", and those are three conversions rather than three answers: read
+# as bare numbers they put "They don't all agree" on a story nobody disputed.
 _FIGURE = re.compile(
-    r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)\s*"
+    r"(?<![\w.])(?:(US|AU|A|CA|C|NZ|HK|S)?([$€£¥₹])\s?)?"
+    r"(\d[\d,]*(?:\.\d+)?)"
+    r"(?:\s*(bn|mn|tn)\b|([kmbt])\b|\s*"
     r"(%|percent|million|billion|trillion|km/h|kmh|mph|km|kg|tonnes?|tons?|"
-    r"met(?:res|ers)|miles|years?|months?|days?|hours?|people|jobs?)?",
+    r"met(?:res|ers)|miles|years?|months?|days?|hours?|people|jobs?))?"
+    r"(?:\s+(euros?|dollars?)\b)?",
     re.I)
 
-_SCALE = {"million": 1e6, "billion": 1e9, "trillion": 1e12}
+_SCALE = {"million": 1e6, "billion": 1e9, "trillion": 1e12,
+          "mn": 1e6, "bn": 1e9, "tn": 1e12}
+# One letter only means a multiple beside a currency: "$2B" is money, "100m" is
+# a sprint and "4K" is a television.
+_LETTER_SCALE = {"k": 1e3, "m": 1e6, "b": 1e9, "t": 1e12}
+_CURRENCY = "$€£¥₹"
+
+# "The 700-year-old chamber" and "a 10-year plan" describe a noun. Neither is a
+# figure an outlet is asserting, and the two are certainly not rival answers.
+_DESCRIBES_A_NOUN = re.compile(r"-(?!million|billion|trillion)[a-z]", re.I)
 
 # How far two figures may differ and still count as the same claim. Outlets
 # round: 8,700 km/h and 8,690 km/h are one fact reported twice, while 12,000
@@ -299,8 +316,16 @@ AGREEMENT_TOLERANCE = 0.05
 def _figures(text: str) -> list[tuple[float, str, str]]:
     """(value, unit, context) for every figure in a piece of text."""
     out: list[tuple[float, str, str]] = []
+    # Some feeds escape twice, and "Burnham&#039;s" is not the number 39.
+    text = html.unescape(text)
     for m in _FIGURE.finditer(text):
-        raw, unit = m.group(1), (m.group(2) or "").lower()
+        region, symbol, raw, short, letter, word, spelled = m.groups()
+        if _DESCRIBES_A_NOUN.match(text, m.end(3)):
+            continue
+        money = symbol or {"e": "€", "d": "$"}.get((spelled or "")[:1].lower(), "")
+        if symbol == "$" and region and region.upper() != "US":
+            money = f"{region.upper()[0]}$"
+        unit = (short or word or "").lower()
         try:
             value = float(raw.replace(",", ""))
         except ValueError:
@@ -308,6 +333,9 @@ def _figures(text: str) -> list[tuple[float, str, str]]:
         if unit in _SCALE:
             value *= _SCALE[unit]
             unit = ""
+        elif letter and money:
+            value *= _LETTER_SCALE[letter.lower()]
+        unit = money or unit
         # A four-digit bare number is almost always a year, not a quantity.
         if not unit and 1800 <= value <= 2100 and "." not in raw:
             continue
@@ -331,13 +359,35 @@ def _comparable(a: tuple[float, str, str], b: tuple[float, str, str]) -> bool:
     """Whether two figures are answers to the same question."""
     if a[1] != b[1]:
         return False
-    if a[1]:
+    if a[1] and not _is_money(a[1]):
         return True
     # No unit on either: fall back to shared context words, so "12,000 jobs
     # affected" and "4,000 staff affected" still line up while two unrelated
-    # bare numbers do not.
+    # bare numbers do not. Money is held to the same test, because one report
+    # often carries several sums: the fine, and what the company is worth.
     ca, cb = _terms(a[2]), _terms(b[2])
     return len(ca & cb) >= 1
+
+
+def _is_money(unit: str) -> bool:
+    return unit[-1:] in _CURRENCY if unit else False
+
+
+def _same_value(a: tuple[float, str, str], b: tuple[float, str, str]) -> bool:
+    return abs(b[0] - a[0]) / max(abs(a[0]), 1e-9) <= AGREEMENT_TOLERANCE
+
+
+def _answer(claim: tuple[float, str, str],
+            figures: list[tuple[float, str, str]]) -> tuple[float, str, str] | None:
+    """The figure in another report that answers the same question, if any."""
+    if _is_money(claim[1]):
+        # The same sum in the same currency, anywhere in a report of the same
+        # event, is the same sum. Only a different one has to prove it belongs.
+        same = next((f for f in figures
+                     if f[1] == claim[1] and _same_value(claim, f)), None)
+        if same:
+            return same
+    return next((f for f in figures if _comparable(claim, f)), None)
 
 
 def central_claim(story: Story) -> tuple[float, str, str] | None:
@@ -355,6 +405,11 @@ def central_claim(story: Story) -> tuple[float, str, str] | None:
 
 def _describe(figure: tuple[float, str, str]) -> str:
     value, unit, _ = figure
+    if _is_money(unit):
+        for size, name in ((1e12, " trillion"), (1e9, " billion"), (1e6, " million")):
+            if value >= size:
+                return f"{unit}{value / size:.4g}{name}"
+        return f"{unit}{value:,.0f}"
     text = f"{int(value):,}" if float(value).is_integer() else f"{value:,.2f}"
     return f"{text} {unit}".strip()
 
@@ -386,17 +441,15 @@ def assess(story: Story, others: list[Story]) -> Agreement:
         return record
 
     record.claim = _describe(claim)
-    record.claim_unit = claim[1] or "reported"
+    record.claim_unit = "reported" if _is_money(claim[1]) else claim[1] or "reported"
     record.agree = 1                       # the originating outlet states it
     for other in others:
         if other.source == story.source:
             continue
-        match = next((f for f in _figures(f"{other.title} {other.summary}")
-                      if _comparable(claim, f)), None)
+        match = _answer(claim, _figures(f"{other.title} {other.summary}"))
         if match is None:
             continue                       # silent on the figure, not dissenting
-        spread = abs(match[0] - claim[0]) / max(abs(claim[0]), 1e-9)
-        if spread <= AGREEMENT_TOLERANCE:
+        if _same_value(claim, match):
             record.agree += 1
         else:
             record.conflict += 1
@@ -444,6 +497,53 @@ def corroborate(story: Story, corpus: list[Story],
     return independent
 
 
+# How much distinctive vocabulary another outlet's report must share before the
+# writer is given it. Looser than corroborate(), which decides what is printed on
+# the source strip, and tighter than same_event, which only has to stop a repeat.
+# Measured on 18-22 December 2026: real second reports of the TikTok fine, the
+# Crimea bridge and the OpenAI shutdown scored 2.0 to 10; other news about the
+# same company or country sat at 1.8 and below.
+MIN_MATERIAL_SCORE = 2.0
+MAX_REPORTS = 5
+REPORT_CHARS = 420
+
+
+def other_reports(story: Story, corpus: list[Story],
+                  idf: dict[str, float] | None = None,
+                  confirmed: list[Story] | None = None) -> list[dict]:
+    """What other outlets wrote about this event, for the writer to draw on.
+
+    A post was written from one outlet's 320 characters even when six had
+    covered the story, and the model filled the rest of the slides with "this
+    marks a significant shift". The facts were already fetched. This never
+    touches the source strip, which stays with the strict match.
+    """
+    from .ranking import same_event
+
+    idf = build_idf(corpus) if idf is None else idf
+    scale = math.log(max(len(corpus), math.e))
+    strict = {id(s) for s in confirmed or ()}
+    mine = _signature(story)
+    hits: list[tuple[bool, float, Story]] = []
+    for other in corpus:
+        if other is story or other.url == story.url or other.source == story.source:
+            continue
+        if is_roundup(other.title, other.summary):
+            continue
+        weight = _weight(mine & _signature(other), idf) / scale
+        if id(other) in strict or (weight >= MIN_MATERIAL_SCORE
+                                   and same_event(story, other)):
+            hits.append((id(other) in strict, weight, other))
+    hits.sort(key=lambda h: (not h[0], -h[1]))
+    out: list[dict] = []
+    for _strict, _weight_, other in hits:
+        if any(r["source"] == other.source for r in out):
+            continue
+        out.append({"source": other.source, "title": other.title,
+                    "summary": (other.summary or "")[:REPORT_CHARS]})
+    return out[:MAX_REPORTS]
+
+
 def attach(stories: list[Story], corpus: list[Story]) -> None:
     """Fill in corroborating sources, verification and agreement for each story.
 
@@ -461,4 +561,5 @@ def attach(stories: list[Story], corpus: list[Story]) -> None:
                 story.corroborating_sources.append(other.source)
         story.corroborating_sources.sort()
         story.agreement = assess(story, others)
+        story.reports = other_reports(story, corpus, idf, others)
         story.verified = story.agreement.publishable

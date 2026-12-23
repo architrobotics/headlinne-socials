@@ -19,6 +19,8 @@ dressed up as a thick one, every thick bar stops meaning anything.
 
 from __future__ import annotations
 
+import re
+
 from ..models import Agreement, Story
 
 # Above this the ticks stop being countable at a glance and become texture, so
@@ -95,6 +97,10 @@ def short_label(story: Story) -> str:
     if record.reported <= 1:
         return "Single source"
     if record.state == "developing":
+        # One outlet stating a figure agrees with nobody. What is true is the
+        # coverage, so say that, exactly as Agreement.label() does.
+        if record.agree < 2:
+            return f"{record.reported} outlets reported this"
         return f"{record.agree} sources agree"
     denominator = record.reported if record.state == "unanimous" else record.eligible
     return f"{record.agree} of {denominator} agree"
@@ -108,6 +114,32 @@ def named(story: Story, limit: int = 3) -> str:
     if len(names) <= limit:
         return " · ".join(names)
     return " · ".join(names[:limit]) + f" +{len(names) - limit}"
+
+
+_FIGURE = re.compile(r"\d[\d,.]*")
+
+
+def _numbers(text: str) -> set[str]:
+    """Figures worth crediting. A lone digit turns up in any article."""
+    found = {n.replace(",", "").rstrip(".") for n in _FIGURE.findall(text or "")}
+    return {n for n in found if len(n) > 1}
+
+
+def credited(story: Story, text: str) -> list[str]:
+    """Who to name for `text`: our outlet, and any whose figure it prints.
+
+    The writer works from every outlet's report, so a card built on Al Jazeera
+    can carry an arrest count only Sky had. That is a credit owed, not a claim
+    that the two agree, so it never touches the count on the strip.
+    """
+    names = [story.source]
+    owed = _numbers(text) - _numbers(f"{story.title} {story.summary}")
+    for report in story.reports:
+        has = owed & _numbers(f"{report.get('title', '')} {report.get('summary', '')}")
+        if has and report["source"] not in names:
+            names.append(report["source"])
+            owed -= has
+    return names
 
 
 def ticks(story: Story) -> tuple[int, int]:

@@ -56,14 +56,29 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # The backup voice runs on this machine (headlinne/render/local_voice.py).
+      # Its model is about 350 MB, fetched the first time Gemini cannot read a
+      # script, and kept between runs after that.
+      - name: Keep the backup voice between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/headlinne/kokoro
+          key: kokoro-v1.0
+
       - name: Render the reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REEL_STYLE: ${{ vars.REEL_STYLE }}
           REEL_VOICEOVER: ${{ vars.REEL_VOICEOVER }}
+          REEL_VOICE_ENGINE: ${{ vars.REEL_VOICE_ENGINE }}
+          REEL_VOICE_LONGEST_PAUSE: ${{ vars.REEL_VOICE_LONGEST_PAUSE }}
+          PIP_VOICE: ${{ vars.PIP_VOICE }}
+          PIP_VOICE_SPEED: ${{ vars.PIP_VOICE_SPEED }}
+          PIP_VOICE_SOBER: ${{ vars.PIP_VOICE_SOBER }}
           REEL_TTS_MODEL: ${{ vars.REEL_TTS_MODEL }}
           REEL_VOICE_NEWS: ${{ vars.REEL_VOICE_NEWS }}
           REEL_VOICE_EDUCATION: ${{ vars.REEL_VOICE_EDUCATION }}
+          REEL_VOICE_SOBER: ${{ vars.REEL_VOICE_SOBER }}
         run: |
           set -- --slot "$SLOT"
           if [ -n "$DAY_INPUT" ]; then set -- "$@" --day "$DAY_INPUT"; fi
@@ -119,6 +134,9 @@ jobs:
           BUFFER_CHANNEL_ID_INSTAGRAM: ${{ secrets.BUFFER_CHANNEL_ID_INSTAGRAM }}
           BUFFER_SCHEDULING_MODE: ${{ vars.BUFFER_SCHEDULING_MODE }}
           PUBLIC_IMAGE_BASE_URL: ${{ vars.PUBLIC_IMAGE_BASE_URL }}
+          REEL_MUSIC: ${{ vars.REEL_MUSIC }}
+          REEL_MUSIC_QUERY: ${{ vars.REEL_MUSIC_QUERY }}
+          REEL_MUSIC_VOLUME: ${{ vars.REEL_MUSIC_VOLUME }}
         run: |
           set -- --target "$SLOT"
           if [ -n "$DAY_INPUT" ]; then set -- "$@" --day "$DAY_INPUT"; fi

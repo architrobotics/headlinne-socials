@@ -14,7 +14,7 @@ import tempfile
 import wave
 from pathlib import Path
 
-from headlinne.config import (REEL_VOICE_EDUCATION, REEL_VOICE_LEAD_IN,
+from headlinne.config import (REEL_VOICE_LEAD_IN,
                               REEL_VOICE_NEWS, REEL_VOICE_TAIL,
                               TTS_SAMPLE_RATE)
 from headlinne.gemini.tts import pcm_seconds, silence
@@ -89,7 +89,7 @@ def test_the_whole_reel_costs_exactly_one_speech_request():
     script = stub.calls[0][0]
     for beat in _reel().beats:
         assert beat.narration in script
-    assert "Headlinne" in script
+    assert "Follow Headline" in script   # spelled as it sounds
 
 
 def test_the_beats_divide_the_measured_audio_between_them():
@@ -157,12 +157,34 @@ def test_emphasis_markers_are_never_read_aloud():
     assert "*" not in stub.calls[0][0]
 
 
-def test_the_two_formats_use_different_voices():
-    # Otherwise the morning news reel and the evening lesson sound like the same
-    # person reading two scripts.
-    assert voice_for(_reel("news")) == REEL_VOICE_NEWS
-    assert voice_for(_reel("education")) == REEL_VOICE_EDUCATION
-    assert REEL_VOICE_NEWS != REEL_VOICE_EDUCATION
+def test_the_voices_take_turns():
+    names = [v.strip() for v in REEL_VOICE_NEWS.split(",")]
+    assert names == ["Puck", "Algieba"]          # the founder's two, picked by ear
+    week = [voice_for(_reel("news"), turn=day) for day in range(8)]
+    assert week[:2] in (names, names[::-1])
+    assert all(a != b for a, b in zip(week, week[1:]))
+    # Two reels in a day are read by one each, and a rerun does not swap them.
+    second = _reel("education")
+    second.slot = "reel_2"
+    assert voice_for(second, turn=5) != voice_for(_reel("news"), turn=5)
+    # A sad story always gets the same one.
+    assert {voice_for(_reel("news"), sober=True, turn=d) for d in range(4)} == {"Algieba"}
+
+
+def test_a_single_name_keeps_one_voice(monkeypatch):
+    from headlinne.render import voice as module
+
+    monkeypatch.setattr(module, "REEL_VOICE_NEWS", "Puck")
+    assert {voice_for(_reel("news"), turn=d) for d in range(3)} == {"Puck"}
+
+
+def test_the_reel_remembers_who_read_it():
+    reel, stub = _reel(), StubVoice()
+    with tempfile.TemporaryDirectory() as tmp:
+        build_voice_track(reel, Path(tmp) / "v.wav", client=stub, turn=1)
+        assert reel.voice == stub.calls[0][1] == voice_for(reel, turn=1)
+        build_voice_track(reel, Path(tmp) / "v.wav", client=StubVoice(fail_on=1))
+    assert reel.voice == ""
 
 
 def test_the_style_direction_matches_the_format():
@@ -270,6 +292,116 @@ def test_a_non_quota_error_does_not_burn_the_other_models():
     assert tried.count("b") == 0
 
 
+class _Refusal(Exception):
+    def __init__(self, code):
+        super().__init__(f"{code} refused")
+        self.code = code
+
+
+class _Speech:
+    """A stand-in SDK client. `replies` maps a model to audio or an exception."""
+
+    def __init__(self, replies):
+        self.replies, self.asked = replies, []
+        self.interactions = self.models = self
+
+    def _answer(self, model, request):
+        self.asked.append((model, request))
+        reply = self.replies[model]
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    def create(self, *, model, **request):
+        audio = type("A", (), {"data": self._answer(model, request)})()
+        return type("I", (), {"output_audio": audio})()
+
+    def generate_content(self, *, model, contents, config):
+        data = self._answer(model, contents)
+        part = type("P", (), {"inline_data": type("D", (), {"data": data})()})()
+        content = type("C", (), {"parts": [part]})()
+        return type("R", (), {"candidates": [type("X", (), {"content": content})()]})()
+
+
+def _speaking(replies):
+    from headlinne.gemini.tts import TTSClient
+
+    client = TTSClient(api_key="x", min_interval=0)
+    client.models = list(replies)
+    client._client = _Speech(replies)
+    client._ensure_client = lambda: True
+    return client
+
+
+def test_speech_is_pinned_to_the_api_version_that_serves_it():
+    """google-genai 3.0 moved its default to v1, where every speech model is a
+    404. Forty-six reels went out silent before anyone noticed."""
+    import sys
+    from types import ModuleType
+
+    from headlinne.gemini.tts import TTSClient
+
+    built = {}
+    fake, google = ModuleType("google.genai"), ModuleType("google")
+    fake.Client = lambda **kw: built.update(kw) or object()
+    google.genai = fake
+    saved = {k: sys.modules.get(k) for k in ("google", "google.genai")}
+    sys.modules.update({"google": google, "google.genai": fake})
+    try:
+        assert TTSClient(api_key="x")._ensure_client()
+    finally:
+        for key, module in saved.items():
+            sys.modules.pop(key, None)
+            if module is not None:
+                sys.modules[key] = module
+    assert built["http_options"] == {"api_version": "v1beta"}
+
+
+def test_a_new_model_is_never_sent_the_direction_as_words_to_read():
+    import base64
+
+    client = _speaking({"gemini-3.8-flash-tts": base64.b64encode(b"\1\0").decode()})
+    assert client.synthesize("Hello.", voice="Puck", style="news") == b"\1\0"
+    part = client._client.asked[0][1]["input"][0]["content"][0]
+    assert part["text"] == "Hello."
+    assert "conversational" in part["annotations"][0]["style"]
+
+
+def test_a_missing_model_moves_on_at_once_and_a_dead_end_does_not_wait():
+    import time
+
+    client = _speaking({"gemini-3.8-flash-tts": _Refusal(404),
+                        "gemini-3.1-flash-tts-preview": b"\1\0"})
+    assert client.synthesize("Hi.", voice="Puck") == b"\1\0"
+    assert client.model == "gemini-3.1-flash-tts-preview"
+
+    start = time.monotonic()
+    dead = _speaking({"gemini-3.8-flash-tts": _Refusal(404),
+                      "gemini-3.1-flash-tts-preview": _Refusal(404)})
+    assert dead.synthesize("Hi.", voice="Puck") is None
+    assert time.monotonic() - start < 1, "it waited for a retired model"
+
+
+def test_a_wav_reply_is_unwrapped_rather_than_played_as_a_click():
+    import io
+
+    from headlinne.gemini.tts import _as_pcm
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(TTS_SAMPLE_RATE)
+        wf.writeframes(b"\1\0" * 50)
+    assert _as_pcm(buf.getvalue()) == b"\1\0" * 50
+
+
+def test_pip_does_not_read_a_story_he_is_kept_out_of():
+    stub = StubVoice()
+    with tempfile.TemporaryDirectory() as tmp:
+        build_voice_track(_reel(), Path(tmp) / "v.wav", client=stub, sober=True)
+    _text, voice, style = stub.calls[0]
+    assert (voice, style) == ("Algieba", "sober")
+
+
 def test_calls_are_paced_so_the_quota_is_not_hit_in_the_first_place():
     import time
 
@@ -306,3 +438,35 @@ def _no_photos(_src):
 
 # The narration-driven edit is asserted in tests/test_reels.py against
 # render.reel.plan_durations, which is where the beat lengths are now set.
+
+
+def test_a_narration_that_ends_early_does_not_cost_the_reel():
+    """-shortest closed ffmpeg's input when the voice ran out before the
+    picture, and the render died writing the last two frames."""
+    import time
+
+    from PIL import Image
+
+    from headlinne.render import motion
+    from headlinne.render.voice import _write_wav
+
+    if not motion.ffmpeg_available():
+        return
+
+    class _Slow(motion.Scene):
+        duration = 2.0
+
+        def frame(self, t):
+            # Frames arrive slowly, as they do in a real render. Written all at
+            # once they sit in the pipe and hide the problem.
+            if t > 0.5:
+                time.sleep(0.04)
+            return Image.new("RGBA", (540, 960), (20, 20, 20, 255))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        track = Path(tmp) / "v.wav"
+        _write_wav(track, silence(1.5))
+        out = Path(tmp) / "r.mp4"
+        assert motion.render_scenes([_Slow()], out, size=(540, 960), fps=30,
+                                    audio_path=track) == 2.0
+        assert out.stat().st_size > 0

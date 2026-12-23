@@ -723,11 +723,25 @@ def _publish_reel(day: date, target: str) -> None:
     # than guessing, so it always lands after the hook has finished revealing.
     from .render.reel import cover_offset_ms
 
-    res = BufferClient().post_instagram_reel(
+    buffer = BufferClient()
+    res = buffer.post_instagram_reel(
         video_url, caption, first_comment=first_comment,
-        thumbnail_offset_ms=cover_offset_ms(reel))
+        thumbnail_offset_ms=cover_offset_ms(reel),
+        audio=_reel_music(buffer, reel, day))
     storage.mark_published(day, target, {"buffer": res, "video": video_url,
                                          "duration": reel.duration_seconds})
+
+
+def _reel_music(buffer, reel, day: date) -> dict | None:
+    """The track to lay under a reel, or None. Never on a sensitive story."""
+    from . import config
+
+    if not config.REEL_MUSIC or getattr(reel.story, "sensitive", False):
+        return None
+    volume = (config.REEL_MUSIC_VOLUME if reel.has_voiceover
+              else config.REEL_MUSIC_VOLUME_SILENT)
+    return buffer.find_music(config.REEL_MUSIC_QUERY, pick=day.toordinal(),
+                             volume=volume)
 
 
 def _publish_story_card(day: date) -> None:

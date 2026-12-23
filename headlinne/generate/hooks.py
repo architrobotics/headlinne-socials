@@ -93,6 +93,21 @@ HOOKS: tuple[Hook, ...] = (
         "one of them matters more than the rest.",
         "Three things happened this week. The third one is the expensive one.",
     ),
+    # The last two come from studying what works on Instagram itself
+    # (@omaragamyy opens on a country, @pubity on a record or a first).
+    Hook(
+        "address",
+        "Open by speaking straight to the people this lands on - a country, a "
+        "job, the users of one app - and tell them what just happened to them.",
+        "Canada, your grocery bill just changed.",
+    ),
+    Hook(
+        "record",
+        "Open on the first, biggest, oldest or only thing in the story, stated "
+        "flatly. Only if the material itself says so; otherwise open on its "
+        "single most unexpected fact.",
+        "No country has ever tried this before. One just did.",
+    ),
 )
 
 HOOK_NAMES = tuple(h.name for h in HOOKS)
@@ -121,6 +136,17 @@ def hook_brief(day: date, slot: str) -> str:
 # --------------------------------------------------------------------------- #
 def clean_tag(tag: str) -> str:
     return "#" + str(tag).lstrip("#").replace(" ", "")
+
+
+def order_tags(base: list[str], topical: list[str]) -> list[str]:
+    """What the post is about first, the section it sits in after.
+
+    Only the first few tags stay in the caption, which is the text Instagram
+    searches. With the section tags in front, a story about TikTok went out
+    under #Finance #Markets #Business #Economy and #TikTok was in a comment.
+    """
+    topical = [t for t in topical if str(t).strip()]
+    return [*topical[:3], *base[:1], *topical[3:], *base[1:]]
 
 
 def split_hashtags(hashtags: list[str]) -> tuple[str, str]:

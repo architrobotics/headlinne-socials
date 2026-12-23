@@ -290,3 +290,25 @@ def test_the_rail_keeps_readable_type_now_that_pip_has_a_band():
     for step, font, lines, _lh, _h in blocks:
         assert len(" ".join(lines).split()) == len(step.text.split())
         assert font.size >= 24, f"rail dropped to {font.size}px"
+
+
+def test_a_card_knows_its_story():
+    """The renderer takes the source strip, and whether Pip belongs, from it."""
+    from datetime import date
+
+    from headlinne.generate import story_card as gen
+    from headlinne.models import NewsDigest, Story
+
+    story = Story(title="Iran bans a video game", summary="It cited violence.",
+                  url="http://x", category="Technology", source="BBC", tier=1.0,
+                  published_iso="2026-12-21T00:00:00+00:00")
+
+    class _Client:
+        def generate_json(self, **kw):
+            return {"headline": "Iran bans a video game", "standfirst": "s",
+                    "steps": [{"label": n, "text": "t"} for n in gen.STEP_LABELS]}
+
+    digest = NewsDigest(day="2026-12-21", by_category={"Technology": [story]},
+                        category_weights={}, dominant_category="Technology",
+                        breaking=None)
+    assert gen.generate(_Client(), digest, date(2026, 12, 21)).story is story

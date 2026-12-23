@@ -240,7 +240,12 @@ def check_receipt(story, report: VisualReport, label: str = "receipt") -> None:
                  f"{label}: {filled + hollow} ticks exceeds the "
                  f"{receipt_mod.MAX_TICKS} that read at a glance")
     if record.reported >= 2:
-        report.check("of" in record.label() or "sources agree" in record.label(),
+        # "3 outlets reported this" is a label too: Agreement.label() prints it
+        # when only one of them stated the claim. This list was never told, so
+        # it threw away the finished carousel on 15, 16, 17 and 21 December 2026
+        # for a line the app had written correctly.
+        report.check(any(phrase in record.label() for phrase in
+                         (" of ", "sources agree", "outlets reported this")),
                      f"{label}: corroborated story renders as {record.label()!r}")
 
 

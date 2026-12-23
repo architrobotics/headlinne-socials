@@ -8,11 +8,14 @@ Usage:
   python -m headlinne preview                    # render every format offline
   python -m headlinne preview --no-video         # ... but skip the reels
   python -m headlinne status                     # did it post, and did it reach?
+  python -m headlinne results                    # what each post earned, by voice
+  python -m headlinne voices                     # hear candidates for Pip's voice
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -88,6 +91,58 @@ def _cmd_status(args: argparse.Namespace) -> int:
     report = health.scan(days=args.days)
     print(health.as_json(report) if args.json else health.format_report(report))
     return 1 if report.problems() else 0
+
+
+def _cmd_results(args: argparse.Namespace) -> int:
+    """What the posts earned, and which of Pip's voices is doing better."""
+    from . import results
+    from .publish import BufferClient
+
+    # The repository and its logs are public, so no real figures there.
+    private = args.relative or bool(os.environ.get("GITHUB_ACTIONS"))
+    posts = results.collect(BufferClient(), days=args.days)
+    if not posts:
+        print("Buffer has no results for these posts yet.")
+        return 1
+    table = results.as_table(results.summary(posts, private=private))
+    print(table)
+    if args.save:
+        results.save(results.summary(posts, private=True))
+    page = os.environ.get("GITHUB_STEP_SUMMARY")
+    if page:
+        with open(page, "a", encoding="utf-8") as f:
+            f.write(table + "\n")
+    return 0
+
+
+# One line with a name, a figure and a turn in it: the three things a news voice
+# gets wrong, in about eight seconds.
+AUDITION_LINE = ("Hi, I'm Pip! Italy just voted to bring back nuclear power, "
+                 "thirty nine years after banning it. So, what changed?")
+
+
+def _cmd_voices(args: argparse.Namespace) -> int:
+    """Speak one line in several voices, to choose Pip's by ear."""
+    from .gemini.tts import TTSClient
+    from .render.local_voice import LocalVoice
+    from .render.voice import _write_wav
+
+    out = Path(args.out)
+    client, own = TTSClient(), LocalVoice()
+    made = 0
+    for voice in [v.strip() for v in args.voices.split(",") if v.strip()]:
+        if "_" in voice:                 # Kokoro's names have one, Gemini's none
+            clips = own.speak([args.line], voice=voice, deliveries=["hook"])
+            pcm = clips[0] if clips else None
+        else:
+            pcm = client.synthesize(args.line, voice=voice, style="news")
+        if not pcm:
+            print(f"  {voice}: failed, see the log above")
+            continue
+        _write_wav(out / f"{voice}.wav", pcm)
+        made += 1
+        print(f"  {voice}: {out / f'{voice}.wav'}")
+    return 0 if made else 1
 
 
 def _cmd_preview(args: argparse.Namespace) -> int:
@@ -376,12 +431,29 @@ def build_parser() -> argparse.ArgumentParser:
     rr.add_argument("--day", help="YYYY-MM-DD (IST); default today")
     rr.set_defaults(func=_cmd_render_reel)
 
+    vo = sub.add_parser("voices", help="audition voices for Pip")
+    vo.add_argument("--voices", default="Puck,Achird,Zubenelgenubi,am_fenrir",
+                    help="comma-separated: Kokoro names (af_heart) or Gemini "
+                         "ones (Puck, which need a key)")
+    vo.add_argument("--line", default=AUDITION_LINE, help="what they say")
+    vo.add_argument("--out", default="preview/voices", help="folder for the WAVs")
+    vo.set_defaults(func=_cmd_voices)
+
     st = sub.add_parser("status",
                         help="is the account still generating, and still reaching?")
     st.add_argument("--days", type=int, default=30,
                     help="how many days back to look (default 30)")
     st.add_argument("--json", action="store_true", help="machine-readable output")
     st.set_defaults(func=_cmd_status)
+
+    rs = sub.add_parser("results", help="what each post earned, and which voice does better")
+    rs.add_argument("--days", type=int, default=60,
+                    help="how many days back to look (default 60)")
+    rs.add_argument("--relative", action="store_true",
+                    help="hide the real figures, as on GitHub")
+    rs.add_argument("--save", action="store_true",
+                    help="keep the relative figures in state/results.json")
+    rs.set_defaults(func=_cmd_results)
 
     r = sub.add_parser("reddit",
                        help="find relevant Reddit threads and draft helpful replies for review")

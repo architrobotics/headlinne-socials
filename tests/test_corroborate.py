@@ -128,3 +128,43 @@ def test_a_story_with_no_figure_agrees_on_the_event_itself():
     assert a.claim == ""
     assert a.agree == a.reported, "with nothing quantified, coverage is the claim"
     assert a.conflict == 0
+
+
+def test_one_sum_in_two_currencies_is_not_a_dispute():
+    """18 December 2026: one TikTok fine, written three ways, was recorded as
+    three outlets who did not agree."""
+    story = _story("TikTok hit with record €1.9bn EU fine over app", "Guardian")
+    a = C.assess(story, [
+        _story("TikTok Hit With Record $2 Billion Fine", "Wired"),
+        _story("TikTok fined", "France 24", "TikTok was fined 1.9 billion euros."),
+        _story("TikTok fined record £1.6bn by EU", "Sky World"),
+    ])
+    assert (a.reported, a.agree, a.conflict) == (4, 2, 0)
+    assert a.claim == "€1.9 billion"
+    assert a.state == "developing"
+
+
+def test_a_sum_is_read_at_its_real_size():
+    def first(text):
+        return C._describe(C._figures(text)[0])
+
+    assert first("a $2B fine") == "$2 billion"
+    assert first("made $400k") == first("made US$400,000") == "$400,000"
+    assert first("a £1.59bn deal") == "£1.59 billion"
+    assert first("a 100m sprint") == "100"
+    assert first("A$5m prize") == "A$5 million"
+
+
+def test_a_real_dispute_over_money_is_still_a_dispute():
+    a = C.assess(_story("Meta fined $2bn by regulators", "Reuters"),
+                 [_story("Meta fined $3bn by regulators", "BBC")])
+    assert (a.agree, a.conflict, a.conflicts[0].value) == (1, 1, "$3 billion")
+    # The company's worth is not a rival figure for its fine.
+    b = C.assess(_story("Meta fined $2bn by regulators", "Reuters"),
+                 [_story("The $900bn firm Meta must pay $2bn", "BBC")])
+    assert (b.agree, b.conflict) == (2, 0)
+
+
+def test_a_description_and_an_apostrophe_are_not_figures():
+    assert C._figures("the 700-year-old upper house and a 10-year plan") == []
+    assert C._figures("Andy Burnham&#039;s announcement") == []

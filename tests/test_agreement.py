@@ -115,3 +115,18 @@ def test_no_label_is_ever_grammatically_wrong():
                                   conflict=conflict).label()
                 assert not singular_plural.search(label), label
                 assert not label.startswith("0 "), label
+
+
+def test_the_short_label_is_held_to_the_same_grammar():
+    # The long label was fixed and this one was not, so the first story card to
+    # show its sources again would have read "1 sources agree".
+    from types import SimpleNamespace
+
+    from headlinne.render import receipt
+
+    def short(**kw):
+        return receipt.short_label(SimpleNamespace(agreement=Agreement(**kw)))
+
+    assert short(reported=2, agree=1) == "2 outlets reported this"
+    assert short(reported=4, agree=2) == "2 sources agree"
+    assert short(reported=1, agree=1) == "Single source"
