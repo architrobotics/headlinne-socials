@@ -517,7 +517,7 @@ class StudioFrames:
     def _draw_source(self, frame, index, has_stat) -> None:
         if not self.reel.sources or index not in (0, len(self.reel.beats) - 1):
             return
-        img = overlay.source_tag(self.reel.sources, max_w=420)
+        img = overlay.source_tag(self.reel.sources, max_w=520)
         x = REEL_W - MARGIN - img.width + 20
         y = self._below_title(SOURCE_TOP)
         pad = paper.pad_for((3, 6), 6)
