@@ -22,13 +22,15 @@ chart stops looking hypothetical.
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from ..config import (BRAND, CATEGORY_LABELS, EDUCATION_TOPICS, EducationTopic)
 from ..gemini.client import GeminiClient
 from ..gemini.prompts import (STYLE_GUIDE, reel_daily_prompt,
                               reel_education_prompt,
-                              reel_news_prompt, stories_block)
+                              reel_news_prompt, reel_script_edit_prompt,
+                              stories_block)
 from ..logging_setup import get_logger
 from ..models import NewsDigest, Reel, ReelBeat, Story
 from ..news.images import best_story_image
@@ -411,6 +413,7 @@ DAILY_BEATS = 7
 # rather than trust in the prompt, because "how visual is this account" is a
 # design decision and the model does not get to drift it.
 MAX_GRAPHIC_BEATS = 3
+MAX_SCRIPT_EDITS = 2      # one small text request each, and only for a weak draft
 
 # The studio furniture, capped like the graphics: a stat card on every beat is
 # a spreadsheet, and a stamp on every beat stops meaning "this is the turn".
@@ -466,6 +469,85 @@ def _scene(raw) -> dict:
 # your loan keeps earning reach for as long as loans exist; a reel about a thin
 # news day is worth one day and then nothing.
 WEAK_DAY_SCORE = 6.0
+
+
+# Lines that would fit any story, all from published or drafted scripts.
+_SAYS_NOTHING = re.compile(
+    r"watching (?:this |very |it )?closely|we(?:'re| are) watching|"
+    r"what happens next|only time will tell|remains to be seen|"
+    r"why does (?:this|it|that) matter|trouble ahead|"
+    r"stay (?:tuned|informed)|this changes (?:everything|which|how)|"
+    r"get the full story|here's (?:what|why|the)|did you know|"
+    r"much harder|game.changer|the chain of events|officially getting", re.I)
+_SENTENCES = re.compile(r"(?<=[.!?])\s+")
+
+
+def script_faults(lines: list[str], material: str) -> list[str]:
+    """What stops a reel's script working when it is heard, as notes to the writer.
+
+    The prompt asks for all of this and the model skips most of it on a first
+    draft. Naming the faults it actually made is what gets them fixed.
+    """
+    if not lines:
+        return ["There is no script."]
+    said = [[s for s in _SENTENCES.split(line.strip()) if s] for line in lines]
+    words = [[len(s.split()) for s in group] for group in said]
+    faults = []
+    if words[0] and words[0][0] > 10:
+        faults.append(f"Line 1 opens with a {words[0][0]}-word sentence. Ten at most.")
+    if len(words[0]) < 2 or min(words[0][1:]) > 5:
+        faults.append("Line 1 has no turn: follow the opening with a sentence of "
+                      "2 to 5 words.")
+    if not any("?" in line for line in lines[1:-1]):
+        faults.append("No line in the middle asks what the viewer is thinking.")
+    if sum(n <= 4 for group in words for n in group) < 2:
+        faults.append("Every sentence is about the same length.")
+    for n, line in enumerate(lines, 1):
+        empty = _SAYS_NOTHING.search(line)
+        if empty:
+            faults.append(f'Line {n} says nothing: "{empty.group(0)}".')
+        if len(line) > 150:
+            faults.append(f"Line {n} is too long and would be cut off.")
+    known, used = set(_digits(material)), {d for line in lines for d in _digits(line)}
+    for figure in sorted(used - known):
+        faults.append(f"{figure} is not in the material. Take it out.")
+    if known and not used & known:
+        faults.append("The material has figures and the script uses none.")
+    return faults
+
+
+def _edit_script(client: GeminiClient, data: dict, story: Story) -> None:
+    """Send a weak script back, and keep whichever version has fewer faults.
+
+    Never costs the reel: any failure leaves the draft as it was. A sensitive
+    story is read plainly, so it is not given turns and questions.
+    """
+    beats = [b for b in (data.get("beats") or [])[:DAILY_BEATS] if isinstance(b, dict)]
+    lines = [sanitize(str(b.get("narration", ""))) for b in beats]
+    if getattr(story, "sensitive", False) or not all(lines):
+        return
+    faults = script_faults(lines, story.material)
+    for _ in range(MAX_SCRIPT_EDITS):
+        if not faults:
+            break
+        log.info("reel: sending the script back (%s)", " ".join(faults))
+        screen = [str(b.get("chapter") or b.get("caption") or "") for b in beats]
+        try:
+            reply = client.generate_json(
+                system=STYLE_GUIDE, thinking_level="medium",
+                prompt=reel_script_edit_prompt(
+                    stories_block([story]), list(zip(screen, lines)), faults))
+            better = [sanitize(str(line)) for line in reply["narration"]]
+        except Exception as exc:  # noqa: BLE001 - the draft still works
+            log.warning("reel: the script could not be rewritten: %s", exc)
+            break
+        left = script_faults(better, story.material)
+        if len(better) == len(lines) and all(better) and len(left) < len(faults) \
+                and "headlinne" in better[-1].lower():
+            lines, faults = better, left
+    for beat, line in zip(beats, lines):
+        beat["narration"] = line
+    log.info("reel: script settled with %d fault(s) left %s", len(faults), faults or "")
 
 
 def _daily_beats(data: dict, story: Story) -> list[ReelBeat]:
@@ -613,6 +695,7 @@ def generate_daily(client: GeminiClient, digest: NewsDigest, day: date, *,
                                      hooks.hook_brief(day, "reel_1"),
                                      _agreement_line(story), DAILY_BEATS),
         )
+        _edit_script(client, data, story)
         beats = _daily_beats(data, story)
     except Exception as exc:  # noqa: BLE001 - the fallback is the whole point
         log.error("reel: the news reel could not be written (%s)", exc,

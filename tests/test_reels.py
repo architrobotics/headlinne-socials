@@ -538,3 +538,86 @@ def test_a_cover_title_of_any_length_fits_its_strip():
             font, lines = overlay._fit_title(text, 800, hero)
             assert " ".join(lines) == text, "words were lost"
             assert max(fonts.text_width(font, ln) for ln in lines) <= 800
+
+
+# --------------------------------------------------------------------------- #
+# The script is written to be heard
+# --------------------------------------------------------------------------- #
+FLAT = ["Congress just passed a bill to restrict sales of high end AI chips.",
+        "This changes which companies can buy the brains behind modern AI.",
+        "It starts with a scandal, leads to new laws, and risks retaliation.",
+        "These chips are now considered far too powerful to sell.",
+        "Beijing might hit back. Trade relations could get much harder.",
+        "Companies are watching closely as the rules get stricter for everyone.",
+        "Get the full story on these chip wars at headlinne.com."]
+SHARP = ["Congress just tightened the rules on AI chips. Really tightened them.",
+         "The bill covers 14 kinds of chip, including Nvidia's best sellers.",
+         "Sellers get 90 days to stop. After that, it's a fine.",
+         "So why now? Because Nvidia chips turned up where they were banned.",
+         "China has promised to hit back. It hasn't said how.",
+         "It still needs a signature. Then it's law.",
+         "Does your work run on AI? Every source is on headlinne.com."]
+CHIPS = "Congress passes a bill covering 14 chip types. Sellers get 90 days to stop."
+
+
+def test_the_script_the_founder_approved_has_no_faults():
+    from headlinne.gemini.prompts import APPROVED_SCRIPT
+    from headlinne.generate.reel import script_faults
+
+    lines = [line.split(". ", 1)[1] for line in APPROVED_SCRIPT.splitlines()]
+    assert script_faults(lines, "at least 15 years, until 2042") == []
+
+
+def test_a_flat_script_is_told_what_is_wrong_with_it():
+    from headlinne.generate.reel import script_faults
+
+    found = " ".join(script_faults(FLAT, CHIPS))
+    for fault in ("13-word sentence", "no turn", "what the viewer is thinking",
+                  "about the same length", "watching closely", "uses none"):
+        assert fault in found, fault
+    assert "999 is not in the material" in " ".join(
+        script_faults([*SHARP[:1], "It costs 999 dollars.", *SHARP[2:]], CHIPS))
+    assert script_faults(SHARP, CHIPS) == []
+    # Seen in real rewrites: a verdict on a person, a question that asks nothing.
+    for line in ("Nvidia's boss is under investigation. Serious trouble ahead.",
+                 "So why does this matter? It's the first time.",
+                 "We are watching what happens next."):
+        assert "says nothing" in " ".join(script_faults([*SHARP[:2], line, *SHARP[3:]],
+                                                        CHIPS)), line
+
+
+class _Editor:
+    def __init__(self, *replies):
+        self.replies, self.asked = list(replies), []
+
+    def generate_json(self, *, system, prompt, **kw):
+        self.asked.append(prompt)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return {"narration": reply}
+
+
+def _edited(*replies, sensitive=False):
+    from headlinne.generate.reel import _edit_script
+
+    story = Story(category="Technology", title=CHIPS, summary="", url="u", source="S",
+                  tier=1.0, published_iso="2026-12-23T00:00:00Z", sensitive=sensitive)
+    data = {"beats": [{"chapter": f"PART {n}", "narration": line}
+                      for n, line in enumerate(FLAT)]}
+    editor = _Editor(*replies)
+    _edit_script(editor, data, story)
+    return [b["narration"] for b in data["beats"]], editor.asked
+
+
+def test_a_weak_script_is_sent_back_and_the_better_one_kept():
+    lines, asked = _edited(SHARP)
+    assert lines == SHARP and len(asked) == 1
+    assert "PART 3" in asked[0] and "watching closely" in asked[0]
+
+
+def test_a_rewrite_that_is_no_better_never_replaces_the_draft():
+    assert _edited(FLAT, SHARP[:5])[0] == FLAT             # no better, then too short
+    assert _edited(RuntimeError("quota"))[0] == FLAT       # and a failure costs nothing
+    lines, asked = _edited(SHARP, sensitive=True)
+    assert lines == FLAT and asked == []                   # a sad story is read plainly

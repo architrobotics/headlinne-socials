@@ -918,7 +918,7 @@ forbidden-punctuation guarantees, the 280 character limit, the schedule maths,
 the ranking and clustering, and the de-duplication. They never touch the network:
 
 ```bash
-python -m tests          # zero-dependency runner, no pytest needed
+python -m tests          # pytest if you have it, the tests that need none if not
 # or, if you have pytest:
 pytest tests
 ```

@@ -685,6 +685,61 @@ STUDIO_POSES = ("talk", "point", "present", "nod", "shake", "scan", "think",
                 "alarm", "bounce", "jump", "cheer", "deliver")
 
 
+# The script the founder heard and approved (23 December 2026). A model copies a
+# rhythm far better than it follows a description of one.
+APPROVED_SCRIPT = """
+1. Congress just voted to ban Chinese cars. Not tax them. Ban them, until 2042.
+2. The House said yes, so now it's on Donald Trump's desk.
+3. And it lasts. At least 15 years, and the government can keep extending it.
+4. But you already can't really buy one. High tariffs keep them out.
+5. So why ban what nobody can buy? Supporters say national security. Critics say it locks you out of cheap EVs.
+6. Today, it's the price keeping them out. If Trump signs, it's the law.
+7. Would you buy one if you could? Every source is on headlinne.com.
+""".strip()
+
+
+def reel_script_edit_prompt(story_block: str, draft: list[tuple[str, str]],
+                            faults: list[str]) -> str:
+    """Send a reel's spoken script back once, with what is wrong with it.
+
+    `draft` is (what is on screen, what is said) for each beat.
+    """
+    lines = "\n".join(f"{n}. [on screen: {screen}] {said}"
+                      for n, (screen, said) in enumerate(draft, 1))
+    wrong = "\n".join(f"- {f}" for f in faults)
+    return f"""Rewrite the voiceover of a 30-second news video so it holds a listener.
+
+THE STORY (the only facts you may use)
+{story_block}
+
+THE DRAFT
+{lines}
+
+WHAT IS WRONG WITH IT
+{wrong}
+
+HOW IT SHOULD SOUND
+This is a different story. Copy its rhythm and its directness, never its words:
+{APPROVED_SCRIPT}
+
+RULES
+- Exactly {len(draft)} lines, in the same order, each still about what is on screen.
+- Line 1: who did what, in one sentence of at most 10 words, starting with the name
+  people know. Then one or two sentences of 2 to 5 words that turn it.
+- Every other line: 6 to 20 words, and at most 140 characters.
+- Say what happened, to whom, by how much and by when. If a line would fit any
+  story, it says nothing: cut it and use a fact from the material.
+- One line in the middle asks what the viewer is thinking, then answers it.
+- If something is proposed or passed but not yet law, say so. Never overstate.
+- An accusation stays an accusation: say who is making it, and never add a verdict
+  of your own about a person, however short.
+- No hype, no jokes, no exclamation marks. Contractions, always.
+- The last line asks the viewer something about their own life, then sends them to
+  headlinne.com.
+
+Return ONLY JSON: {{"narration": ["line 1", "line 2", ...]}}"""
+
+
 def reel_daily_prompt(story_block: str, hook_brief: str, agreement_line: str,
                       num_beats: int = 7) -> str:
     """The single daily reel: a story explained across `num_beats` cuts.
@@ -778,7 +833,13 @@ read well.
   ("So why ban what nobody can buy?") and answers it straight away.
 - Beats 2 and 3 say what it changes for people, so there is a reason to stay.
 - Contractions, always. Nobody says "it is" to a friend.
+- An accusation stays an accusation: say who is making it, and never add a verdict
+  of your own about a person, however short.
 - If people died, none of this applies: plain full sentences, no turns.
+
+This is a script that worked, for a different story. Copy its rhythm, never its
+words:
+{APPROVED_SCRIPT}
 
 VOICE
 Informational and quick, like a smart friend catching you up. The interest comes

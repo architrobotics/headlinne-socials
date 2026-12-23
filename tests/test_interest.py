@@ -164,6 +164,10 @@ def test_a_dying_star_is_not_a_casualty():
         "Astronomers watch a dying star shed its outer layers",
         "The ocean's dead zones are spreading faster than models predicted",
         "How the heat death of the universe actually works",
+        "Senate moves to kill the penny",
+        "Where is the kill switch? AI warnings trigger calls to regulate",
+        "'Spanish style' wins over New York's die-hard World Cup fans",
+        "OpenAI may have made a fatal misstep in its copyright fight",
     ):
         assert not I.is_sensitive(headline), headline
 
@@ -174,6 +178,13 @@ def test_a_real_disaster_is_still_sensitive():
         "At least 6 dead after aerial attack",
         "Powerful 7.7 earthquake hits eastern Indonesia",
         "Death toll rises after building collapse",
+        # Each of these got a cheerful pigeon until 23 December 2026.
+        "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+        "Israeli strikes in southern Lebanese village kill 12",
+        "Wildfires kill two in Greece and torch Belgian nature reserve",
+        "Three firefighters die battling huge wildfires",
+        "Wally Funk, oldest woman in space, dies at 87",
+        "Tesla settles lawsuit over fatal crash",
     ):
         assert I.is_sensitive(headline), headline
 

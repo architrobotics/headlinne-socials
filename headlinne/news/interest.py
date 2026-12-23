@@ -260,7 +260,21 @@ _SENSITIVE = ("dead", "death", "deaths", "killed", "kills", "killing",
               "victims", "bodies", "capsiz*", "earthquake", "famine",
               "genocide", "atrociti*", "atrocity", "suicide", "abuse",
               "missing after", "death toll", "wounded", "injured", "hostage",
-              "airstrike", "bombing", "war crime")
+              "airstrike", "bombing", "war crime",
+              # Added after "Russian strikes kill at least 10" passed as cheerful.
+              # Over 7,558 saved headlines these flag about 100 more.
+              "die", "dies", "died", "deadly", "fatally", "fatalit*", "drowned",
+              "drowns", "funeral", "obituary", "mourn*", "rape*",
+              "sexual assault", "kidnap*",
+              *(f"fatal {what}" for what in ("crash", "shooting", "shootings",
+                                             "stabbing", "attack", "accident")),
+              # "kill" alone is also a bill, a switch and a deal.
+              *(f"kill {who}" for who in (
+                  "at least", "more than", "nearly", "about", "over", "up to",
+                  "dozens", "scores", "hundreds", "thousands", "several", "people",
+                  "civilians", "children", "two", "three", "four", "five", "six",
+                  "seven", "eight", "nine", "ten",
+                  *(f"{digit}*" for digit in range(1, 10)))))
 
 # Weights. Concrete leads because it is the strongest single predictor of a
 # story a person will actually look at; procedural is the only negative and is
@@ -299,7 +313,8 @@ _FIGURATIVE_DEATH = ("dead star", "dead stars", "dying star", "dying stars",
                      "star death", "stellar death", "dead zone", "dead zones",
                      "heat death", "dead planet", "dead galaxy", "dead cells",
                      "dead skin", "cell death", "dead reckoning",
-                     "dead battery", "dead spot", "dead end")
+                     "dead battery", "dead spot", "dead end", "die hard",
+                     "die-hard", "died down", "dies down")
 
 _RX["figurative_death"] = compile_terms(_FIGURATIVE_DEATH)
 
