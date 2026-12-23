@@ -1,0 +1,230 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Geopolitics",
+    "title": "Nvidia scandal: US Congress passes bill tightening chip export controls",
+    "hook": "Nvidia scandal: US Congress passes bill tightening chip export controls",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Nvidia scandal: US Congress passes bill tightening chip export controls",
+        "detail": "",
+        "narration": "",
+        "seconds": 4.1,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {},
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": ""
+      },
+      {
+        "role": "hook",
+        "caption": "Lawmakers are rushing to block high-tech exports.",
+        "detail": "New bill tightens controls on AI hardware.",
+        "narration": "Why are US lawmakers rushing to block high-tech computer chips from leaving the country?",
+        "seconds": 3.2,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE NEW CHIP WAR",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "CONGRESS PASSES NEW EXPORT BILL",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "The scandal involved powerful AI chips sold abroad.",
+        "detail": "Nvidia hardware is critical for modern AI.",
+        "narration": "It started with the Nvidia scandal. Companies were sending powerful AI chips where they shouldn't.",
+        "seconds": 3.5,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE NEW CHIP WAR",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "server",
+          "hat": "press",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "SCANDAL",
+        "stamp_tone": "bad"
+      },
+      {
+        "role": "graphic",
+        "caption": "Congress passed a bill to tighten export rules.",
+        "detail": "The law targets chips vital for AI development.",
+        "narration": "Now Congress has passed a bill to stop this. It forces stricter checks on exports.",
+        "seconds": 3.5,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Nvidia chip scandal",
+            "Congress passes bill",
+            "Export controls tighten"
+          ]
+        },
+        "image_url": null,
+        "chapter": "HOW THE RULES CHANGED",
+        "pose": "present",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "BILL TIGHTENS AI CHIP EXPORTS",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "The decision risks a backlash from Beijing.",
+        "detail": "Tensions rise over critical technology access.",
+        "narration": "This move is a direct hit to major tech trade. It risks a backlash from Beijing.",
+        "seconds": 3.2,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE GLOBAL IMPACT",
+        "pose": "jump",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Controlling hardware means controlling AI innovation.",
+        "detail": "High-end chips are the engine of AI.",
+        "narration": "AI is the new frontier. Whoever controls the hardware controls the speed of innovation.",
+        "seconds": 2.9,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "lab",
+          "hat": "grad",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Watch for retaliatory measures in global trade.",
+        "detail": "Supply chains may face new disruptions.",
+        "narration": "Markets are watching closely. Any retaliatory measures could disrupt the global supply chain.",
+        "seconds": 3.2,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHAT COMES NEXT",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "scan",
+          "trend": "down"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Get the full story at Headlinne.com.",
+        "detail": "Your daily AI-powered news briefing.",
+        "narration": "We track these shifts daily. Get the full story and more at Headlinne dot com.",
+        "seconds": 2.9,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "press",
+          "pose": "cheer"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "Nvidia scandal: US Congress passes bill tightening chip export controls\n\nWhy are chips the new trade war?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #TechNews",
+    "hashtags": [
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "TechNews",
+      "Nvidia",
+      "AI",
+      "TradeWar",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-23T09:30:00+05:30",
+    "first_comment": "#Nvidia #AI #TradeWar #Headlinne",
+    "sources": "France 24 · Guardian Business · Sky World",
+    "story_url": "https://www.france24.com/en/video/20261222-nvidia-scandal-us-congress-passes-bill-tightening-chip-export-controls",
+    "dateline": "WED 23 DEC",
+    "story": null,
+    "duration_seconds": 26.5,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-23/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-23/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": false
+  }
+]
