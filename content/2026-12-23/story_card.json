@@ -1,48 +1,106 @@
 {
   "slot": "story_card",
   "category": "Science",
-  "headline": "SpaceX catches a returning Starship rocket",
-  "standfirst": "The company just pulled off the first complete recovery of a massive orbital rocket.",
+  "headline": "SpaceX just pulled off a historic double catch",
+  "standfirst": "The rocket booster and ship were grabbed mid-air.",
   "steps": [
     {
       "label": "What happened",
-      "text": "SpaceX successfully caught the Starship upper stage after its latest orbital test flight."
+      "text": "SpaceX successfully caught both parts of its Starship rocket on Tuesday."
     },
     {
       "label": "How we got here",
-      "text": "Engineers spent years refining landing technology to make the entire rocket reusable."
+      "text": "This occurred during the 16th flight test of the massive rocket system."
     },
     {
       "label": "Why it matters",
-      "text": "Full recovery is the holy grail of rocketry. It makes space travel cheaper and faster."
+      "text": "Recovering both stages is a breakthrough for making space flight cheaper."
     },
     {
       "label": "What to watch",
-      "text": "Future flights will test how quickly these recovered vehicles can launch again."
+      "text": "SpaceX aims to continue using this launch pad method for future missions."
     }
   ],
-  "caption": "SpaceX just achieved the first full recovery of an orbital rocket during their latest Starship flight test.\n\nThis maneuver is a massive leap for space travel. By landing the upper stage instead of letting it crash into the ocean, SpaceX is proving that reusable rockets are the future of the industry.\n\nDo you think reusable rockets will make space travel common for regular people?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#SpaceX #Starship #SpaceNews #Science",
+  "caption": "SpaceX has completed its first double catch of the Starship rocket system in Texas.\n\nDuring the 16th flight test, both the heavy booster and the upper spacecraft returned from orbit. The launch pad arms grabbed the rocket in mid-air, marking a huge step forward in Elon Musk's goal of achieving full reusability for orbital launches.\n\nDo you think reusable rockets are the key to making space travel accessible?\n\nFollow @headlinnedotcom for one like this every day. Full story on HEADLINNE.com.\n\n#SpaceX #Starship #ElonMusk #SpaceNews",
   "hashtags": [
     "SpaceX",
     "Starship",
+    "ElonMusk",
     "SpaceNews",
-    "Science",
-    "Technology",
+    "RocketScience",
     "Aerospace",
-    "Engineering",
-    "Innovation",
-    "Rocketry",
     "SpaceFlight",
-    "FutureTech",
-    "SpaceExploration",
+    "Technology",
+    "Innovation",
+    "Engineering",
+    "Texas",
+    "ScienceNews",
     "NewsExplained",
     "Headlinne"
   ],
   "scheduled_time": "2026-12-23T21:30:00+05:30",
-  "first_comment": "#Technology #Aerospace #Engineering #Innovation #Rocketry #SpaceFlight #FutureTech #SpaceExploration #NewsExplained #Headlinne",
-  "sources": "Space.com · BBC World",
-  "story_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-landing-holy-grail-of-rocketry-success",
-  "image_url": "https://cdn.mos.cms.futurecdn.net/o3LMm9U3zJFcvCQ8dFvajk-2560-80.jpg",
+  "first_comment": "#RocketScience #Aerospace #SpaceFlight #Technology #Innovation #Engineering #Texas #ScienceNews #NewsExplained #Headlinne",
+  "sources": "Phys.org · Guardian Business · France 24",
+  "story_url": "https://phys.org/news/2026-12-spacex-scores-starship-elon-musk.html",
+  "image_url": "https://scx2.b-cdn.net/gfx/news/hires/2026/spacex-starship-launch-23.jpg",
   "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-23/story_card/story_card.png",
-  "story": null
+  "story": {
+    "title": "SpaceX scores its first double catch of Starship in Elon Musk's drive for full rocket reusability",
+    "summary": "SpaceX's Starship returned from orbit into the embrace of its immense launch pad arms Tuesday, adding another first for Elon Musk's rocket repertoire: full reusability.",
+    "url": "https://phys.org/news/2026-12-spacex-scores-starship-elon-musk.html",
+    "category": "Science",
+    "source": "Phys.org",
+    "tier": 1.0,
+    "published_iso": "2026-12-23T06:07:50+00:00",
+    "image_url": "https://scx1.b-cdn.net/csz/news/tmb/2026/spacex-starship-launch-23.jpg",
+    "corroborating_sources": [
+      "France 24",
+      "Guardian Business"
+    ],
+    "score": 13.434,
+    "verified": true,
+    "sensitive": false,
+    "agreement": {
+      "reported": 3,
+      "agree": 3,
+      "conflict": 0,
+      "claim": "",
+      "claim_unit": "",
+      "outlets": [
+        "Phys.org",
+        "Guardian Business",
+        "France 24"
+      ],
+      "conflicts": []
+    },
+    "reports": [
+      {
+        "source": "Guardian Business",
+        "title": "SpaceX’s Starship fully caught upon Earth re-entry for first time: ‘It could not have been more perfect’",
+        "summary": "Historic capture marks breakthrough in Elon Musk’s drive to make space launches cheaper via reusable spacecraft SpaceX ’s Starship returned from orbit on Tuesday and both parts of the rocket were caught in the grip of the steel launch pad arms simultaneously, for the first time. As it was grabbed by the tower in Texas, it marked a breakthrough in owner Elon Musk ’s drive to make space launches cheaper through ⁠fully "
+      },
+      {
+        "source": "France 24",
+        "title": "SpaceX completes historic Starship double-catch in major breakthrough",
+        "summary": "SpaceX safely landed the upper stage of its massive Starship rocket back at its launchpad on Tuesday, completing a historic double \"catch\" after the first-stage booster had already successfully touched down. The unprecedented feat marks a huge step in Elon Musk’s quest to increase orbital launches while lowering costs."
+      },
+      {
+        "source": "BBC World",
+        "title": "SpaceX makes historic double catch of Starship rocket",
+        "summary": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered."
+      },
+      {
+        "source": "BBC Business",
+        "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+        "summary": "With the gift from CEO Elon Musk and his rocket company, some $13 billion has now been deposited into special accounts for children under the age of 18."
+      },
+      {
+        "source": "TechCrunch",
+        "title": "SpaceX recovered Starship and its booster together for the first time",
+        "summary": "SpaceX's 16th flight test of the Starship rocket saw the company recover both the heavy booster and the spacecraft itself for the first time."
+      }
+    ]
+  },
+  "accent": "historic double catch",
+  "pose": "happy"
 }
