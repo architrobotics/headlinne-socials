@@ -503,14 +503,22 @@ REEL_VOICE_STYLE = {
     "sober": "calm, measured and respectful",
 }
 
-# Music under a reel, from Instagram's own licensed library, attached by Buffer
-# when it publishes. It needs the Buffer channel linked to Facebook (Buffer:
-# Channels, the three dots, Link Account to Facebook). Until then every search is
-# refused and the reel goes out without. Reels only - Instagram gives no tool a
-# way to add music to a photo or a carousel.
+# Music under a reel, never under a story about deaths or disasters.
+#
+# "own" mixes one of the lo-fi tracks in assets/music into the video itself, a
+# different one each day (render/music.py). The founder picked the three tracks
+# and this level by ear. It is in LUFS, where the voice is -14, and it drops
+# further while Pip talks, to about 17-20 dB under the words.
+#
+# "instagram" has Buffer attach a licensed track as it publishes instead. That
+# needs the Buffer channel linked to Facebook (Buffer: Channels, the three dots,
+# Link Account to Facebook); until then the reel goes out without. A reel that
+# already carries its own music never gets a second track.
 REEL_MUSIC = _env_flag("REEL_MUSIC", True)
+REEL_MUSIC_SOURCE = _env_str("REEL_MUSIC_SOURCE", "own").lower()
+REEL_MUSIC_LEVEL = _env_number("REEL_MUSIC_LEVEL", -21.0, float)
 REEL_MUSIC_QUERY = _env_str("REEL_MUSIC_QUERY", "lofi instrumental")
-# Out of 100. The first sits under Pip's voice; the second is for a reel that
+# Out of 100, Instagram only. The first sits under Pip's voice; the second is for a reel that
 # lost its narration, where the music is all there is to hear.
 REEL_MUSIC_VOLUME = _env_number("REEL_MUSIC_VOLUME", 12, int)
 REEL_MUSIC_VOLUME_SILENT = 70

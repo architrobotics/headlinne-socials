@@ -455,6 +455,7 @@ class Reel:
     audio_file: Optional[str] = None   # narration WAV, kept for debugging
     has_voiceover: bool = False        # False means the MP4 carries silence
     voice: str = ""                    # who read it, so results.py can compare
+    music: str = ""                    # the lo-fi track mixed into the MP4, if any
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

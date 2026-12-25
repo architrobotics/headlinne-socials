@@ -82,6 +82,9 @@ jobs:
           REEL_VOICE_NEWS: ${{ vars.REEL_VOICE_NEWS }}
           REEL_VOICE_EDUCATION: ${{ vars.REEL_VOICE_EDUCATION }}
           REEL_VOICE_SOBER: ${{ vars.REEL_VOICE_SOBER }}
+          REEL_MUSIC: ${{ vars.REEL_MUSIC }}
+          REEL_MUSIC_SOURCE: ${{ vars.REEL_MUSIC_SOURCE }}
+          REEL_MUSIC_LEVEL: ${{ vars.REEL_MUSIC_LEVEL }}
         run: |
           python -m headlinne generate
 

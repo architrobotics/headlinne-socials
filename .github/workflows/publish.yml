@@ -53,6 +53,7 @@ jobs:
           BUFFER_SCHEDULING_MODE: ${{ vars.BUFFER_SCHEDULING_MODE }}
           PUBLIC_IMAGE_BASE_URL: ${{ vars.PUBLIC_IMAGE_BASE_URL }}
           REEL_MUSIC: ${{ vars.REEL_MUSIC }}
+          REEL_MUSIC_SOURCE: ${{ vars.REEL_MUSIC_SOURCE }}
           REEL_MUSIC_QUERY: ${{ vars.REEL_MUSIC_QUERY }}
           REEL_MUSIC_VOLUME: ${{ vars.REEL_MUSIC_VOLUME }}
         run: |

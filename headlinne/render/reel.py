@@ -658,8 +658,23 @@ def render_reel(reel: Reel, out_dir: Path, story=None, *,
     from .studio.frames import StudioFrames
 
     crf = REEL_STUDIO_CRF if isinstance(frames, StudioFrames) else REEL_CRF
-    duration = motion.render_scenes([scene], video_path, size=(REEL_W, REEL_H),
-                                    fps=REEL_FPS, audio_path=audio_path, crf=crf)
+
+    from . import music
+
+    # A reel is sensitive if either copy of its story says so. Music that cannot
+    # be mixed is left out, and the reel keeps the sound it had.
+    track = music.track_for(day_ordinal, sensitive=any(
+        getattr(s, "sensitive", False) for s in (story, reel.story)))
+    mixed = track and music.lay_under(audio_path, track, scene.duration,
+                                      out_dir / f"{reel.slot}.mixed.wav")
+    reel.music = track.stem if mixed else ""
+    try:
+        duration = motion.render_scenes([scene], video_path, size=(REEL_W, REEL_H),
+                                        fps=REEL_FPS, audio_path=mixed or audio_path,
+                                        crf=crf)
+    finally:
+        if mixed:
+            mixed.unlink(missing_ok=True)
     reel.video_file = str(video_path)
     reel.cover_file = str(cover_path)
     reel.duration_seconds = round(duration, 2)

@@ -448,6 +448,7 @@ def _render_reels(day: date, reels: list) -> list:
             render_reel(reel, storage.reel_dir(day), story=story,
                         day_ordinal=day.toordinal(), style=style)
             rendered.append(reel)
+            _report_music(reel)
         except Exception as exc:  # noqa: BLE001
             log.error("reel render failed for %s: %s", reel.slot, exc, exc_info=True)
     return rendered
@@ -733,19 +734,38 @@ def _publish_reel(day: date, target: str) -> None:
                                          "duration": reel.duration_seconds})
 
 
-def _reel_music(buffer, reel, day: date) -> dict | None:
-    """The track to lay under a reel, or None. Never on a sensitive story."""
+def _report_music(reel) -> None:
+    """Say on the run's page which track a new reel carries, or that it has none.
+
+    A reel without music renders and publishes exactly like one with it, so
+    nothing else would.
+    """
     from . import config
 
-    if not config.REEL_MUSIC or getattr(reel.story, "sensitive", False):
+    if (not os.getenv("GITHUB_ACTIONS") or not config.REEL_MUSIC
+            or config.REEL_MUSIC_SOURCE == "instagram"
+            or getattr(reel.story, "sensitive", False)):
+        return
+    print(f"::notice title=Reel music::{reel.music}, under {reel.slot}" if reel.music else
+          "::warning title=Reel has no music::Search this log for 'no music' "
+          "for the reason.", flush=True)
+
+
+def _reel_music(buffer, reel, day: date) -> dict | None:
+    """The Instagram track to attach to a reel, or None.
+
+    Never on a sensitive story, and never on top of music already in the video.
+    """
+    from . import config
+
+    if (not config.REEL_MUSIC or config.REEL_MUSIC_SOURCE != "instagram"
+            or reel.music or getattr(reel.story, "sensitive", False)):
         return None
     volume = (config.REEL_MUSIC_VOLUME if reel.has_voiceover
               else config.REEL_MUSIC_VOLUME_SILENT)
     track = buffer.find_music(config.REEL_MUSIC_QUERY, pick=day.toordinal(),
                               volume=volume)
     if os.getenv("GITHUB_ACTIONS"):
-        # On the run's page, not only in its log: a reel without music publishes
-        # exactly like one with it, so nothing else would say.
         print(f"::notice title=Reel music::{track['title']}" if track else
               "::warning title=Reel has no music::Link the Instagram channel to "
               "Facebook in Buffer (Channels, three dots, Link Account to "

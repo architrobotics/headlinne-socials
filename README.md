@@ -757,9 +757,11 @@ Add these as **variables** (plain, non-secret):
 | `PIP_VOICE` | `am_fenrir` | The backup voice, or a blend such as `am_fenrir:0.7+am_puck:0.3` |
 | `PIP_VOICE_SPEED` | `1.05` | How fast the backup talks |
 | `PIP_VOICE_SOBER` | `bf_emma` | The backup for sensitive stories |
-| `REEL_MUSIC` | `true` | Lay a licensed Instagram track under the reel. Needs the Buffer channel linked to Facebook (Buffer: Channels, three dots, Link Account to Facebook); until then reels go out without |
-| `REEL_MUSIC_QUERY` | `lofi instrumental` | What to search Instagram's music library for |
-| `REEL_MUSIC_VOLUME` | `12` | Music volume under the voice, out of 100 |
+| `REEL_MUSIC` | `true` | Music under the reel, never on a story about deaths or disasters |
+| `REEL_MUSIC_SOURCE` | `own` | `own`: a lo-fi track from `assets/music`, mixed into the video, a different one each day. `instagram`: a licensed track Buffer attaches, which needs the Buffer channel linked to Facebook (Buffer: Channels, three dots, Link Account to Facebook) |
+| `REEL_MUSIC_LEVEL` | `-21` | How loud our own music is, in LUFS. The voice is -14, and closer to that is louder |
+| `REEL_MUSIC_QUERY` | `lofi instrumental` | `instagram` only: what to search its music library for |
+| `REEL_MUSIC_VOLUME` | `12` | `instagram` only: music volume under the voice, out of 100 |
 | `REEL_TTS_MIN_INTERVAL` | `21` | Seconds between speech calls. Rarely applies now that a reel costs one call |
 | `REEL_TTS_FALLBACK_MODELS` | `gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview` | Comma-separated models to fall through to when the primary hits its quota |
 | `FFMPEG_BINARY` | empty | Path to ffmpeg, if it is not on `PATH` |
