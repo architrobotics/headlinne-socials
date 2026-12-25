@@ -1,0 +1,672 @@
+{
+  "day": "2026-12-25",
+  "is_promo_day": true,
+  "is_friday": true,
+  "twitter": [
+    {
+      "category": "Promo",
+      "post": "News feels like a chore when you have to hunt for what matters. We built a simple swipe interface that learns your interests as you go. Swipe right to save, left to skip, or tap to read the full story. It makes catching up actually easy. HEADLINNE.com #News #Tech",
+      "hashtags": [
+        "News",
+        "Tech"
+      ],
+      "scheduled_time": "2026-12-25T13:00:00+05:30",
+      "kind": "promo",
+      "lead": "Your Daily News, Simplified",
+      "items": [],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/x/x_1.png",
+      "story": null
+    }
+  ],
+  "linkedin": {
+    "title": "This Week in Finance & Tech",
+    "body": "European regulators have hit TikTok with a record €1.9 billion fine. The European Commission says the platform's design, specifically features like infinite scrolling and autoplay, encourages compulsive use. The company plans to appeal the decision, but regulators are now demanding significant changes to how the app functions to protect users.\n\nMeanwhile, tensions over technology exports between the US and China are intensifying. US lawmakers have passed new restrictions on AI chip exports, aiming to maintain a competitive advantage in the semiconductor race. This move follows heated congressional hearings where officials questioned Nvidia leadership about how their chips were allegedly being smuggled into China.\n\nIn a separate development, US lawmakers voted to ban the sale of Chinese vehicles until 2042. While the measure is largely symbolic, as high tariffs already make it difficult for those cars to enter the American market, it signals a continued effort by Washington to decouple key industries from Chinese influence.\n\nUS Commerce Secretary Howard Lutnick also faced intense questioning from senators this week, addressing both the Nvidia chip situation and concerns regarding potential conflicts of interest.",
+    "cta": "You can find the full picture and deeper context on HEADLINNE.com.",
+    "scheduled_time": "2026-12-25T18:00:00+05:30",
+    "kind": "weekly_roundup"
+  },
+  "instagram": [
+    {
+      "slot": "instagram_1",
+      "category": "Finance",
+      "num_slides": 5,
+      "title": "SpaceX limits Starlink access for Ukrainian drones",
+      "slides": [
+        {
+          "role": "cover",
+          "headline": "SpaceX limits Starlink access for Ukrainian drones",
+          "explanation": "",
+          "image_url": "https://i.guim.co.uk/img/media/80709232d9f5dcffe5fe66d5f0f775aef8eea084/768_547_4474_3578/master/4474.jpg?width=700&quality=85&auto=format&fit=max&s=21c6b93895ba55f12e0a8e93b8e3c4bd",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/instagram/instagram_1/slide_1.png",
+          "subtitle": "The company says it was to prevent unauthorized use.",
+          "sources": "",
+          "index": 1,
+          "kicker": "FINANCE",
+          "pose": "thinking",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "limits",
+          "choices": []
+        },
+        {
+          "role": "scale",
+          "headline": "",
+          "explanation": "This restriction impacted how drones connected to satellite internet, as SpaceX sought to distinguish between its commercial service and military needs.",
+          "image_url": "https://i.guim.co.uk/img/media/80709232d9f5dcffe5fe66d5f0f775aef8eea084/768_547_4474_3578/master/4474.jpg?width=700&quality=85&auto=format&fit=max&s=21c6b93895ba55f12e0a8e93b8e3c4bd",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/instagram/instagram_1/slide_2.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 2,
+          "kicker": "WHAT IT MEANS",
+          "pose": "idle",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": []
+        },
+        {
+          "role": "twist",
+          "headline": "The US Air Force agreed with the restriction",
+          "explanation": "SpaceX says military officials supported their decision to limit satellite access for drone communications to prevent misuse of the service.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/instagram/instagram_1/slide_3.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 3,
+          "kicker": "THE MILITARY ANGLE",
+          "pose": "puzzled",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "agreed",
+          "choices": []
+        },
+        {
+          "role": "sources",
+          "headline": "",
+          "explanation": "Outlets debate whether Elon Musk or political figures ordered the change.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/instagram/instagram_1/slide_4.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 4,
+          "kicker": "THE RECEIPTS",
+          "pose": "verified",
+          "say": "6 of 6 agree",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": []
+        },
+        {
+          "role": "cta",
+          "headline": "Is Starlink military or commercial?",
+          "explanation": "",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/instagram/instagram_1/slide_5.png",
+          "subtitle": "Every source on this story, side by side.",
+          "sources": "",
+          "index": 5,
+          "kicker": "READ THE FULL STORY",
+          "pose": "carry",
+          "say": "Come and read it.",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": [
+            "Commercial service",
+            "Military tool"
+          ]
+        }
+      ],
+      "caption": "SpaceX has officially confirmed it imposed speed limits on Ukraine's access to Starlink satellite internet back in October.\n\nThe company stated this was a response to unauthorized drone activity, which it claims fell outside the scope of its commercial service.\n\nThis admission follows months of public speculation involving the Ukrainian government, the White House, and Elon Musk. While the company says it was a preventative measure to stop misuse, the move sparked a significant debate about the role of private tech companies in active war zones.\n\nIs Starlink military or commercial?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#SpaceX #Starlink #Ukraine #Finance",
+      "hashtags": [
+        "SpaceX",
+        "Starlink",
+        "Ukraine",
+        "Finance",
+        "TechNews",
+        "Markets",
+        "Business",
+        "Economy",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-25T16:00:00+05:30",
+      "first_comment": "#TechNews #Markets #Business #Economy #Headlinne",
+      "story": {
+        "title": "SpaceX says it slowed Starlink in Ukraine over unauthorised drone use",
+        "summary": "At issue is the distinction between Starlink, a commercial internet service, and Starshield, a military service SpaceX said it imposed speed ⁠limits on Ukraine’s access to Starlink ⁠satellite internet in October over suspected unauthorised drone use. The restrictions had sparked a dispute involving the Ukrainian president, ‌Volodymyr Zelenskyy, the White ‌House and Elon Musk over who ordered the slowdown . Continue reading...",
+        "url": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+        "category": "Finance",
+        "source": "Guardian Business",
+        "tier": 1.1,
+        "published_iso": "2026-12-24T05:02:56+00:00",
+        "image_url": "https://i.guim.co.uk/img/media/80709232d9f5dcffe5fe66d5f0f775aef8eea084/768_547_4474_3578/master/4474.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=ccff89c097e316378d1eb2241f9f9557",
+        "corroborating_sources": [
+          "Ars Technica",
+          "BBC Technology",
+          "Engadget",
+          "France 24",
+          "Guardian World",
+          "The Verge"
+        ],
+        "score": 12.589,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 6,
+          "agree": 6,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "Guardian Business",
+            "France 24",
+            "The Verge",
+            "Ars Technica",
+            "Guardian World",
+            "BBC Technology"
+          ],
+          "conflicts": []
+        },
+        "reports": [
+          {
+            "source": "France 24",
+            "title": "SpaceX says it slowed Starlink in Ukraine over unauthorized drone use",
+            "summary": "Elon Musk's SpaceX acknowledged for the first time on Wednesday that it had imposed speed limits on Ukraine's use of its Starlink satellite internet service in October, saying it suspected unauthorised drone use. Philip Turle tells us more."
+          },
+          {
+            "source": "The Verge",
+            "title": "SpaceX says it deliberately slowed Starlink in Ukraine ‘to prevent misuse’",
+            "summary": "Without providing answers about whether it was Elon Musk, who tweeted that \"Truth is the first casualty in war,\" or Donald Trump who made the call to change how Starlink worked in Ukraine, SpaceX has provided some clarification about the October slowdown that limited connections to fast-moving devices, and how. Its post explains the commercial […]"
+          },
+          {
+            "source": "Ars Technica",
+            "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
+            "summary": "SpaceX says Air Force agreed with its restrictions on Ukrainian drone communications."
+          },
+          {
+            "source": "Guardian World",
+            "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+            "summary": "Proposal for two-week Christmas ceasefire comes as Kyiv and Moscow accuse each other of violating initial truce The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas ceasefires with Russia to be extended to a full two weeks, even as Kyiv and Moscow accused each other of breaking the initial 48-hour truce within hours of it taking effect. The first of the three US-bro"
+          },
+          {
+            "source": "BBC Technology",
+            "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
+            "summary": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity."
+          }
+        ]
+      },
+      "story_url": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use"
+    }
+  ],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Technology",
+      "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+      "hook": "META GLASSES BANNED",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "A Dutch court has banned Meta's smart glasses.",
+          "detail": "Ruling follows concerns over secret filming.",
+          "narration": "Meta must stop selling smart glasses in the Netherlands. Sales halted. Right now.",
+          "word_starts": [
+            0.25,
+            0.578,
+            0.906,
+            1.234,
+            1.759,
+            2.153,
+            2.678,
+            2.875,
+            3.137,
+            4.4,
+            4.786,
+            5.62,
+            5.964
+          ],
+          "seconds": 6.8,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "META GLASSES BANNED",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "courtroom",
+            "hat": "none",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "SALES HALTED IN NETHERLANDS",
+          "stamp": "BANNED",
+          "stamp_tone": "bad"
+        },
+        {
+          "role": "point",
+          "caption": "The court cites large-scale privacy breaches.",
+          "detail": "Cameras can enable covert filming of people.",
+          "narration": "A Dutch court ruled the glasses lack effective safeguards for bystander privacy.",
+          "word_starts": [
+            0.0,
+            0.12,
+            0.48,
+            0.84,
+            1.2,
+            1.44,
+            1.92,
+            2.22,
+            2.82,
+            3.48,
+            3.72,
+            4.32
+          ],
+          "seconds": 5.41,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE PRIVACY RISK",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "courtroom",
+            "hat": "none",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "graphic",
+          "caption": "The chain of events causing the ban.",
+          "detail": "Privacy safeguards were found to be insufficient.",
+          "narration": "The judge found that built-in cameras enable large-scale, structural privacy breaches and covert filming.",
+          "word_starts": [
+            0.0,
+            0.257,
+            0.642,
+            1.028,
+            1.349,
+            1.927,
+            2.441,
+            2.891,
+            3.726,
+            4.433,
+            4.947,
+            5.525,
+            5.782,
+            6.232
+          ],
+          "seconds": 7.36,
+          "graphic": "flow",
+          "data": {
+            "steps": [
+              "Camera records",
+              "Person unaware",
+              "Privacy breached"
+            ]
+          },
+          "image_url": null,
+          "chapter": "HOW IT HAPPENS",
+          "pose": "present",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "scan"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Meta plans to appeal the court's ruling.",
+          "detail": "Company says the assessment is incorrect.",
+          "narration": "Why are they banned? The court says they stop people from living without inhibition.",
+          "word_starts": [
+            0.0,
+            0.223,
+            0.446,
+            0.724,
+            1.33,
+            1.548,
+            1.875,
+            2.148,
+            2.421,
+            2.693,
+            3.075,
+            3.348,
+            3.729,
+            4.166
+          ],
+          "seconds": 5.37,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHAT HAPPENS NOW",
+          "pose": "jump",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "trading",
+            "hat": "none",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Court ruling: Tech prevents living without inhibition",
+          "detail": "Campaigners are hailing the ruling as a victory.",
+          "narration": "Meta disagrees with this ruling and says it will file an appeal.",
+          "word_starts": [
+            0.0,
+            0.292,
+            0.877,
+            1.169,
+            1.462,
+            1.871,
+            2.105,
+            2.397,
+            2.572,
+            2.865,
+            3.157,
+            3.332
+          ],
+          "seconds": 4.359958333333333,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE LEGAL DISPUTE",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "none",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Court finds camera use violates GDPR",
+          "detail": "Ruling concerns Europe's GDPR privacy regulations.",
+          "narration": "The company claims the court made an incorrect assessment of its privacy protection features.",
+          "word_starts": [
+            0.0,
+            0.21,
+            0.629,
+            0.996,
+            1.206,
+            1.521,
+            1.783,
+            1.941,
+            2.465,
+            3.042,
+            3.199,
+            3.409,
+            3.829,
+            4.406
+          ],
+          "seconds": 5.48,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "maproom",
+            "hat": "none",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "See what happens next at headlinne.com.",
+          "detail": "More updates on this story are available.",
+          "narration": "Would you wear glasses that record people? Read the full story at headlinne.com.",
+          "word_starts": [
+            0.0,
+            0.248,
+            0.414,
+            0.621,
+            0.952,
+            1.159,
+            1.449,
+            2.33,
+            2.597,
+            2.811,
+            3.078,
+            3.398,
+            3.559
+          ],
+          "seconds": 4.97,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY INFORMED",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "none",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "A Dutch court has ordered Meta to stop selling its smart glasses in the Netherlands due to privacy concerns.\n\nThe judge ruled the glasses lacked effective safeguards against secret filming. Meta has announced plans to appeal the decision.\n\nWould you wear camera glasses?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Meta #Privacy #TechNews #AI",
+      "hashtags": [
+        "Meta",
+        "Privacy",
+        "TechNews",
+        "AI",
+        "Tech",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-25T09:30:00+05:30",
+      "first_comment": "#Tech #Headlinne",
+      "sources": "The Verge · Engadget · Guardian Business · BBC Business",
+      "story_url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+      "dateline": "FRI 25 DEC",
+      "story": {
+        "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+        "summary": "A Dutch court today ordered Meta to halt sales of its smart glasses across the country. The judge found that Meta failed to implement safeguards that would protect the privacy of other people, and that it violates Europe's GDPR regulations while processing footage from the cameras. In addition to immediately stopping sales of the glasses […]",
+        "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+        "category": "Technology",
+        "source": "The Verge",
+        "tier": 1.1,
+        "published_iso": "2026-12-24T12:34:55+00:00",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+        "corroborating_sources": [
+          "BBC Business",
+          "Engadget",
+          "Guardian Business"
+        ],
+        "score": 17.454,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 4,
+          "agree": 4,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "The Verge",
+            "Engadget",
+            "Guardian Business",
+            "BBC Business"
+          ],
+          "conflicts": []
+        },
+        "reports": [
+          {
+            "source": "Engadget",
+            "title": "The Netherlands bans sales of Meta's smart glasses over privacy concerns",
+            "summary": "A Dutch court has told Meta to stop selling its smart glasses in the Netherlands, claiming they lacked \"sufficiently effective safeguards to protect the privacy of others.\""
+          },
+          {
+            "source": "Guardian Business",
+            "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+            "summary": "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’ A Dutch court on Thursday ordered an immediate ban on the sale of Meta glasses in the Netherlands, saying the use of the smart glasses with built-in cameras can lead to “large-scale and structural” privacy breaches. Meta said it fundamentally disagreed with the findings and would appeal. Meta Ray-Ban smart"
+          },
+          {
+            "source": "BBC Business",
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections."
+          },
+          {
+            "source": "Guardian World",
+            "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+            "summary": "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’ A Dutch court on Thursday ordered an immediate ban on the sale of Meta glasses in the Netherlands, saying the use of the smart glasses with built-in cameras can lead to “large-scale and structural” privacy breaches. Meta said it fundamentally disagreed with the findings and would appeal. Meta Ray-Ban smart"
+          },
+          {
+            "source": "Al Jazeera",
+            "title": "Dutch court orders Meta to halt sales of smart glasses over privacy fears",
+            "summary": "Meta says it will appeal after court finds smart glasses enable covert filming."
+          }
+        ]
+      },
+      "duration_seconds": 39.73,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": true,
+      "voice": "Algieba"
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Geopolitics",
+    "headline": "US and Australia experience disrupted Christmas holidays",
+    "standfirst": "Severe weather is hitting holiday travel and plans.",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "Christmas Eve storms caused US flight chaos and coastal flood warnings."
+      },
+      {
+        "label": "How we got here",
+        "text": "Heavy rain and damaging winds hit Australia's southeast on Christmas Day."
+      },
+      {
+        "label": "Why it matters",
+        "text": "Dangerous surf and high tides are forcing beach closures in Sydney."
+      },
+      {
+        "label": "What to watch",
+        "text": "Travelers should check local alerts for flight delays and flood risks."
+      }
+    ],
+    "caption": "Christmas weather disruptions are impacting travel plans in the US and outdoor festivities in Australia.\n\nTravelers in North America are facing flight cancellations due to a Christmas Eve storm. Meanwhile, residents in New South Wales are dealing with unseasonably chilly and windy conditions that have made the coast unsafe.\n\nHave you ever had your holiday plans derailed by extreme weather?\n\nFollow @headlinnedotcom for one like this every day. Full story on HEADLINNE.com.\n\n#christmas #weather #travel #WorldNews",
+    "hashtags": [
+      "christmas",
+      "weather",
+      "travel",
+      "WorldNews",
+      "news",
+      "storm",
+      "australia",
+      "sydney",
+      "canada",
+      "usa",
+      "holiday",
+      "environment",
+      "Geopolitics",
+      "GlobalNews",
+      "NewsExplained",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-25T21:30:00+05:30",
+    "first_comment": "#news #storm #australia #sydney #canada #usa #holiday #environment #Geopolitics #GlobalNews #NewsExplained #Headlinne",
+    "sources": "BBC World",
+    "story_url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+    "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/4652/live/ac6a4980-ffe0-11f1-8be5-5f5c379dfdb9.jpg",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/story_card/story_card.png",
+    "story": {
+      "title": "Christmas Eve storm bring flight chaos and flood warnings to US",
+      "summary": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
+      "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+      "category": "Geopolitics",
+      "source": "BBC World",
+      "tier": 1.4,
+      "published_iso": "2026-12-24T23:14:29+00:00",
+      "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4652/live/ac6a4980-ffe0-11f1-8be5-5f5c379dfdb9.jpg",
+      "corroborating_sources": [],
+      "score": 14.35,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "BBC World"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "Guardian World",
+          "title": "Christmas Day warnings issued to avoid dangerous surf on NSW beaches amid windy, wet weather",
+          "summary": "Damaging winds, dangerous surf conditions and abnormally high tides dampen festivities in Australia’s south-east, including Sydney Australians have woken to heavy rain, damaging winds and unseasonably chilly conditions on Christmas Day, amid warnings to stay away from some New South Wales beaches due to dangerous conditions. While many on the east coast have shivered through a wet – if not white – Christmas morning, "
+        }
+      ]
+    },
+    "accent": "disrupted Christmas holidays",
+    "pose": "shocked"
+  }
+}

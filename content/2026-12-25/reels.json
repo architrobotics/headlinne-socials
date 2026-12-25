@@ -1,0 +1,379 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Technology",
+    "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+    "hook": "META GLASSES BANNED",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "A Dutch court has banned Meta's smart glasses.",
+        "detail": "Ruling follows concerns over secret filming.",
+        "narration": "Meta must stop selling smart glasses in the Netherlands. Sales halted. Right now.",
+        "word_starts": [
+          0.25,
+          0.578,
+          0.906,
+          1.234,
+          1.759,
+          2.153,
+          2.678,
+          2.875,
+          3.137,
+          4.4,
+          4.786,
+          5.62,
+          5.964
+        ],
+        "seconds": 6.8,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "META GLASSES BANNED",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "courtroom",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "SALES HALTED IN NETHERLANDS",
+        "stamp": "BANNED",
+        "stamp_tone": "bad"
+      },
+      {
+        "role": "point",
+        "caption": "The court cites large-scale privacy breaches.",
+        "detail": "Cameras can enable covert filming of people.",
+        "narration": "A Dutch court ruled the glasses lack effective safeguards for bystander privacy.",
+        "word_starts": [
+          0.0,
+          0.12,
+          0.48,
+          0.84,
+          1.2,
+          1.44,
+          1.92,
+          2.22,
+          2.82,
+          3.48,
+          3.72,
+          4.32
+        ],
+        "seconds": 5.41,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE PRIVACY RISK",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "courtroom",
+          "hat": "none",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "The chain of events causing the ban.",
+        "detail": "Privacy safeguards were found to be insufficient.",
+        "narration": "The judge found that built-in cameras enable large-scale, structural privacy breaches and covert filming.",
+        "word_starts": [
+          0.0,
+          0.257,
+          0.642,
+          1.028,
+          1.349,
+          1.927,
+          2.441,
+          2.891,
+          3.726,
+          4.433,
+          4.947,
+          5.525,
+          5.782,
+          6.232
+        ],
+        "seconds": 7.36,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Camera records",
+            "Person unaware",
+            "Privacy breached"
+          ]
+        },
+        "image_url": null,
+        "chapter": "HOW IT HAPPENS",
+        "pose": "present",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "server",
+          "hat": "none",
+          "pose": "scan"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Meta plans to appeal the court's ruling.",
+        "detail": "Company says the assessment is incorrect.",
+        "narration": "Why are they banned? The court says they stop people from living without inhibition.",
+        "word_starts": [
+          0.0,
+          0.223,
+          0.446,
+          0.724,
+          1.33,
+          1.548,
+          1.875,
+          2.148,
+          2.421,
+          2.693,
+          3.075,
+          3.348,
+          3.729,
+          4.166
+        ],
+        "seconds": 5.37,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHAT HAPPENS NOW",
+        "pose": "jump",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Court ruling: Tech prevents living without inhibition",
+        "detail": "Campaigners are hailing the ruling as a victory.",
+        "narration": "Meta disagrees with this ruling and says it will file an appeal.",
+        "word_starts": [
+          0.0,
+          0.292,
+          0.877,
+          1.169,
+          1.462,
+          1.871,
+          2.105,
+          2.397,
+          2.572,
+          2.865,
+          3.157,
+          3.332
+        ],
+        "seconds": 4.359958333333333,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE LEGAL DISPUTE",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Court finds camera use violates GDPR",
+        "detail": "Ruling concerns Europe's GDPR privacy regulations.",
+        "narration": "The company claims the court made an incorrect assessment of its privacy protection features.",
+        "word_starts": [
+          0.0,
+          0.21,
+          0.629,
+          0.996,
+          1.206,
+          1.521,
+          1.783,
+          1.941,
+          2.465,
+          3.042,
+          3.199,
+          3.409,
+          3.829,
+          4.406
+        ],
+        "seconds": 5.48,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "maproom",
+          "hat": "none",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "See what happens next at headlinne.com.",
+        "detail": "More updates on this story are available.",
+        "narration": "Would you wear glasses that record people? Read the full story at headlinne.com.",
+        "word_starts": [
+          0.0,
+          0.248,
+          0.414,
+          0.621,
+          0.952,
+          1.159,
+          1.449,
+          2.33,
+          2.597,
+          2.811,
+          3.078,
+          3.398,
+          3.559
+        ],
+        "seconds": 4.97,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "A Dutch court has ordered Meta to stop selling its smart glasses in the Netherlands due to privacy concerns.\n\nThe judge ruled the glasses lacked effective safeguards against secret filming. Meta has announced plans to appeal the decision.\n\nWould you wear camera glasses?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Meta #Privacy #TechNews #AI",
+    "hashtags": [
+      "Meta",
+      "Privacy",
+      "TechNews",
+      "AI",
+      "Tech",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-25T09:30:00+05:30",
+    "first_comment": "#Tech #Headlinne",
+    "sources": "The Verge · Engadget · Guardian Business · BBC Business",
+    "story_url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+    "dateline": "FRI 25 DEC",
+    "story": {
+      "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+      "summary": "A Dutch court today ordered Meta to halt sales of its smart glasses across the country. The judge found that Meta failed to implement safeguards that would protect the privacy of other people, and that it violates Europe's GDPR regulations while processing footage from the cameras. In addition to immediately stopping sales of the glasses […]",
+      "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+      "category": "Technology",
+      "source": "The Verge",
+      "tier": 1.1,
+      "published_iso": "2026-12-24T12:34:55+00:00",
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+      "corroborating_sources": [
+        "BBC Business",
+        "Engadget",
+        "Guardian Business"
+      ],
+      "score": 17.454,
+      "verified": true,
+      "sensitive": false,
+      "agreement": {
+        "reported": 4,
+        "agree": 4,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "The Verge",
+          "Engadget",
+          "Guardian Business",
+          "BBC Business"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "Engadget",
+          "title": "The Netherlands bans sales of Meta's smart glasses over privacy concerns",
+          "summary": "A Dutch court has told Meta to stop selling its smart glasses in the Netherlands, claiming they lacked \"sufficiently effective safeguards to protect the privacy of others.\""
+        },
+        {
+          "source": "Guardian Business",
+          "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+          "summary": "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’ A Dutch court on Thursday ordered an immediate ban on the sale of Meta glasses in the Netherlands, saying the use of the smart glasses with built-in cameras can lead to “large-scale and structural” privacy breaches. Meta said it fundamentally disagreed with the findings and would appeal. Meta Ray-Ban smart"
+        },
+        {
+          "source": "BBC Business",
+          "title": "Sale of Meta smart glasses banned in Netherlands",
+          "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections."
+        },
+        {
+          "source": "Guardian World",
+          "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+          "summary": "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’ A Dutch court on Thursday ordered an immediate ban on the sale of Meta glasses in the Netherlands, saying the use of the smart glasses with built-in cameras can lead to “large-scale and structural” privacy breaches. Meta said it fundamentally disagreed with the findings and would appeal. Meta Ray-Ban smart"
+        },
+        {
+          "source": "Al Jazeera",
+          "title": "Dutch court orders Meta to halt sales of smart glasses over privacy fears",
+          "summary": "Meta says it will appeal after court finds smart glasses enable covert filming."
+        }
+      ]
+    },
+    "duration_seconds": 39.73,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-25/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": true,
+    "voice": "Algieba"
+  }
+]
