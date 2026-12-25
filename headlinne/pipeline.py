@@ -24,6 +24,7 @@ publish(target):
 
 from __future__ import annotations
 
+import os
 from datetime import date, datetime, timezone
 
 from . import storage
@@ -740,8 +741,17 @@ def _reel_music(buffer, reel, day: date) -> dict | None:
         return None
     volume = (config.REEL_MUSIC_VOLUME if reel.has_voiceover
               else config.REEL_MUSIC_VOLUME_SILENT)
-    return buffer.find_music(config.REEL_MUSIC_QUERY, pick=day.toordinal(),
-                             volume=volume)
+    track = buffer.find_music(config.REEL_MUSIC_QUERY, pick=day.toordinal(),
+                              volume=volume)
+    if os.getenv("GITHUB_ACTIONS"):
+        # On the run's page, not only in its log: a reel without music publishes
+        # exactly like one with it, so nothing else would say.
+        print(f"::notice title=Reel music::{track['title']}" if track else
+              "::warning title=Reel has no music::Link the Instagram channel to "
+              "Facebook in Buffer (Channels, three dots, Link Account to "
+              "Facebook), or search this log for 'no music' for the reason.",
+              flush=True)
+    return track
 
 
 def _publish_story_card(day: date) -> None:

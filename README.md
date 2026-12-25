@@ -757,7 +757,7 @@ Add these as **variables** (plain, non-secret):
 | `PIP_VOICE` | `am_fenrir` | The backup voice, or a blend such as `am_fenrir:0.7+am_puck:0.3` |
 | `PIP_VOICE_SPEED` | `1.05` | How fast the backup talks |
 | `PIP_VOICE_SOBER` | `bf_emma` | The backup for sensitive stories |
-| `REEL_MUSIC` | `false` | Lay a licensed Instagram track under the reel. Needs the Buffer channel connected through Facebook |
+| `REEL_MUSIC` | `true` | Lay a licensed Instagram track under the reel. Needs the Buffer channel linked to Facebook (Buffer: Channels, three dots, Link Account to Facebook); until then reels go out without |
 | `REEL_MUSIC_QUERY` | `lofi instrumental` | What to search Instagram's music library for |
 | `REEL_MUSIC_VOLUME` | `12` | Music volume under the voice, out of 100 |
 | `REEL_TTS_MIN_INTERVAL` | `21` | Seconds between speech calls. Rarely applies now that a reel costs one call |

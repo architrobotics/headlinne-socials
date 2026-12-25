@@ -504,10 +504,11 @@ REEL_VOICE_STYLE = {
 }
 
 # Music under a reel, from Instagram's own licensed library, attached by Buffer
-# when it publishes. Off until the Buffer channel is connected through Facebook:
-# Instagram-login channels cannot use the library. Reels only - Instagram gives
-# no tool a way to add music to a photo or a carousel.
-REEL_MUSIC = _env_flag("REEL_MUSIC", False)
+# when it publishes. It needs the Buffer channel linked to Facebook (Buffer:
+# Channels, the three dots, Link Account to Facebook). Until then every search is
+# refused and the reel goes out without. Reels only - Instagram gives no tool a
+# way to add music to a photo or a carousel.
+REEL_MUSIC = _env_flag("REEL_MUSIC", True)
 REEL_MUSIC_QUERY = _env_str("REEL_MUSIC_QUERY", "lofi instrumental")
 # Out of 100. The first sits under Pip's voice; the second is for a reel that
 # lost its narration, where the music is all there is to hear.

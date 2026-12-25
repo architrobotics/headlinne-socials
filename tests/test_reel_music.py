@@ -95,3 +95,19 @@ def test_a_sensitive_reel_gets_no_music():
         assert pipeline._reel_music(None, reel, date(2026, 12, 13)) is None
     finally:
         config.REEL_MUSIC = saved
+
+
+def test_a_reel_without_music_says_so_on_the_run_page(monkeypatch, capsys):
+    from datetime import date
+
+    from headlinne import pipeline
+
+    reel = Reel(slot="reel_1", kind="news", category="World", title="t", hook="h",
+                beats=[], caption="c", hashtags=[], scheduled_time="")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    refused = _Client({"__typename": "ChannelRefreshRequired", "message": "m"})
+    assert _with_channel(lambda: pipeline._reel_music(refused, reel, date(2026, 12, 26))) is None
+    assert "Link Account to" in capsys.readouterr().out
+    found = _with_channel(lambda: pipeline._reel_music(_Client(_found(TRACK)), reel,
+                                                       date(2026, 12, 26)))
+    assert found["audioId"] == "77" and "Soft Loop" in capsys.readouterr().out
