@@ -1,5 +1,5 @@
 {
-  "through": "2026-12-23",
+  "through": "2026-12-24",
   "figures": "1.0 is this account's typical reel",
   "formats": {
     "reel": {
@@ -8,29 +8,29 @@
       "reach": 1.0,
       "seconds watched": 1.0
     },
+    "carousel": {
+      "posts": 47,
+      "views": 0.91,
+      "reach": 0.31
+    },
     "story card": {
       "posts": 59,
       "views": 0.52,
-      "reach": 0.28
-    },
-    "carousel": {
-      "posts": 46,
-      "views": 0.91,
-      "reach": 0.3
+      "reach": 0.29
     }
   },
   "voices": {
     "silent": {
-      "posts": 57,
-      "views": 1.0,
-      "reach": 1.03,
-      "seconds watched": 0.99
+      "posts": 56,
+      "views": 1.01,
+      "reach": 1.04,
+      "seconds watched": 0.98
     },
     "Puck": {
       "posts": 1,
       "views": 0.67,
-      "reach": 0.73,
-      "seconds watched": 1.44
+      "reach": 0.76,
+      "seconds watched": 1.42
     }
   },
   "verdict": "Too early: both voices need reels with results first."

@@ -1,0 +1,706 @@
+{
+  "day": "2026-12-26",
+  "is_promo_day": false,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Geopolitics",
+      "post": "The latest on the Ukraine conflict.\n• A 48-hour Christmas truce between Russia and Ukraine has ended\n• Both sides reported minor violations but largely kept the pause\n• Explosions hit Kyiv shortly after the ceasefire period expired HEADLINNE.com #Ukraine #Russia",
+      "hashtags": [
+        "Ukraine",
+        "Russia"
+      ],
+      "scheduled_time": "2026-12-26T13:00:00+05:30",
+      "kind": "news",
+      "lead": "The latest on the Ukraine conflict.",
+      "items": [
+        "A 48-hour Christmas truce between Russia and Ukraine has ended",
+        "Both sides reported minor violations but largely kept the pause",
+        "Explosions hit Kyiv shortly after the ceasefire period expired"
+      ],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/x/x_1.png",
+      "story": {
+        "title": "Christmas truce between Russia, Ukraine ends as Finland reports new airspace incursion",
+        "summary": "The 48-hour Christmas truce between Russia and Ukraine came to an end at 2101 GMT Friday after both sides avoided launching large-scale attacks but reported violations. Moscow and Kyiv are set to hold two further ceasefire periods during the coming two weeks. Meanwhile, Finland's defence ministry said it had detected an apparent new violation of its airspace by what appeared to be a Russian military aircraft, two days after its military shot down an object believed to be a Russian cruise missile. Read our blog to see how the day's events unfolded.",
+        "url": "https://www.france24.com/en/europe/20261225-ukraine-war-live-four-injured-in-russian-strikes-on-zaporizhzhia-despite-holiday-truce",
+        "category": "Geopolitics",
+        "source": "France 24",
+        "tier": 1.0,
+        "published_iso": "2026-12-25T06:18:22+00:00",
+        "image_url": "https://s.france24.com/media/display/b8694120-00b0-11f2-880b-dda51d11c6f2/w:1024/p:16x9/AP26359481616387.jpg",
+        "corroborating_sources": [
+          "Al Jazeera",
+          "BBC World",
+          "Guardian World"
+        ],
+        "score": 12.632,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 4,
+          "agree": 1,
+          "conflict": 0,
+          "claim": "2,101",
+          "claim_unit": "reported",
+          "outlets": [
+            "France 24",
+            "Guardian World",
+            "Al Jazeera",
+            "BBC World"
+          ],
+          "conflicts": []
+        },
+        "reports": [
+          {
+            "source": "Guardian World",
+            "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
+            "summary": "Alliance’s secretary general says it will ‘continue to strengthen’ security along eastern flank after incursion Nato has said it will continue ⁠to ​strengthen its eastern defences after Finland reported that an airspace violation ⁠two days ago was likely ​to ‌have been ‌a Russian cruise missile. “While ‌Finland’s air force safely and successfully intercepted the threat, this is yet another dangerous incident resultin"
+          },
+          {
+            "source": "Al Jazeera",
+            "title": "Finland says it likely shot down an armed Russian cruise missile",
+            "summary": "Finland summons Russia’s ambassador as its president says there is no evidence the country was deliberately targeted."
+          },
+          {
+            "source": "BBC World",
+            "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+            "summary": "Kyiv Mayor Vitaly Klitschko reported explosions in the city, urging residents to shelter."
+          }
+        ]
+      }
+    },
+    {
+      "category": "Finance",
+      "post": "Today's top finance updates\n• Trump plans to sign a bill restricting China's access to AI chips\n• Beijing is already threatening retaliation over the chip export ban\n• China Merchants Bank denies reports of a major data leak HEADLINNE.com #Finance #Tech",
+      "hashtags": [
+        "Finance",
+        "Tech"
+      ],
+      "scheduled_time": "2026-12-26T17:00:00+05:30",
+      "kind": "news",
+      "lead": "Today's top finance updates",
+      "items": [
+        "Trump plans to sign a bill restricting China's access to AI chips",
+        "Beijing is already threatening retaliation over the chip export ban",
+        "China Merchants Bank denies reports of a major data leak"
+      ],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/x/x_2.png",
+      "story": {
+        "title": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation",
+        "summary": "",
+        "url": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+        "category": "Finance",
+        "source": "Investing.com",
+        "tier": 0.8,
+        "published_iso": "2026-12-25T21:00:20+00:00",
+        "image_url": "https://content-media.investing.com/trkd-images/LYNXMPEMBN0YM_L.jpg",
+        "corroborating_sources": [],
+        "score": 12.211,
+        "verified": false,
+        "sensitive": false,
+        "agreement": {
+          "reported": 1,
+          "agree": 1,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "Investing.com"
+          ],
+          "conflicts": []
+        },
+        "reports": [
+          {
+            "source": "Guardian Business",
+            "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
+            "summary": "President said he will not veto Congress-approved bill and decision on military action in Cuba will come in few weeks Donald Trump said on Thursday that he would approve a crackdown on Chinese access to sensitive American chip technology and sign into law new US restrictions on the export of AI chips and chipmaking equipment. The new US restrictions had been unanimously approved by Congress and prompted ⁠by the scand"
+          },
+          {
+            "source": "NPR World",
+            "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+            "summary": "President Trump said that he will sign legislation that would restrict China's access to computing chips but will also use presidential discretion as allowed by the bill to decide which chips to sell."
+          }
+        ]
+      }
+    }
+  ],
+  "linkedin": {
+    "title": "I started building Headlinne when I was still in high school because the way we consume information felt broken.",
+    "body": "It was never about creating another feed that just piles up noise. Most news apps treat every reader the same. They show the same headlines to a college student as they do to a CEO. That felt like a missed opportunity. We are living in an era where we have access to more data than ever, but we are often less informed.\n\nI wanted to see if we could use AI to do something different. Instead of just sorting articles by popularity, I wanted to build a tool that understands what actually matters to a specific person. It is not about filtering out the world. It is about making the world readable.\n\nBuilding this as a teenager meant I had to learn everything from scratch. I spent nights coding and days reading about how algorithms influence public discourse. I realized that technology should act like a personal editor, not a megaphone for clickbait. The goal was to create a clean, quiet space where you can actually understand the stories shaping your day.\n\nWe have come a long way since those early prototypes. The technology is more precise and the experience is faster, but the core mission has stayed the same. We are still obsessed with the idea that news should be useful, not just loud.",
+    "cta": "You can see how we are rethinking the daily briefing at HEADLINNE.com.",
+    "scheduled_time": "2026-12-26T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [
+    {
+      "slot": "instagram_1",
+      "category": "Geopolitics",
+      "num_slides": 5,
+      "title": "Russia-Ukraine truce ends as Finland reports airspace breach",
+      "slides": [
+        {
+          "role": "cover",
+          "headline": "Russia-Ukraine truce ends as Finland reports airspace breach",
+          "explanation": "",
+          "image_url": "https://s.france24.com/media/display/b8694120-00b0-11f2-880b-dda51d11c6f2/w:1024/p:16x9/AP26359481616387.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/instagram/instagram_1/slide_1.png",
+          "subtitle": "A Russian cruise missile was likely shot down.",
+          "sources": "",
+          "index": 1,
+          "kicker": "DEVELOPING",
+          "pose": "thinking",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "Finland reports airspace breach",
+          "choices": []
+        },
+        {
+          "role": "scale",
+          "headline": "",
+          "explanation": "This was the duration of the Christmas ceasefire period between Russia and Ukraine before combat resumed.",
+          "image_url": "https://s.france24.com/media/display/b8694120-00b0-11f2-880b-dda51d11c6f2/w:1024/p:16x9/AP26359481616387.jpg",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/instagram/instagram_1/slide_2.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 2,
+          "kicker": "HOW BIG",
+          "pose": "idle",
+          "say": "",
+          "figure": "48",
+          "unit": "hours",
+          "asset": "",
+          "accent": "",
+          "choices": []
+        },
+        {
+          "role": "twist",
+          "headline": "Finland shot down a suspected Russian cruise missile",
+          "explanation": "While the truce held in Ukraine, Finland intercepted an object in its airspace, prompting Nato to increase security on its eastern flank.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/instagram/instagram_1/slide_3.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 3,
+          "kicker": "THE CATCH",
+          "pose": "puzzled",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "shot down",
+          "choices": []
+        },
+        {
+          "role": "sources",
+          "headline": "",
+          "explanation": "Outlets differ on whether the downed missile was confirmed armed.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/instagram/instagram_1/slide_4.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 4,
+          "kicker": "THE RECEIPTS",
+          "pose": "read",
+          "say": "4 outlets reported this",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": []
+        },
+        {
+          "role": "cta",
+          "headline": "Is a lasting peace possible?",
+          "explanation": "Two more ceasefire periods are planned in the next two weeks.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/instagram/instagram_1/slide_5.png",
+          "subtitle": "Every source on this story, side by side.",
+          "sources": "",
+          "index": 5,
+          "kicker": "READ THE FULL STORY",
+          "pose": "carry",
+          "say": "Come and read it.",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": [
+            "Yes",
+            "No"
+          ]
+        }
+      ],
+      "caption": "The 48-hour Christmas truce between Russia and Ukraine ended on Friday evening.\n\nWhile both sides avoided large-scale attacks during the window, reports of localized violations emerged as the ceasefire expired.\n\nFinland is now managing separate security concerns. After intercepting an object believed to be a Russian cruise missile, the country reported a new airspace incursion by a Russian military aircraft. Nato has confirmed it will strengthen defenses along its eastern flank in response to these incidents.\n\nIs a lasting peace possible?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Geopolitics #Ukraine #Finland #WorldNews",
+      "hashtags": [
+        "Geopolitics",
+        "Ukraine",
+        "Finland",
+        "WorldNews",
+        "Nato",
+        "GlobalNews",
+        "Politics",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-26T16:00:00+05:30",
+      "first_comment": "#Nato #GlobalNews #Politics #Headlinne",
+      "story": {
+        "title": "Christmas truce between Russia, Ukraine ends as Finland reports new airspace incursion",
+        "summary": "The 48-hour Christmas truce between Russia and Ukraine came to an end at 2101 GMT Friday after both sides avoided launching large-scale attacks but reported violations. Moscow and Kyiv are set to hold two further ceasefire periods during the coming two weeks. Meanwhile, Finland's defence ministry said it had detected an apparent new violation of its airspace by what appeared to be a Russian military aircraft, two days after its military shot down an object believed to be a Russian cruise missile. Read our blog to see how the day's events unfolded.",
+        "url": "https://www.france24.com/en/europe/20261225-ukraine-war-live-four-injured-in-russian-strikes-on-zaporizhzhia-despite-holiday-truce",
+        "category": "Geopolitics",
+        "source": "France 24",
+        "tier": 1.0,
+        "published_iso": "2026-12-25T06:18:22+00:00",
+        "image_url": "https://s.france24.com/media/display/b8694120-00b0-11f2-880b-dda51d11c6f2/w:1024/p:16x9/AP26359481616387.jpg",
+        "corroborating_sources": [
+          "Al Jazeera",
+          "BBC World",
+          "Guardian World"
+        ],
+        "score": 12.632,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 4,
+          "agree": 1,
+          "conflict": 0,
+          "claim": "2,101",
+          "claim_unit": "reported",
+          "outlets": [
+            "France 24",
+            "Guardian World",
+            "Al Jazeera",
+            "BBC World"
+          ],
+          "conflicts": []
+        },
+        "reports": [
+          {
+            "source": "Guardian World",
+            "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
+            "summary": "Alliance’s secretary general says it will ‘continue to strengthen’ security along eastern flank after incursion Nato has said it will continue ⁠to ​strengthen its eastern defences after Finland reported that an airspace violation ⁠two days ago was likely ​to ‌have been ‌a Russian cruise missile. “While ‌Finland’s air force safely and successfully intercepted the threat, this is yet another dangerous incident resultin"
+          },
+          {
+            "source": "Al Jazeera",
+            "title": "Finland says it likely shot down an armed Russian cruise missile",
+            "summary": "Finland summons Russia’s ambassador as its president says there is no evidence the country was deliberately targeted."
+          },
+          {
+            "source": "BBC World",
+            "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+            "summary": "Kyiv Mayor Vitaly Klitschko reported explosions in the city, urging residents to shelter."
+          }
+        ]
+      },
+      "story_url": "https://www.france24.com/en/europe/20261225-ukraine-war-live-four-injured-in-russian-strikes-on-zaporizhzhia-despite-holiday-truce"
+    }
+  ],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Technology",
+      "title": "China warns of global economic chaos over US chip law",
+      "hook": "NEW US LAW IMPACT",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "China warns of global economic chaos over US chip law.",
+          "detail": "Legislation targets semiconductor trade.",
+          "narration": "China warns US chip laws cause global chaos. Markets might react.",
+          "word_starts": [
+            0.25,
+            0.789,
+            1.327,
+            1.597,
+            2.046,
+            2.494,
+            3.033,
+            3.662,
+            4.84,
+            5.183,
+            5.44
+          ],
+          "seconds": 6.29,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "NEW US LAW IMPACT",
+          "pose": "walk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "trading",
+            "hat": "none",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "China warns of global economic chaos over US chip law.",
+          "detail": "Beijing warns of major economic consequences.",
+          "narration": "The new legislation aims to restrict chip technology access for China.",
+          "word_starts": [
+            0.0,
+            0.205,
+            0.41,
+            1.025,
+            1.282,
+            1.435,
+            1.897,
+            2.153,
+            2.717,
+            3.076,
+            3.281
+          ],
+          "seconds": 4.17,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE CHIP TENSION",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "trading",
+            "hat": "none",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Trump says the law may cause a large-scale trade war.",
+          "detail": "Potential for a large-scale trade war.",
+          "narration": "Beijing says these restrictions could lead to severe economic instability.",
+          "word_starts": [
+            0.0,
+            0.402,
+            0.653,
+            0.955,
+            1.609,
+            1.91,
+            2.161,
+            2.312,
+            2.664,
+            3.117
+          ],
+          "seconds": 4.32,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE CHAIN REACTION",
+          "pose": "present",
+          "say": "",
+          "plates": [
+            "story"
+          ],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "trading",
+            "hat": "none",
+            "pose": "point"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Trump admits it could cause a large-scale trade war.",
+          "detail": "Warning of something even worse.",
+          "narration": "Donald Trump says the legislation would likely cause a large-scale trade war.",
+          "word_starts": [
+            0.0,
+            0.357,
+            0.663,
+            0.918,
+            1.123,
+            1.735,
+            2.041,
+            2.398,
+            2.704,
+            2.806,
+            3.419,
+            3.725
+          ],
+          "seconds": 4.5300416666666665,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "TRUMP WEIGHS IN",
+          "pose": "jump",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "none",
+            "pose": "alarm"
+          },
+          "stat": {},
+          "fact": "TRUMP WARNS OF TRADE WAR",
+          "stamp": "WAR",
+          "stamp_tone": "bad"
+        },
+        {
+          "role": "point",
+          "caption": "BBC reports on the US chip law.",
+          "detail": "",
+          "narration": "Is this just a warning? The reports come from multiple independent sources.",
+          "word_starts": [
+            0.0,
+            0.15,
+            0.4,
+            0.65,
+            0.75,
+            1.75,
+            1.951,
+            2.352,
+            2.603,
+            2.854,
+            3.306,
+            3.908
+          ],
+          "seconds": 4.91,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHY IT MATTERS",
+          "pose": "talk",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "none",
+            "pose": "think"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Chips power everything from phones to cars.",
+          "detail": "",
+          "narration": "The situation remains fluid as global leaders track the potential consequences.",
+          "word_starts": [
+            0.0,
+            0.202,
+            0.709,
+            1.114,
+            1.417,
+            1.569,
+            1.924,
+            2.329,
+            2.632,
+            2.835,
+            3.341
+          ],
+          "seconds": 4.599958333333333,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "TECH COSTS",
+          "pose": "point",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "scan"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Track these updates on headlinne.com.",
+          "detail": "",
+          "narration": "Will tech prices rise soon? Read the full story on headlinne.com.",
+          "word_starts": [
+            0.0,
+            0.284,
+            0.568,
+            0.965,
+            1.249,
+            2.14,
+            2.367,
+            2.548,
+            2.775,
+            3.047,
+            3.183
+          ],
+          "seconds": 4.45,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY INFORMED",
+          "pose": "cta",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "server",
+            "hat": "none",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "China warns of global economic chaos over new US chip legislation.\n\nDonald Trump acknowledges the move could trigger a trade war. The restriction impacts global technology supply chains.\n\nWill tech prices rise soon?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#TechNews #Economy #AI #Tech",
+      "hashtags": [
+        "TechNews",
+        "Economy",
+        "AI",
+        "Tech",
+        "Headlinne"
+      ],
+      "scheduled_time": "2026-12-26T09:30:00+05:30",
+      "first_comment": "#Headlinne",
+      "sources": "BBC Technology",
+      "story_url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "dateline": "SAT 26 DEC",
+      "story": {
+        "title": "China warns of global economic chaos over US chip law",
+        "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+        "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+        "category": "Technology",
+        "source": "BBC Technology",
+        "tier": 1.4,
+        "published_iso": "2026-12-25T14:01:20+00:00",
+        "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+        "corroborating_sources": [
+          "BBC Business",
+          "BBC World"
+        ],
+        "score": 14.925,
+        "verified": false,
+        "sensitive": false,
+        "agreement": {
+          "reported": 1,
+          "agree": 1,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "BBC Technology"
+          ],
+          "conflicts": []
+        },
+        "reports": []
+      },
+      "duration_seconds": 33.27,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": true,
+      "voice": "Puck",
+      "music": "walking-away"
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Geopolitics",
+    "headline": "Trump warns of war with Iran by 2027",
+    "standfirst": "New predictions on the future of US and Iran relations",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "Donald Trump is issuing new threats toward Iran."
+      },
+      {
+        "label": "How we got here",
+        "text": "Ongoing tensions have led analysts to forecast the situation for 2027."
+      },
+      {
+        "label": "Why it matters",
+        "text": "Experts predict a conflict would negatively impact global energy trade."
+      },
+      {
+        "label": "What to watch",
+        "text": "Some observers still see a likely breakthrough in diplomacy ahead."
+      }
+    ],
+    "caption": "Analysts are looking at the potential for conflict between Donald Trump and Iran heading into 2027.\n\nRecent reports suggest that while the threat of conflict remains, there is also room for diplomatic progress. The outcome could significantly shift how energy is traded around the world.\n\nDo you think diplomacy or economic pressure is more effective in these situations?\n\nFollow @headlinnedotcom for one like this every day. Full story on HEADLINNE.com.\n\n#Trump #Iran #Geopolitics #WorldNews",
+    "hashtags": [
+      "Trump",
+      "Iran",
+      "Geopolitics",
+      "WorldNews",
+      "USForeignPolicy",
+      "EnergyTrade",
+      "Diplomacy",
+      "2027",
+      "InternationalRelations",
+      "GlobalEconomy",
+      "MiddleEast",
+      "News",
+      "CurrentEvents",
+      "Politics",
+      "GlobalNews",
+      "NewsExplained"
+    ],
+    "scheduled_time": "2026-12-26T21:30:00+05:30",
+    "first_comment": "#USForeignPolicy #EnergyTrade #Diplomacy #2027 #InternationalRelations #GlobalEconomy #MiddleEast #News #CurrentEvents #Politics #GlobalNews #NewsExplained",
+    "sources": "Al Jazeera",
+    "story_url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
+    "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2de5ac44b5d-1798170028.jpg?resize=1920%2C1440",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/story_card/story_card.png",
+    "story": {
+      "title": "As Trump again threatens Iran, what are the war’s prospects in 2027?",
+      "summary": "A likely breakthrough in diplomacy and more negative impacts on global energy trade are some of the predictions.",
+      "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
+      "category": "Geopolitics",
+      "source": "Al Jazeera",
+      "tier": 1.1,
+      "published_iso": "2026-12-25T20:12:52+00:00",
+      "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2de5ac44b5d-1798170028.jpg?resize=1920%2C1440",
+      "corroborating_sources": [],
+      "score": 11.007,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "Al Jazeera"
+        ],
+        "conflicts": []
+      },
+      "reports": []
+    },
+    "accent": "warns of war",
+    "pose": "thinking"
+  }
+}

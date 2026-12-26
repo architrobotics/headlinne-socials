@@ -1,0 +1,122 @@
+[
+  {
+    "category": "Geopolitics",
+    "post": "The latest on the Ukraine conflict.\n• A 48-hour Christmas truce between Russia and Ukraine has ended\n• Both sides reported minor violations but largely kept the pause\n• Explosions hit Kyiv shortly after the ceasefire period expired HEADLINNE.com #Ukraine #Russia",
+    "hashtags": [
+      "Ukraine",
+      "Russia"
+    ],
+    "scheduled_time": "2026-12-26T13:00:00+05:30",
+    "kind": "news",
+    "lead": "The latest on the Ukraine conflict.",
+    "items": [
+      "A 48-hour Christmas truce between Russia and Ukraine has ended",
+      "Both sides reported minor violations but largely kept the pause",
+      "Explosions hit Kyiv shortly after the ceasefire period expired"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/x/x_1.png",
+    "story": {
+      "title": "Christmas truce between Russia, Ukraine ends as Finland reports new airspace incursion",
+      "summary": "The 48-hour Christmas truce between Russia and Ukraine came to an end at 2101 GMT Friday after both sides avoided launching large-scale attacks but reported violations. Moscow and Kyiv are set to hold two further ceasefire periods during the coming two weeks. Meanwhile, Finland's defence ministry said it had detected an apparent new violation of its airspace by what appeared to be a Russian military aircraft, two days after its military shot down an object believed to be a Russian cruise missile. Read our blog to see how the day's events unfolded.",
+      "url": "https://www.france24.com/en/europe/20261225-ukraine-war-live-four-injured-in-russian-strikes-on-zaporizhzhia-despite-holiday-truce",
+      "category": "Geopolitics",
+      "source": "France 24",
+      "tier": 1.0,
+      "published_iso": "2026-12-25T06:18:22+00:00",
+      "image_url": "https://s.france24.com/media/display/b8694120-00b0-11f2-880b-dda51d11c6f2/w:1024/p:16x9/AP26359481616387.jpg",
+      "corroborating_sources": [
+        "Al Jazeera",
+        "BBC World",
+        "Guardian World"
+      ],
+      "score": 12.632,
+      "verified": true,
+      "sensitive": false,
+      "agreement": {
+        "reported": 4,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "2,101",
+        "claim_unit": "reported",
+        "outlets": [
+          "France 24",
+          "Guardian World",
+          "Al Jazeera",
+          "BBC World"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "Guardian World",
+          "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
+          "summary": "Alliance’s secretary general says it will ‘continue to strengthen’ security along eastern flank after incursion Nato has said it will continue ⁠to ​strengthen its eastern defences after Finland reported that an airspace violation ⁠two days ago was likely ​to ‌have been ‌a Russian cruise missile. “While ‌Finland’s air force safely and successfully intercepted the threat, this is yet another dangerous incident resultin"
+        },
+        {
+          "source": "Al Jazeera",
+          "title": "Finland says it likely shot down an armed Russian cruise missile",
+          "summary": "Finland summons Russia’s ambassador as its president says there is no evidence the country was deliberately targeted."
+        },
+        {
+          "source": "BBC World",
+          "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+          "summary": "Kyiv Mayor Vitaly Klitschko reported explosions in the city, urging residents to shelter."
+        }
+      ]
+    }
+  },
+  {
+    "category": "Finance",
+    "post": "Today's top finance updates\n• Trump plans to sign a bill restricting China's access to AI chips\n• Beijing is already threatening retaliation over the chip export ban\n• China Merchants Bank denies reports of a major data leak HEADLINNE.com #Finance #Tech",
+    "hashtags": [
+      "Finance",
+      "Tech"
+    ],
+    "scheduled_time": "2026-12-26T17:00:00+05:30",
+    "kind": "news",
+    "lead": "Today's top finance updates",
+    "items": [
+      "Trump plans to sign a bill restricting China's access to AI chips",
+      "Beijing is already threatening retaliation over the chip export ban",
+      "China Merchants Bank denies reports of a major data leak"
+    ],
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-26/x/x_2.png",
+    "story": {
+      "title": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation",
+      "summary": "",
+      "url": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+      "category": "Finance",
+      "source": "Investing.com",
+      "tier": 0.8,
+      "published_iso": "2026-12-25T21:00:20+00:00",
+      "image_url": "https://content-media.investing.com/trkd-images/LYNXMPEMBN0YM_L.jpg",
+      "corroborating_sources": [],
+      "score": 12.211,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "Investing.com"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "Guardian Business",
+          "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
+          "summary": "President said he will not veto Congress-approved bill and decision on military action in Cuba will come in few weeks Donald Trump said on Thursday that he would approve a crackdown on Chinese access to sensitive American chip technology and sign into law new US restrictions on the export of AI chips and chipmaking equipment. The new US restrictions had been unanimously approved by Congress and prompted ⁠by the scand"
+        },
+        {
+          "source": "NPR World",
+          "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+          "summary": "President Trump said that he will sign legislation that would restrict China's access to computing chips but will also use presidential discretion as allowed by the bill to decide which chips to sell."
+        }
+      ]
+    }
+  }
+]

@@ -1,18 +1,5 @@
 {
   "days": {
-    "2026-12-15": {
-      "story_urls": [
-        "https://www.france24.com/en/tv-shows/business/20261214-bp-inks-3-6-billion-deal-to-exit-north-sea-production",
-        "https://www.theregister.com/cyber-crime/2026/12/14/uk-nuclear-fusion-agency-pulls-plug-on-microsoft-services-after-cyberattack/5316366"
-      ],
-      "story_titles": [],
-      "post_texts": [
-        "BP inks $3.6 billion deal to exit North Sea production\n\nWhy leave its home waters?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #BP",
-        "The UK national fusion lab is cutting off Microsoft services after a cyberattack.\n\nThe agency says the incident is contained, but the full scope of the breach is still unclear. This move highlights the ongoing security challenges facing major research institutions.\n\nHow concerned are you about the security of critical research facilities?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#TechNews #Tech #AI #UK",
-        "The best news apps don't just show you headlines. They learn what you actually find interesting. When your feed adapts to your reading habits, you stop scrolling past noise and start finding stories that really matter to you. HEADLINNE.com #News #Tech",
-        "We have all been there. You open an app to catch up on the world, and two hours later, you are still scrolling through outrage, recycled takes, and content designed solely to grab your attention. It is exhausting. Most algorithms optimize for engagement, which usually means prioritizing things that make us angry or anxious.\n\nBut what if we flipped the model? Real personalization shouldn't mean showing you more of what you already like. It should mean giving you exactly what you need to understand the world, without the fluff. We believe AI can act as a filter, not a megaphone. It can cut through the noise and deliver high-quality, relevant information that respects your time instead of stealing it.\n\nTrue personalization is about relevance and clarity. It is about helping you form your own opinions rather than telling you what to think. We are building a way to stay informed that feels like a conversation with a smart editor, not a fight with an algorithm."
-      ]
-    },
     "2026-12-16": {
       "story_urls": [
         "https://www.bbc.co.uk/news/articles/cv0l3dzx1y0go?at_medium=RSS&at_campaign=rss",
@@ -174,6 +161,24 @@
         "News feels like a chore when you have to hunt for what matters. We built a simple swipe interface that learns your interests as you go. Swipe right to save, left to skip, or tap to read the full story. It makes catching up actually easy. HEADLINNE.com #News #Tech",
         "European regulators have hit TikTok with a record \u20ac1.9 billion fine. The European Commission says the platform's design, specifically features like infinite scrolling and autoplay, encourages compulsive use. The company plans to appeal the decision, but regulators are now demanding significant changes to how the app functions to protect users.\n\nMeanwhile, tensions over technology exports between the US and China are intensifying. US lawmakers have passed new restrictions on AI chip exports, aiming to maintain a competitive advantage in the semiconductor race. This move follows heated congressional hearings where officials questioned Nvidia leadership about how their chips were allegedly being smuggled into China.\n\nIn a separate development, US lawmakers voted to ban the sale of Chinese vehicles until 2042. While the measure is largely symbolic, as high tariffs already make it difficult for those cars to enter the American market, it signals a continued effort by Washington to decouple key industries from Chinese influence.\n\nUS Commerce Secretary Howard Lutnick also faced intense questioning from senators this week, addressing both the Nvidia chip situation and concerns regarding potential conflicts of interest.",
         "SpaceX has officially confirmed it imposed speed limits on Ukraine's access to Starlink satellite internet back in October.\n\nThe company stated this was a response to unauthorized drone activity, which it claims fell outside the scope of its commercial service.\n\nThis admission follows months of public speculation involving the Ukrainian government, the White House, and Elon Musk. While the company says it was a preventative measure to stop misuse, the move sparked a significant debate about the role of private tech companies in active war zones.\n\nIs Starlink military or commercial?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#SpaceX #Starlink #Ukraine #Finance"
+      ]
+    },
+    "2026-12-26": {
+      "story_urls": [
+        "https://www.france24.com/en/europe/20261225-ukraine-war-live-four-injured-in-russian-strikes-on-zaporizhzhia-despite-holiday-truce",
+        "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+        "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss"
+      ],
+      "story_titles": [
+        "Christmas truce between Russia, Ukraine ends as Finland reports new airspace incursion"
+      ],
+      "post_texts": [
+        "China warns of global economic chaos over new US chip legislation.\n\nDonald Trump acknowledges the move could trigger a trade war. The restriction impacts global technology supply chains.\n\nWill tech prices rise soon?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#TechNews #Economy #AI #Tech",
+        "Analysts are looking at the potential for conflict between Donald Trump and Iran heading into 2027.\n\nRecent reports suggest that while the threat of conflict remains, there is also room for diplomatic progress. The outcome could significantly shift how energy is traded around the world.\n\nDo you think diplomacy or economic pressure is more effective in these situations?\n\nFollow @headlinnedotcom for one like this every day. Full story on HEADLINNE.com.\n\n#Trump #Iran #Geopolitics #WorldNews",
+        "The latest on the Ukraine conflict.\n\u2022 A 48-hour Christmas truce between Russia and Ukraine has ended\n\u2022 Both sides reported minor violations but largely kept the pause\n\u2022 Explosions hit Kyiv shortly after the ceasefire period expired HEADLINNE.com #Ukraine #Russia",
+        "Today's top finance updates\n\u2022 Trump plans to sign a bill restricting China's access to AI chips\n\u2022 Beijing is already threatening retaliation over the chip export ban\n\u2022 China Merchants Bank denies reports of a major data leak HEADLINNE.com #Finance #Tech",
+        "It was never about creating another feed that just piles up noise. Most news apps treat every reader the same. They show the same headlines to a college student as they do to a CEO. That felt like a missed opportunity. We are living in an era where we have access to more data than ever, but we are often less informed.\n\nI wanted to see if we could use AI to do something different. Instead of just sorting articles by popularity, I wanted to build a tool that understands what actually matters to a specific person. It is not about filtering out the world. It is about making the world readable.\n\nBuilding this as a teenager meant I had to learn everything from scratch. I spent nights coding and days reading about how algorithms influence public discourse. I realized that technology should act like a personal editor, not a megaphone for clickbait. The goal was to create a clean, quiet space where you can actually understand the stories shaping your day.\n\nWe have come a long way since those early prototypes. The technology is more precise and the experience is faster, but the core mission has stayed the same. We are still obsessed with the idea that news should be useful, not just loud.",
+        "The 48-hour Christmas truce between Russia and Ukraine ended on Friday evening.\n\nWhile both sides avoided large-scale attacks during the window, reports of localized violations emerged as the ceasefire expired.\n\nFinland is now managing separate security concerns. After intercepting an object believed to be a Russian cruise missile, the country reported a new airspace incursion by a Russian military aircraft. Nato has confirmed it will strengthen defenses along its eastern flank in response to these incidents.\n\nIs a lasting peace possible?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Geopolitics #Ukraine #Finland #WorldNews"
       ]
     }
   }
