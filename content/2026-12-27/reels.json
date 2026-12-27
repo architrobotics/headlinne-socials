@@ -1,0 +1,370 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Geopolitics",
+    "title": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
+    "hook": "Ukraine accuses Russia of using North Korean",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Ukraine claims Russia used North Korean missiles in recent attacks.",
+        "detail": "The missiles targeted a Ukrainian power plant.",
+        "narration": "Ukraine accuses Russia of using North Korean missiles. A major claim.",
+        "word_starts": [
+          0.25,
+          0.774,
+          1.297,
+          1.755,
+          1.952,
+          2.345,
+          2.737,
+          3.195,
+          4.4,
+          4.599,
+          5.195
+        ],
+        "seconds": 6.44,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "Ukraine accuses Russia of using North Korean",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "maproom",
+          "hat": "none",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Hostilities resumed immediately after the 48-hour truce expired.",
+        "detail": "Moscow ignored calls to extend the holiday pause.",
+        "narration": "The strikes hit Kyiv shortly after the 48-hour Christmas ceasefire ended.",
+        "word_starts": [
+          0.0,
+          0.223,
+          0.668,
+          0.891,
+          1.169,
+          1.615,
+          1.949,
+          2.171,
+          2.617,
+          3.174,
+          3.73
+        ],
+        "seconds": 4.67,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE ATTACK",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "maproom",
+          "hat": "press",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Overnight strikes on Kyiv left one dead and 12 injured.",
+        "detail": "The attack targeted critical infrastructure in the city.",
+        "narration": "Local authorities report one person was killed and at least 12 were injured.",
+        "word_starts": [
+          0.0,
+          0.306,
+          0.919,
+          1.276,
+          1.48,
+          1.837,
+          2.042,
+          2.399,
+          2.603,
+          2.756,
+          3.062,
+          3.215,
+          3.471
+        ],
+        "seconds": 4.48,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE ATTACK",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "street",
+          "hat": "press",
+          "pose": "alarm"
+        },
+        "stat": {
+          "value": "12",
+          "label": "people injured"
+        },
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "ZELENSKYY WARNS OF MASSIVE STRIKES BEFORE YEAR END",
+        "detail": "RUSSIAN STRIKES HIT KYIV AFTER CHRISTMAS TRUCE",
+        "narration": "Why is this happening now? Russia is reportedly stockpiling missiles for a massive strike before the year ends.",
+        "word_starts": [
+          0.0,
+          0.19,
+          0.332,
+          0.569,
+          1.043,
+          1.83,
+          2.199,
+          2.357,
+          2.937,
+          3.569,
+          4.044,
+          4.254,
+          4.36,
+          4.782,
+          5.15,
+          5.519,
+          5.73,
+          5.994
+        ],
+        "seconds": 6.860041666666667,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Christmas truce ends",
+            "Russian strikes hit Kyiv",
+            "At least one person killed"
+          ]
+        },
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "hardhat",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Ukraine's leader warns of a massive strike before year-end.",
+        "detail": "Zelenskyy had called for an extended holiday truce.",
+        "narration": "President Zelenskyy had requested an extension for the holiday truce but fighting has fully resumed.",
+        "word_starts": [
+          0.0,
+          0.644,
+          1.287,
+          1.545,
+          2.188,
+          2.381,
+          3.025,
+          3.282,
+          3.54,
+          4.054,
+          4.441,
+          4.698,
+          5.277,
+          5.535,
+          5.921
+        ],
+        "seconds": 7.0499583333333335,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "ZELENSKYY'S WARNING",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "hardhat",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "MASSIVE STRIKE WARNING",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "The temporary holiday ceasefire has now officially ended.",
+        "detail": "Three holiday truces were originally planned.",
+        "narration": "This accusation regarding North Korean weaponry is one of the latest developments as the conflict continues.",
+        "word_starts": [
+          0.0,
+          0.248,
+          0.793,
+          1.288,
+          1.585,
+          1.932,
+          2.378,
+          2.527,
+          2.725,
+          2.873,
+          3.072,
+          3.418,
+          4.062,
+          4.211,
+          4.409,
+          4.855
+        ],
+        "seconds": 5.95,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "CEASEFIRE ENDS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "street",
+          "hat": "cap",
+          "pose": "nod"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "RESUMED",
+        "stamp_tone": "bad"
+      },
+      {
+        "role": "outro",
+        "caption": "Get the latest updates on the war in Ukraine.",
+        "detail": "Verified news delivered simply to your feed.",
+        "narration": "Do you find it hard to track war news? Every source is on headlinne.com.",
+        "word_starts": [
+          0.0,
+          0.164,
+          0.382,
+          0.655,
+          0.819,
+          1.092,
+          1.256,
+          1.584,
+          1.802,
+          2.68,
+          3.03,
+          3.439,
+          3.614,
+          3.789
+        ],
+        "seconds": 5.290041666666666,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY UPDATED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "press",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "Ukraine accuses Russia of using North Korean missiles in recent attacks on its power grid.\n\nPresident Zelenskyy warns of further massive strikes before the end of the year. Hostilities resumed after a holiday truce.\n\nHow do you track war news?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Ukraine #News #WorldNews #Geopolitics",
+    "hashtags": [
+      "Ukraine",
+      "News",
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-27T09:30:00+05:30",
+    "first_comment": "#GlobalNews #Headlinne",
+    "sources": "Al Jazeera · Guardian World",
+    "story_url": "https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant?traffic_source=rss",
+    "dateline": "SUN 27 DEC",
+    "story": {
+      "title": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
+      "summary": "Zelenskyy warns that Moscow is stockpiling missiles for a new 'massive' strike before the end of the year.",
+      "url": "https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant?traffic_source=rss",
+      "category": "Geopolitics",
+      "source": "Al Jazeera",
+      "tier": 1.1,
+      "published_iso": "2026-12-26T18:44:12+00:00",
+      "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2ffd0b38a1-1798307083.jpg?resize=1920%2C1440",
+      "corroborating_sources": [
+        "Guardian World"
+      ],
+      "score": 13.345,
+      "verified": true,
+      "sensitive": false,
+      "agreement": {
+        "reported": 2,
+        "agree": 2,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "Al Jazeera",
+          "Guardian World"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "Guardian World",
+          "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+          "summary": "One killed and at least 12 reported injured as hostilities resume after first of three holiday truces between Russia and Ukraine Russian strikes on Kyiv killed one person and injured at least 12 shortly after a 48-hour Christmas ceasefire ended with Moscow ignoring calls to extend a Christmas truce that had led to a lull in fighting. The first ⁠of three ​planned holiday pauses in fighting between Russia and Ukraine e"
+        },
+        {
+          "source": "France 24",
+          "title": "Russia restarts strikes across Ukraine",
+          "summary": "The brief Christmas ceasefire between Russia and Ukraine has come to an end, with fresh Russian attacks reported on Kyiv. Ukrainian authorities say at least one person has been killed and 13 wounded in overnight strikes on the capital. The 48-hour truce had raised hopes of a temporary pause in the fighting, with President Volodymyr Zelensky calling for it to be extended throughout the festive period. But the latest a"
+        }
+      ]
+    },
+    "duration_seconds": 40.73,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-27/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-27/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": true,
+    "voice": "Algieba",
+    "music": "birds"
+  }
+]
