@@ -1,18 +1,5 @@
 {
   "days": {
-    "2026-12-17": {
-      "story_urls": [
-        "https://www.france24.com/en/technology/20261216-google-agrees-to-1-billion-children-s-privacy-settlement-over-ai-search",
-        "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss"
-      ],
-      "story_titles": [],
-      "post_texts": [
-        "Google agrees to $1 billion children's privacy settlement over AI search\n\nAre you concerned about AI?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#WorldNews #Geopolitics #GlobalNews #Google",
-        "Google is paying a record one billion dollar settlement over its use of AI tools in schools.\n\nThis massive settlement comes alongside a major policy reversal from the tech giant. Google has confirmed that schools can now use its search engine without being forced to use its AI tools. This follows a previous announcement in November that had sparked significant controversy.\n\nShould AI tools be optional or banned entirely in classrooms?\n\nSave this one. Follow for the daily card. Full story on HEADLINNE.com.\n\n#TechNews #Tech #AI #Google",
-        "Most news stories have a subtle slant. Our bias analysis tool highlights the framing of a piece so you can see the full picture. It is a simple way to stay informed without the noise. HEADLINNE.com #News #MediaLiteracy",
-        "The problem with the news today is not that there is too much of it. The problem is that it is all filtered through algorithms designed to keep us angry or addicted. I wanted something different. I wanted a way to see what was happening in the world without the noise.\n\nBuilding Headlinne meant obsessing over how we consume information. Most apps treat news like entertainment. We decided to treat it like a tool. We use AI not to guess what you want to click on, but to help you understand the topics you care about most.\n\nIt has been a long road from that first prototype to where we are today. The goal remains the same. We are building a way to stay informed that respects your time and your intelligence. Technology should make the world clearer, not more confusing."
-      ]
-    },
     "2026-12-18": {
       "story_urls": [
         "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss",
@@ -182,6 +169,24 @@
         "Ever read a headline and have five follow-up questions? Our AI search now answers them directly, citing the sources for every claim. It is a faster way to get the full context on complex stories without jumping between tabs. HEADLINNE.com #Journalism #Tech",
         "When we started building the feed at Headlinne, we had a choice to make. We could optimize for time spent on the app, which is the standard metric for most social platforms. Or, we could optimize for something else: the feeling of being informed.\n\nWe chose the latter. This meant making a specific engineering decision to prioritize variety over pure engagement. Most algorithms push you toward content similar to what you just read because it is the safest way to keep you clicking. But that creates a filter bubble where you only see one side of a story or one narrow set of topics.\n\nInstead, we built our system to intentionally introduce diverse perspectives and distinct news categories into your daily briefing. If you read about a tech breakthrough, we make sure your next story might be about global policy or a local cultural event. It makes the feed feel less like a feedback loop and more like a well-edited newspaper.\n\nIt is harder to build a system that values breadth over addiction. It requires more thoughtful curation and a different approach to how we weigh user data. But we think it is the only way to build a product that actually respects your time.",
         "Torrential rains linked to the El Ni\u00f1o weather phenomenon have left a trail of destruction across South America.\n\nIn Ecuador, officials confirmed that landslides in Esmeraldas province have killed at least 17 people.\n\nThe situation is even more severe in neighboring Peru, where the death toll from mudslides has climbed to 73. Meanwhile, the Paraguay River in Asunci\u00f3n has reached record levels, highlighting how this year\u2019s exceptionally strong El Ni\u00f1o is impacting the entire continent.\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Geopolitics #SouthAmerica #Climate #WorldNews"
+      ]
+    },
+    "2026-12-28": {
+      "story_urls": [
+        "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-rdf",
+        "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+        "https://www.theguardian.com/world/2026/dec/27/serbias-saicic-set-to-win-presidential-election-exit-polls-suggest"
+      ],
+      "story_titles": [
+        "Israel hits east Lebanon after strike kills Hezbollah leader"
+      ],
+      "post_texts": [
+        "President Trump warns that a new chip export bill could make a conflict with China inevitable.\n\nCongress passed the bill with strong support. Trump will allow it to become law without his signature.\n\nDoes this change your view?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#News #Tech #Politics #TechNews",
+        "Radomir Sai\u010di\u0107 has been declared the winner of the Serbian presidential election.\n\nThe chemistry professor secured a massive victory, avoiding a run-off election. This result confirms the success of a student movement that defeated the long-standing nationalist party earlier this year.\n\nWhat do you think is the biggest challenge for a new government in this position?\n\nFollow @headlinnedotcom for one like this every day. Full story on HEADLINNE.com.\n\n#Serbia #Politics #Election #WorldNews",
+        "Tensions surge in the Middle East.\n\u2022 Hezbollah confirmed its military chief died in an Israeli strike\n\u2022 Israel launched new strikes in the Bekaa Valley after evacuations\n\u2022 These attacks signal a major escalation in cross-border fighting HEADLINNE.com #Israel #Lebanon",
+        "Today's top finance updates\n\u2022 U.S. stock futures dipped following the latest China chip news\n\u2022 Trump will let the AI chip bill pass without his signature\n\u2022 He fears the export limits will hurt ties with China HEADLINNE.com #Finance #Markets",
+        "The current state of news consumption is broken. We are either drowning in endless feeds of noise or trapped in echo chambers that only tell us what we already believe. Personalisation has become a dirty word because it usually means keeping you scrolling rather than keeping you informed.\n\nAt Headlinne, our roadmap is focused on flipping that model. We believe the future of news isn't just about showing you more of what you like. It is about building a system that respects your time and your intelligence. We are moving toward a model where AI acts as a sophisticated editor, not a engagement-obsessed advertiser.\n\nThis means building tools that help you cut through the noise to find high-quality reporting on the topics that actually matter to your life. It means giving you control over the perspective you get, rather than hiding the mechanics behind a black box. We want to prove that you can have a deeply personalised experience without sacrificing nuance or broad awareness.\n\nTechnology should work for the reader, not the platform.",
+        "Israel has launched a wave of airstrikes across Lebanon\u2019s eastern Bekaa Valley.\n\nThis follows the death of a senior Hezbollah military commander, identified as Bilal Abu Issa, who was killed in a strike near Beirut.\n\nThe Israeli military stated they targeted a hideout in the Mount Lebanon area, calling the commander an immediate threat. Hezbollah confirmed the loss and has condemned the attack. Residents in the Bekaa region were told to evacuate before the latest strikes began.\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Geopolitics #Lebanon #MiddleEastNews #WorldNews"
       ]
     }
   }
