@@ -1,0 +1,377 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Geopolitics",
+    "title": "US ‘may go all the way’, says Trump as world leaders condemn strikes on Cuba",
+    "hook": "US STRIKES CUBA",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Trump strikes Cuba following months of intense pressure.",
+        "detail": "Action targeted a military facility and naval shipyard in Havana.",
+        "narration": "Trump ordered airstrikes on Cuba. Military action. Havana hit.",
+        "word_starts": [
+          0.25,
+          0.765,
+          1.452,
+          2.397,
+          2.655,
+          3.72,
+          4.297,
+          5.36,
+          5.973
+        ],
+        "seconds": 6.97,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "US STRIKES CUBA",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "maproom",
+          "hat": "press",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "President refuses to rule out further military action.",
+        "detail": "Strikes occurred early Monday morning in Havana.",
+        "narration": "The US targeted a naval shipyard and drone program in Havana on Monday morning.",
+        "word_starts": [
+          0.0,
+          0.311,
+          0.545,
+          1.246,
+          1.402,
+          1.869,
+          2.57,
+          2.881,
+          3.349,
+          3.972,
+          4.205,
+          4.75,
+          4.984,
+          5.529
+        ],
+        "seconds": 6.7800416666666665,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "maproom",
+          "hat": "press",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "AIRSTRIKES TARGETED NAVAL SHIPYARD",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "World leaders condemn the unilateral military action.",
+        "detail": "Critics warn war is not the answer.",
+        "narration": "President Trump says the US may go all the way to topple the island's communist government.",
+        "word_starts": [
+          0.0,
+          0.568,
+          0.91,
+          1.194,
+          1.421,
+          1.592,
+          1.819,
+          1.99,
+          2.217,
+          2.444,
+          2.672,
+          2.842,
+          3.24,
+          3.468,
+          3.979,
+          4.548
+        ],
+        "seconds": 5.78,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY IT MATTERS",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "alarm"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "WARNING",
+        "stamp_tone": "bad"
+      },
+      {
+        "role": "graphic",
+        "caption": "Havana slams the attack and vows to prevail.",
+        "detail": "Cuba has cut ties with the US.",
+        "narration": "Why strike now? The US says it is eliminating offensive missile and drone threats.",
+        "word_starts": [
+          0.0,
+          0.292,
+          0.804,
+          1.72,
+          1.931,
+          2.09,
+          2.354,
+          2.513,
+          2.671,
+          3.305,
+          3.833,
+          4.256,
+          4.467,
+          4.784
+        ],
+        "seconds": 5.810041666666667,
+        "graphic": "split",
+        "data": {
+          "left_title": "US POSITION",
+          "left_text": "Strikes aimed to eliminate offensive drone and missile programs.",
+          "right_title": "CUBA POSITION",
+          "right_text": "Calls the strikes imperial aggression and vows to defend the country."
+        },
+        "image_url": null,
+        "chapter": "THE CUBAN RESPONSE",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "none",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Regime vows to defend the country despite pressure.",
+        "detail": "",
+        "narration": "Cuba calls the attack imperial aggression and has officially cut all ties with the United States.",
+        "word_starts": [
+          0.0,
+          0.312,
+          0.687,
+          0.937,
+          1.374,
+          1.936,
+          2.623,
+          2.873,
+          3.122,
+          3.809,
+          4.059,
+          4.309,
+          4.621,
+          4.933,
+          5.183,
+          5.62
+        ],
+        "seconds": 6.679958333333333,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE CUBAN RESPONSE",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "street",
+          "hat": "none",
+          "pose": "shake"
+        },
+        "stat": {},
+        "fact": "CUBA CUTS TIES WITH US",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "graphic",
+        "caption": "Uncertainty grows as military escalation remains possible.",
+        "detail": "Global opposition to the action is mounting.",
+        "narration": "World leaders are criticizing the move while Cuba vows to defend itself from further military action.",
+        "word_starts": [
+          0.0,
+          0.384,
+          0.896,
+          1.152,
+          1.921,
+          2.177,
+          2.497,
+          2.881,
+          3.201,
+          3.521,
+          3.713,
+          4.161,
+          4.609,
+          4.93,
+          5.442,
+          6.018
+        ],
+        "seconds": 7.080041666666666,
+        "graphic": "flow",
+        "data": {
+          "steps": [
+            "Months of pressure",
+            "US airstrikes launched",
+            "Future action remains unclear"
+          ]
+        },
+        "image_url": null,
+        "chapter": "WHAT COMES NEXT",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "harbour",
+          "hat": "press",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Follow the latest on this developing story online.",
+        "detail": "Read the full report on Headlinne.",
+        "narration": "How do you view this action? Every source is on headlinne.com.",
+        "word_starts": [
+          0.0,
+          0.243,
+          0.425,
+          0.668,
+          0.971,
+          1.274,
+          2.31,
+          2.591,
+          2.918,
+          3.058,
+          3.198
+        ],
+        "seconds": 4.4900416666666665,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY INFORMED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "newsroom",
+          "hat": "press",
+          "pose": "bounce"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "President Trump has warned the US may go all the way following airstrikes on Cuban military facilities.\n\nThe strikes targeted drone and missile programs in Havana. Cuba has officially cut ties with the US in response.\n\nHow do you view this action?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Cuba #News #WorldNews #Geopolitics",
+    "hashtags": [
+      "Cuba",
+      "News",
+      "WorldNews",
+      "Geopolitics",
+      "GlobalNews",
+      "Headlinne"
+    ],
+    "scheduled_time": "2026-12-29T09:30:00+05:30",
+    "first_comment": "#GlobalNews #Headlinne",
+    "sources": "Guardian World",
+    "story_url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+    "dateline": "TUE 29 DEC",
+    "story": {
+      "title": "US ‘may go all the way’, says Trump as world leaders condemn strikes on Cuba",
+      "summary": "President refuses to rule out further action, signalling possible push to topple island’s government US attacks Cuba – live updates Why has the US attacked Cuba? Donald Trump has warned the US “may go all the way” after Monday’s airstrikes on Cuba , signalling a possible push to topple the island’s communist government despite furious global criticism of the US president’s latest unilateral military action. Although Trump had claimed that the “precision strike” , launched in the early hours of Monday morning, had been intended to eliminate what he said was Cuba’s “significant” offensive drone ",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+      "category": "Geopolitics",
+      "source": "Guardian World",
+      "tier": 1.1,
+      "published_iso": "2026-12-28T21:19:24+00:00",
+      "image_url": "https://i.guim.co.uk/img/media/8099853c06e02d649ed570a425ed6cb366efe74b/317_0_3402_2721/master/3402.jpg?width=700&quality=85&auto=format&fit=max&s=d0980ed0cbe8082f6ee27476d19debd2",
+      "corroborating_sources": [],
+      "score": 15.122,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "Guardian World"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "France 24",
+          "title": "US strikes Cuba, warns against retaliation",
+          "summary": "President Donald Trump said Monday the United States launched a strike against Cuba's drone and missile program, hitting a military facility and naval shipyard in Havana, after months of pressure on the island's communist government to leave power."
+        },
+        {
+          "source": "NPR World",
+          "title": "Trump says 'we're not finished' after U.S. strikes Cuba",
+          "summary": "Trump said the U.S. struck the military facility in Havana to \"eliminate its offensive drone and missile program.\" Cuba's president says the regime seeks to avoid military escalation, but vowed to defend the country."
+        },
+        {
+          "source": "Sky World",
+          "title": "'A war is not the answer': Trump urged not to invade Cuba as opposition grows",
+          "summary": "President Donald Trump has been warned \"a war of aggression is not the answer\" amid growing concerns he could launch military action in Cuba."
+        },
+        {
+          "source": "Al Jazeera",
+          "title": "US strikes Cuba live: Havana slams ‘imperial aggression’, vows to prevail",
+          "summary": "Cuba cuts ties with US as President Miguel Diaz-Canel says his government will not make concessions despite pressure."
+        }
+      ]
+    },
+    "duration_seconds": 43.6,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-29/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2026-12-29/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": true,
+    "voice": "Algieba",
+    "music": "walking-away"
+  }
+]
