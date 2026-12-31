@@ -1,4 +1,4 @@
-"""Publish X (Twitter), LinkedIn and Instagram through Buffer's GraphQL API.
+"""Publish X (Twitter), LinkedIn, Instagram and YouTube through Buffer's GraphQL API.
 
 Buffer exposes a single GraphQL endpoint at https://api.buffer.com. We use the
 createPost mutation with a typed input. Buffer has exactly two scheduling modes:
@@ -78,6 +78,14 @@ query SearchAudio($input: SearchInstagramAudioInput!) {
     }
     ... on ChannelRefreshRequired { message }
   }
+}
+""".strip()
+
+_ORGANIZATIONS = "query Organizations { account { organizations { id } } }"
+
+_CHANNELS = """
+query Channels($input: ChannelsInput!) {
+  channels(input: $input) { id service isDisconnected isLocked }
 }
 """.strip()
 
@@ -419,6 +427,45 @@ class BufferClient:
                 log.warning("Buffer refused the reel with music (%s), "
                             "publishing it without.", exc)
         return self.create_post(**post, metadata=metadata)
+
+    def find_channel(self, service: str) -> str:
+        """The id of the one channel connected for a network, e.g. "youtube".
+
+        Two of them is an error rather than a guess: a video on the wrong
+        channel is public before anyone notices.
+        """
+        account = (self._graphql(_ORGANIZATIONS, {}).get("data") or {}).get("account") or {}
+        found = []
+        for org in account.get("organizations") or []:
+            body = self._graphql(_CHANNELS, {"input": {"organizationId": org["id"]}})
+            found += [c for c in (body.get("data") or {}).get("channels") or []
+                      if c.get("service") == service]
+        usable = [c for c in found
+                  if not c.get("isDisconnected") and not c.get("isLocked")]
+        if len(usable) == 1:
+            return usable[0]["id"]
+        if usable:
+            raise BufferError(f"Buffer has {len(usable)} {service} channels. Set "
+                              f"BUFFER_CHANNEL_ID_{service.upper()} to choose one.")
+        raise BufferError(f"the {service} channel in Buffer is disconnected or locked, "
+                          "reconnect it there." if found else
+                          f"no {service} channel is connected in Buffer.")
+
+    def post_youtube_short(self, video_url: str, title: str, description: str,
+                           category_id: str, due_at_utc: str | None = None) -> dict:
+        """Publish a vertical video as a public YouTube Short.
+
+        No cover frame is sent: Buffer takes one for Instagram, TikTok and
+        Pinterest only, so YouTube picks its own.
+        """
+        if not video_url:
+            raise BufferError("YouTube needs a video URL.")
+        return self.create_post(
+            channel_id=SECRETS.buffer_channel_youtube or self.find_channel("youtube"),
+            text=description, video_url=video_url, due_at_utc=due_at_utc,
+            metadata={"youtube": {"type": "short", "title": title,
+                                  "categoryId": category_id, "privacy": "public",
+                                  "madeForKids": False}})
 
 
 def build_caption(caption: str, hashtags: list[str]) -> str:

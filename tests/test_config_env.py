@@ -28,7 +28,7 @@ WORKFLOW_VARIABLES = (
     "PIP_VOICE", "PIP_VOICE_SPEED", "PIP_VOICE_SOBER",
     "REEL_TTS_MODEL", "REEL_VOICE_NEWS", "REEL_VOICE_EDUCATION",
     "REEL_VOICE_SOBER", "REEL_MUSIC", "REEL_MUSIC_SOURCE", "REEL_MUSIC_LEVEL",
-    "REEL_MUSIC_QUERY", "REEL_MUSIC_VOLUME",
+    "REEL_MUSIC_QUERY", "REEL_MUSIC_VOLUME", "YOUTUBE_ENABLED",
 )
 
 
@@ -116,6 +116,7 @@ def test_defaults_survive_a_runner_with_no_variables_set():
         try:
             assert fresh.REELS_ENABLED is True
             assert fresh.STORY_CARD_ENABLED is True
+            assert fresh.YOUTUBE_ENABLED is True
             # The day is one reel, one carousel, one story card. The second
             # carousel is an opt-in extra rather than a default.
             assert fresh.IG_SECOND_CAROUSEL is False
@@ -159,6 +160,7 @@ def test_no_setting_reads_the_environment_directly_any_more():
     secrets = {
         "GEMINI_API_KEY", "BUFFER_ACCESS_TOKEN", "BUFFER_CHANNEL_ID_X",
         "BUFFER_CHANNEL_ID_LINKEDIN", "BUFFER_CHANNEL_ID_INSTAGRAM",
+            "BUFFER_CHANNEL_ID_YOUTUBE",
         "META_ACCESS_TOKEN", "IG_USER_ID", "REDDIT_CLIENT_ID",
         "REDDIT_CLIENT_SECRET", "REDDIT_USERNAME", "REDDIT_PASSWORD",
         "GITHUB_REPOSITORY", "PUBLIC_IMAGE_BASE_URL",

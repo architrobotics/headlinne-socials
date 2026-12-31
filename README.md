@@ -720,6 +720,7 @@ Add these as **secrets** (encrypted, never shown again):
 | `BUFFER_ACCESS_TOKEN` | Buffer personal access token |
 | `BUFFER_CHANNEL_ID_X` | Buffer channel ID for X |
 | `BUFFER_CHANNEL_ID_LINKEDIN` | Buffer channel ID for LinkedIn |
+| `BUFFER_CHANNEL_ID_YOUTUBE` | Only if Buffer has more than one YouTube channel. With one, it is found automatically |
 | `META_ACCESS_TOKEN` | Long-lived Meta Graph API token (only if publishing IG directly via Meta) |
 | `IG_USER_ID` | Instagram Business user ID (only if publishing IG directly via Meta) |
 | `REDDIT_CLIENT_ID` | Reddit script-app client id (only for the Reddit tool) |
@@ -736,6 +737,7 @@ Add these as **variables** (plain, non-secret):
 | `PUBLIC_IMAGE_BASE_URL` | empty | Only needed for a private repo (step 1) |
 | `X_ATTACH_CARD` | `true` | Attach the branded image card to X posts |
 | `REELS_ENABLED` | `true` | Render and publish the daily reel |
+| `YOUTUBE_ENABLED` | `true` | Also send every reel to YouTube as a Short |
 | `STORY_CARD_ENABLED` | `true` | Render and publish the daily story card |
 | `CAROUSEL_ENABLED` | `true` | Render and publish the daily carousel |
 | `IG_SECOND_CAROUSEL` | `false` | Set `true` to add a second carousel |
@@ -829,13 +831,13 @@ fires at its slot.
 | Slot | IST | UTC | Platform | What |
 | --- | --- | --- | --- | --- |
 | generate | 06:00 | 00:30 | (none) | Gather, write, render, validate, commit |
-| reel-1 | 09:30 | 04:00 | Instagram | The daily reel |
+| reel-1 | 09:30 | 04:00 | Instagram, YouTube | The daily reel |
 | x-1 | 13:00 | 07:30 | X | First post (news or promo) |
 | instagram-1 | 16:00 | 10:30 | Instagram | The daily carousel |
 | x-2 | 17:00 | 11:30 | X | Second post (only on non-promo days) |
 | linkedin | 18:00 | 12:30 | LinkedIn | Daily post or Friday roundup |
 | instagram-2 | 18:00 | 12:30 | Instagram | Second carousel (off by default) |
-| reel-2 | 20:00 | 14:30 | Instagram | Second reel (off by default) |
+| reel-2 | 20:00 | 14:30 | Instagram, YouTube | Second reel (off by default) |
 | story-card | 21:30 | 16:00 | Instagram | The daily story card |
 
 In scheduled mode you do not need cron jobs for x-1, x-2 or linkedin. Buffer

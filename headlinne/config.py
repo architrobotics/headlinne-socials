@@ -708,6 +708,12 @@ BUFFER_FIRST_COMMENT = _env_flag("BUFFER_FIRST_COMMENT", False)
 # stays a valid standalone post either way. Set to "false" to post text only.
 X_ATTACH_CARD = _env_flag("X_ATTACH_CARD", True)
 
+# Every reel also goes to YouTube as a Short, once Instagram has it. The channel
+# is looked up in Buffer by itself; BUFFER_CHANNEL_ID_YOUTUBE is only needed to
+# choose between two of them.
+YOUTUBE_ENABLED = _env_flag("YOUTUBE_ENABLED", True)
+YOUTUBE_TITLE_LIMIT = 100
+
 # Meta Graph API (the alternative, direct Instagram publisher in
 # headlinne/publish/meta.py). The active pipeline publishes Instagram through
 # Buffer, but this path is fully supported for anyone who prefers to publish
@@ -815,6 +821,7 @@ class Secrets:
     buffer_channel_x: str = field(default_factory=lambda: os.getenv("BUFFER_CHANNEL_ID_X", ""))
     buffer_channel_linkedin: str = field(default_factory=lambda: os.getenv("BUFFER_CHANNEL_ID_LINKEDIN", ""))
     buffer_channel_instagram: str = field(default_factory=lambda: os.getenv("BUFFER_CHANNEL_ID_INSTAGRAM", ""))
+    buffer_channel_youtube: str = field(default_factory=lambda: os.getenv("BUFFER_CHANNEL_ID_YOUTUBE", ""))
 
     # Meta Graph API (direct Instagram publishing, see publish/meta.py).
     meta_token: str = field(default_factory=lambda: os.getenv("META_ACCESS_TOKEN", ""))

@@ -624,6 +624,11 @@ def publish(target: str, day: date | None = None) -> None:
     target = target.replace("-", "_").lower()
     log.info("=== PUBLISH %s for %s ===", target, day.isoformat())
 
+    # A reel goes to two places, and keeps its own account of which have it.
+    if target in ("reel_1", "reel_2"):
+        _publish_reel(day, target)
+        return
+
     if storage.is_published(day, target):
         log.info("%s already published today, skipping (idempotent).", target)
         return
@@ -634,8 +639,6 @@ def publish(target: str, day: date | None = None) -> None:
         _publish_linkedin(day)
     elif target in ("instagram_1", "instagram_2"):
         _publish_instagram(day, target)
-    elif target in ("reel_1", "reel_2"):
-        _publish_reel(day, target)
     elif target == "story_card":
         _publish_story_card(day)
     else:
@@ -702,9 +705,23 @@ def _publish_instagram(day: date, target: str) -> None:
 
 
 def _publish_reel(day: date, target: str) -> None:
-    """Publish one of the day's reels from its committed MP4."""
-    from .publish import (BufferClient, apply_first_comment_policy,
-                          get_image_host)
+    """Publish one of the day's reels from its committed MP4: Instagram, then YouTube.
+
+    Each has its own marker, so running a slot again sends only what is missing,
+    and trouble at one never costs the other. Trouble at either still fails the
+    run, after both have been tried.
+    """
+    from . import config
+    from .publish import get_image_host
+
+    places = {target: _reel_to_instagram}
+    if config.YOUTUBE_ENABLED:
+        places[f"{target}_youtube"] = _reel_to_youtube
+    waiting = {m: send for m, send in places.items()
+               if not storage.is_published(day, m)}
+    if not waiting:
+        log.info("%s already published today, skipping (idempotent).", target)
+        return
 
     reels = storage.load_reels(day)
     reel = next((r for r in reels if r.slot == target), None)
@@ -718,6 +735,23 @@ def _publish_reel(day: date, target: str) -> None:
         return
 
     video_url = get_image_host().url_for(video_path)
+    failures = []
+    for marker, send in waiting.items():
+        try:
+            res = send(reel, video_url, day)
+        except Exception as exc:
+            log.error("%s did not publish: %s", marker, exc)
+            failures.append(exc)
+            continue
+        storage.mark_published(day, marker, {"buffer": res, "video": video_url,
+                                             "duration": reel.duration_seconds})
+    if failures:
+        raise failures[0]
+
+
+def _reel_to_instagram(reel, video_url: str, day: date) -> dict:
+    from .publish import BufferClient, apply_first_comment_policy
+
     caption, first_comment = apply_first_comment_policy(
         reel.caption, reel.first_comment)
     # The cover frame is the reel's thumbnail in the grid and in the Reels tab,
@@ -726,12 +760,18 @@ def _publish_reel(day: date, target: str) -> None:
     from .render.reel import cover_offset_ms
 
     buffer = BufferClient()
-    res = buffer.post_instagram_reel(
+    return buffer.post_instagram_reel(
         video_url, caption, first_comment=first_comment,
         thumbnail_offset_ms=cover_offset_ms(reel),
         audio=_reel_music(buffer, reel, day))
-    storage.mark_published(day, target, {"buffer": res, "video": video_url,
-                                         "duration": reel.duration_seconds})
+
+
+def _reel_to_youtube(reel, video_url: str, day: date) -> dict:
+    from .publish import BufferClient, youtube
+
+    return BufferClient().post_youtube_short(
+        video_url, youtube.title_for(reel), youtube.description_for(reel),
+        youtube.category_for(reel))
 
 
 def _report_music(reel) -> None:
