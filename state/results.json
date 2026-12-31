@@ -1,5 +1,5 @@
 {
-  "through": "2026-12-28",
+  "through": "2026-12-29",
   "figures": "1.0 is this account's typical reel",
   "formats": {
     "reel": {
@@ -10,8 +10,8 @@
     },
     "carousel": {
       "posts": 48,
-      "views": 0.95,
-      "reach": 0.31
+      "views": 0.98,
+      "reach": 0.32
     },
     "story card": {
       "posts": 59,
@@ -21,23 +21,23 @@
   },
   "voices": {
     "silent": {
-      "posts": 52,
-      "views": 0.98,
+      "posts": 51,
+      "views": 0.99,
       "reach": 0.95,
       "seconds watched": 0.96
     },
     "Puck": {
       "posts": 3,
-      "views": 1.04,
-      "reach": 1.06,
+      "views": 1.08,
+      "reach": 1.14,
       "seconds watched": 1.47
     },
     "Algieba": {
-      "posts": 2,
-      "views": 1.64,
-      "reach": 1.93,
-      "seconds watched": 2.11
+      "posts": 3,
+      "views": 1.45,
+      "reach": 1.85,
+      "seconds watched": 2.77
     }
   },
-  "verdict": "Too early to call: Puck has 3 reels and Algieba has 2. Each needs 10."
+  "verdict": "Too early to call: Puck has 3 reels and Algieba has 3. Each needs 10."
 }
