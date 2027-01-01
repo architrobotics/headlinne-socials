@@ -1,0 +1,362 @@
+[
+  {
+    "slot": "reel_1",
+    "kind": "news",
+    "category": "Technology",
+    "title": "Trump signs legislation to ban Chinese cars from US market",
+    "hook": "TRUMP BANS CHINESE CARS",
+    "beats": [
+      {
+        "role": "hook",
+        "caption": "Donald Trump signs a total ban on Chinese cars.",
+        "detail": "Legislation signed into law.",
+        "narration": "Trump signed a total ban on Chinese cars. Until 2042.",
+        "word_starts": [
+          0.25,
+          0.344,
+          0.454,
+          0.486,
+          0.58,
+          0.643,
+          0.69,
+          0.816,
+          1.1,
+          2.351
+        ],
+        "seconds": 4.36,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "TRUMP BANS CHINESE CARS",
+        "pose": "walk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "present"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "New rules for Chinese vehicle technology.",
+        "detail": "Restrictions placed on foreign auto involvement.",
+        "narration": "This is one of the biggest moves in the motor industry in decades.",
+        "word_starts": [
+          0.0,
+          0.432,
+          0.691,
+          1.037,
+          1.296,
+          1.642,
+          2.333,
+          2.852,
+          3.111,
+          3.457,
+          3.975,
+          4.753,
+          5.012
+        ],
+        "seconds": 6.34,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "WHY NOW?",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "talk"
+        },
+        "stat": {},
+        "fact": "BIGGEST AUTO ACTION IN DECADES",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Officials cite security and jobs as the main drivers.",
+        "detail": "Concerns were raised by automotive firms.",
+        "narration": "Washington says the goal is to protect American jobs and national security.",
+        "word_starts": [
+          0.0,
+          0.637,
+          0.926,
+          1.158,
+          1.447,
+          1.621,
+          1.795,
+          2.258,
+          2.779,
+          3.068,
+          3.3,
+          3.821
+        ],
+        "seconds": 4.83,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE REASONS",
+        "pose": "present",
+        "say": "",
+        "plates": [
+          "story"
+        ],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "parliament",
+          "hat": "press",
+          "pose": "point"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "The ban restricts imports for nearly two decades.",
+        "detail": "Ban on Chinese car imports lasts until 2042.",
+        "narration": "The new law also includes fresh tariffs on copper imports from abroad.",
+        "word_starts": [
+          0.0,
+          0.224,
+          0.448,
+          0.673,
+          0.953,
+          1.457,
+          1.794,
+          2.242,
+          2.41,
+          2.803,
+          3.251,
+          3.532
+        ],
+        "seconds": 4.53,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "THE IMPACT",
+        "pose": "jump",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "think"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "Beijing is strongly criticizing the new legislation.",
+        "detail": "Beijing criticizes new US auto restrictions.",
+        "narration": "Why does this matter to you? It blocks Chinese vehicles from the market for fifteen years.",
+        "word_starts": [
+          0.0,
+          0.146,
+          0.329,
+          0.512,
+          0.768,
+          0.877,
+          1.61,
+          1.782,
+          2.183,
+          2.641,
+          3.156,
+          3.442,
+          3.671,
+          4.072,
+          4.301,
+          4.759
+        ],
+        "seconds": 5.710041666666666,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "BEIJING RESPONDS",
+        "pose": "talk",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "alarm"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "BANNED",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "point",
+        "caption": "New copper tariffs were signed alongside the car ban.",
+        "detail": "Multiple trade measures signed on Wednesday.",
+        "narration": "Officials in Beijing have already expressed strong criticism of the new measure.",
+        "word_starts": [
+          0.0,
+          0.489,
+          0.636,
+          1.027,
+          1.271,
+          1.662,
+          2.151,
+          2.493,
+          2.982,
+          3.129,
+          3.324,
+          3.52
+        ],
+        "seconds": 4.52,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "COPPER TARIFFS",
+        "pose": "point",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "nod"
+        },
+        "stat": {},
+        "fact": "COPPER TARIFFS ALSO SIGNED",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      },
+      {
+        "role": "outro",
+        "caption": "Find the full details at headlinne.com.",
+        "detail": "Stay informed on trade news.",
+        "narration": "How do you feel about this ban? Read the full story at headlinne.com.",
+        "word_starts": [
+          0.0,
+          0.156,
+          0.273,
+          0.43,
+          0.625,
+          0.859,
+          1.055,
+          1.8,
+          2.015,
+          2.186,
+          2.401,
+          2.659,
+          2.787
+        ],
+        "seconds": 4.010041666666667,
+        "graphic": "",
+        "data": {},
+        "image_url": null,
+        "chapter": "STAY UPDATED",
+        "pose": "cta",
+        "say": "",
+        "plates": [],
+        "tone": "",
+        "accent": "",
+        "scene": {
+          "set": "trading",
+          "hat": "none",
+          "pose": "deliver"
+        },
+        "stat": {},
+        "fact": "",
+        "stamp": "",
+        "stamp_tone": "neutral"
+      }
+    ],
+    "caption": "Donald Trump has signed a new law banning the sale of Chinese vehicles in the US until at least 2042.\n\nThe measure aims to protect American jobs and national security. Beijing has criticized the legislation as an unfair target.\n\nHow do you feel about this ban?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Trade #AutoIndustry #News #TechNews",
+    "hashtags": [
+      "Trade",
+      "AutoIndustry",
+      "News",
+      "TechNews",
+      "AI",
+      "Tech",
+      "Headlinne"
+    ],
+    "scheduled_time": "2027-01-01T09:30:00+05:30",
+    "first_comment": "#AI #Tech #Headlinne",
+    "sources": "BBC Technology · Guardian Business",
+    "story_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+    "dateline": "FRI 1 JAN",
+    "story": {
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "category": "Technology",
+      "source": "BBC Technology",
+      "tier": 1.4,
+      "published_iso": "2026-12-31T07:20:23+00:00",
+      "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/99bf/live/746fb2e0-04d1-11f2-955a-b9e0d271b841.jpg",
+      "corroborating_sources": [
+        "BBC Business",
+        "BBC World"
+      ],
+      "score": 15.637,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "BBC Technology"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "Guardian Business",
+          "title": "Trump signs bill banning Chinese car sales in US until at least 2042",
+          "summary": "Lawmakers and automotive firms had sounded ​alarm over national security and job concerns Donald Trump has banned the sale of Chinese cars in the US until at least 2042, a step framed as an effort to protect the American automotive sector from cheap electric vehicles and allay national security concerns. The legislation, signed on Wednesday alongside new tariffs on copper imports, bans the manufacture, sale or import"
+        },
+        {
+          "source": "Guardian World",
+          "title": "Trump signs bill banning Chinese car sales in US until at least 2042",
+          "summary": "Lawmakers and automotive firms had sounded ​alarm over national security and job concerns Donald Trump has banned the sale of Chinese cars in the US until at least 2042, a step framed as an effort to protect the American automotive sector from cheap electric vehicles and allay national security concerns. The legislation, signed on Wednesday alongside new tariffs on copper imports, bans the manufacture, sale or import"
+        },
+        {
+          "source": "Al Jazeera",
+          "title": "Trump signs law targeting Chinese vehicle technology over US security fears",
+          "summary": "The new legislation expands restrictions on foreign involvement in the US auto industry, drawing criticism from Beijing."
+        },
+        {
+          "source": "France 24",
+          "title": "Trump signs bill banning Chinese car sales in US for 15 years",
+          "summary": "US President Donald Trump has signed legislation banning the sale of Chinese automobiles in the United States until at least 2042, the White House said Thursday, drawing strong criticism from Beijing."
+        }
+      ]
+    },
+    "duration_seconds": 34.3,
+    "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-01/reels/reel_1.mp4",
+    "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-01/reels/reel_1_cover.png",
+    "audio_file": null,
+    "has_voiceover": true,
+    "voice": "Puck",
+    "music": "walking-away"
+  }
+]
