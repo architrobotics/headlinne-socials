@@ -1,5 +1,5 @@
 {
-  "through": "2026-12-30",
+  "through": "2026-12-31",
   "figures": "1.0 is this account's typical reel",
   "formats": {
     "reel": {
@@ -8,35 +8,35 @@
       "reach": 1.0,
       "seconds watched": 1.0
     },
-    "story card": {
-      "posts": 59,
-      "views": 0.54,
-      "reach": 0.29
-    },
     "carousel": {
-      "posts": 48,
-      "views": 0.98,
-      "reach": 0.33
+      "posts": 49,
+      "views": 0.99,
+      "reach": 0.34
+    },
+    "story card": {
+      "posts": 58,
+      "views": 0.55,
+      "reach": 0.31
     }
   },
   "voices": {
     "silent": {
-      "posts": 50,
-      "views": 0.99,
-      "reach": 0.96,
+      "posts": 49,
+      "views": 0.98,
+      "reach": 0.95,
       "seconds watched": 0.96
     },
     "Puck": {
       "posts": 4,
-      "views": 1.06,
-      "reach": 1.11,
+      "views": 1.1,
+      "reach": 1.13,
       "seconds watched": 1.52
     },
     "Algieba": {
       "posts": 3,
-      "views": 1.48,
-      "reach": 1.94,
-      "seconds watched": 2.67
+      "views": 1.57,
+      "reach": 1.98,
+      "seconds watched": 2.51
     }
   },
   "verdict": "Too early to call: Puck has 4 reels and Algieba has 3. Each needs 10."

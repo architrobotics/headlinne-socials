@@ -1,0 +1,695 @@
+{
+  "day": "2027-01-02",
+  "is_promo_day": true,
+  "is_friday": false,
+  "twitter": [
+    {
+      "category": "Promo",
+      "post": "Ever read a headline and wonder what it actually means for your life? We add a Why It Matters note to every story on Headlinne. It cuts through the noise so you can get the full picture in seconds. HEADLINNE.com #News #Tech",
+      "hashtags": [
+        "News",
+        "Tech"
+      ],
+      "scheduled_time": "2027-01-02T13:00:00+05:30",
+      "kind": "promo",
+      "lead": "Understand the news in seconds",
+      "items": [],
+      "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/x/x_1.png",
+      "story": null
+    }
+  ],
+  "linkedin": {
+    "title": "Most people feel overwhelmed by the news, not informed.",
+    "body": "We are drowning in content. Every day, algorithms push sensational headlines and viral clips to our screens, but rarely do they give us what we actually need to understand the world. We end up scrolling endlessly without gaining any real clarity.\n\nPersonalisation is often blamed for this, but the problem is not personalisation itself. It is how it is being used. Most feeds are designed to keep you clicking, not to keep you informed. They prioritize engagement metrics over your actual interests or your need for a balanced perspective.\n\nTrue personalisation should do the opposite. It should filter out the noise and surface the stories that matter to your specific life and work. It should respect your time by giving you the context you need, rather than just another notification.\n\nWe built Headlinne to change the dynamic. By using AI to curate news around your actual interests, we want to bring back the feeling of reading a newspaper edited just for you. It is about reclaiming your attention and making sure that when you do read, you are actually learning something new.",
+    "cta": "You can see how we are approaching this at HEADLINNE.com.",
+    "scheduled_time": "2027-01-02T18:00:00+05:30",
+    "kind": "product"
+  },
+  "instagram": [
+    {
+      "slot": "instagram_1",
+      "category": "Geopolitics",
+      "num_slides": 5,
+      "title": "US and Israel launch coordinated strikes on Iran",
+      "slides": [
+        {
+          "role": "cover",
+          "headline": "US and Israel launch coordinated strikes on Iran",
+          "explanation": "",
+          "image_url": "https://i.guim.co.uk/img/media/b6a2802aae92c4fa1a50530a23c7cdd26ff016a1/477_0_4773_3819/master/4773.jpg?width=700&quality=85&auto=format&fit=max&s=a90a5d86478c9d2ea40823ade75e07f9",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/instagram/instagram_1/slide_1.png",
+          "subtitle": "Explosions reported in Tehran and Mashhad.",
+          "sources": "",
+          "index": 1,
+          "kicker": "GEOPOLITICS",
+          "pose": "shocked",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "coordinated strikes",
+          "choices": []
+        },
+        {
+          "role": "scale",
+          "headline": "",
+          "explanation": "Military operations spanned multiple major Iranian cities, including the capital, Tehran, and Mashhad, marking a significant escalation in regional conflict.",
+          "image_url": "https://i.guim.co.uk/img/media/b6a2802aae92c4fa1a50530a23c7cdd26ff016a1/477_0_4773_3819/master/4773.jpg?width=700&quality=85&auto=format&fit=max&s=a90a5d86478c9d2ea40823ade75e07f9",
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/instagram/instagram_1/slide_2.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 2,
+          "kicker": "WHAT IT MEANS",
+          "pose": "idle",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": []
+        },
+        {
+          "role": "twist",
+          "headline": "Trump calls attack unprecedented in modern military era",
+          "explanation": "President Trump confirmed the missile, aerial, and drone attack on his Truth Social platform, describing it as a rare scale of engagement.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/instagram/instagram_1/slide_3.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 3,
+          "kicker": "THE PRESIDENT'S",
+          "pose": "puzzled",
+          "say": "",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "unprecedented",
+          "choices": []
+        },
+        {
+          "role": "sources",
+          "headline": "",
+          "explanation": "Six independent outlets confirm the strikes and the President's statement.",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/instagram/instagram_1/slide_4.png",
+          "subtitle": "",
+          "sources": "",
+          "index": 4,
+          "kicker": "THE RECEIPTS",
+          "pose": "verified",
+          "say": "6 of 6 agree",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": []
+        },
+        {
+          "role": "cta",
+          "headline": "Does this impact your travel plans?",
+          "explanation": "",
+          "image_url": null,
+          "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/instagram/instagram_1/slide_5.png",
+          "subtitle": "Every source on this story, side by side.",
+          "sources": "",
+          "index": 5,
+          "kicker": "READ THE FULL STORY",
+          "pose": "carry",
+          "say": "Come and read it.",
+          "figure": "",
+          "unit": "",
+          "asset": "",
+          "accent": "",
+          "choices": [
+            "Yes, I am cancelling",
+            "No, I am travelling"
+          ]
+        }
+      ],
+      "caption": "The United States and Israel have launched a series of military strikes against Iran.\n\nPresident Trump confirmed the operation on Truth Social, describing the use of missiles, drones, and aerial power as a rare event in modern military history.\n\nReports indicate explosions occurred in major cities, including Tehran and Mashhad. This development follows a period of heightened regional tensions and has already begun to influence travel sectors, with industry analysts noting potential impacts on holiday bookings to the Middle East.\n\nDoes this impact your travel plans?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Geopolitics #MiddleEast #News #WorldNews",
+      "hashtags": [
+        "Geopolitics",
+        "MiddleEast",
+        "News",
+        "WorldNews",
+        "GlobalNews",
+        "Politics",
+        "Headlinne"
+      ],
+      "scheduled_time": "2027-01-02T16:00:00+05:30",
+      "first_comment": "#GlobalNews #Politics #Headlinne",
+      "story": {
+        "title": "US and Israel launch airstrikes against Iran as Trump issues new threat",
+        "summary": "US president announces ‘missile, aerial, and drone attack’ as Iran reports explosions in Tehran and Mashhad Middle East crisis live The United States and Israel launched a new round of strikes on Iran early on Saturday morning, Donald Trump confirmed on social media. Explosions were reported in Tehran, Mashhad and other major cities in the region. “This evening, the United States struck the Islamic Republic of Iran in a missile, aerial, and drone attack, the likes of which has rarely been seen in the Modern Day Military Era,” Trump wrote on his Truth Social platform. “PLEASE LET THIS STATEMENT",
+        "url": "https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump",
+        "category": "Geopolitics",
+        "source": "Guardian World",
+        "tier": 1.1,
+        "published_iso": "2027-01-01T23:53:12+00:00",
+        "image_url": "https://i.guim.co.uk/img/media/b6a2802aae92c4fa1a50530a23c7cdd26ff016a1/477_0_4773_3819/master/4773.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=4cac3e8d4841414d4ba8dbdde7c832e4",
+        "corroborating_sources": [
+          "Al Jazeera",
+          "France 24",
+          "Guardian Business",
+          "NPR World",
+          "Sky World"
+        ],
+        "score": 13.771,
+        "verified": true,
+        "sensitive": false,
+        "agreement": {
+          "reported": 6,
+          "agree": 6,
+          "conflict": 0,
+          "claim": "",
+          "claim_unit": "",
+          "outlets": [
+            "Guardian World",
+            "Al Jazeera",
+            "France 24",
+            "NPR World",
+            "Guardian Business",
+            "Sky World"
+          ],
+          "conflicts": []
+        },
+        "reports": [
+          {
+            "source": "Al Jazeera",
+            "title": "Iran war live: US, Israel launch fresh air strikes as blasts rock Iran",
+            "summary": "The US and Israel launch fresh air strikes on Iran as explosions rock cities across the country, including Tehran."
+          },
+          {
+            "source": "France 24",
+            "title": "Trump raises Castro family on Cuba",
+            "summary": "US President Donald Trump addressed tensions with Cuba as he arrived at his Mar-a-Lago estate in Florida to host a New Year's Eve gala. Earlier this week, the US military launched a strike in Cuba which Trump said targeted drones and missiles posing a threat to the United States. Asked about what comes next, the president said all options remained on the table and made further remarks about the Castro family, which h"
+          },
+          {
+            "source": "NPR World",
+            "title": "The U.S. and Israel have launched new strikes against Iran",
+            "summary": "The United States and Israel launched new military strikes against Iran on Friday, prompting a wave of Iranian attacks in response."
+          },
+          {
+            "source": "Guardian Business",
+            "title": "‘Sunshine Saturday’: Britons’ holiday plans clouded by Iran war, AI and climate crisis",
+            "summary": "Dubai bookings plummet and prices cut for Turkey, Egypt and the Middle East – but almost a quarter of people plan no holiday this year, study finds British holidaymakers will find world events increasingly hard to leave behind this year, industry figures suggest, as the Iran war, the march of AI and the climate crisis influence where they go away. As the travel industry gears up for “Sunshine Saturday”, one of the bu"
+          },
+          {
+            "source": "Sky World",
+            "title": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
+            "summary": "US President Donald Trump has raised tariffs on cars imported from Canada in the latest round of a trade war the White House had launched against its neighbour."
+          }
+        ]
+      },
+      "story_url": "https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump"
+    }
+  ],
+  "reels": [
+    {
+      "slot": "reel_1",
+      "kind": "news",
+      "category": "Geopolitics",
+      "title": "Israeli strikes in Gaza kill at least 18, including two children, in grisly start to 2027",
+      "hook": "18 KILLED IN GAZA STRIKES",
+      "beats": [
+        {
+          "role": "hook",
+          "caption": "Israeli strikes in Gaza kill 18 people.",
+          "detail": "Most violent day since new government took power.",
+          "narration": "At least 18 people died in Gaza strikes this Friday. It is the deadliest day since the new government took office.",
+          "word_starts": [
+            0.25,
+            0.444,
+            0.832,
+            1.027,
+            1.48,
+            1.803,
+            1.997,
+            2.321,
+            2.839,
+            3.162,
+            4.45,
+            4.597,
+            4.744,
+            4.94,
+            5.431,
+            5.627,
+            5.921,
+            6.117,
+            6.313,
+            6.853,
+            7.098
+          ],
+          "seconds": 9.16,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "18 KILLED IN GAZA STRIKES",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "maproom",
+            "hat": "none",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "bad"
+        },
+        {
+          "role": "point",
+          "caption": "Seven members of one family were killed.",
+          "detail": "Casualties reported across the Palestinian enclave.",
+          "narration": "Among the dead are two children. Seven members of a single family were killed in the attacks.",
+          "word_starts": [
+            0.0,
+            0.307,
+            0.512,
+            0.768,
+            0.973,
+            1.178,
+            2.39,
+            2.688,
+            3.085,
+            3.234,
+            3.334,
+            3.681,
+            4.029,
+            4.278,
+            4.625,
+            4.774,
+            4.973
+          ],
+          "seconds": 6.7,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "THE HUMAN TOLL",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "maproom",
+            "hat": "none",
+            "pose": "talk"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Deadliest day since Eisenkot took office.",
+          "detail": "Government sworn in last month.",
+          "narration": "This is the highest daily death toll since Prime Minister Gadi Eisenkot took power last month.",
+          "word_starts": [
+            0.0,
+            0.275,
+            0.44,
+            0.661,
+            1.101,
+            1.431,
+            1.762,
+            2.037,
+            2.367,
+            2.698,
+            3.193,
+            3.468,
+            3.964,
+            4.239,
+            4.569,
+            4.845
+          ],
+          "seconds": 6.71,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "A NEW GOVERNMENT",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "none",
+            "pose": "nod"
+          },
+          "stat": {},
+          "fact": "EISENKOT GOVERNMENT IN POWER",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Attacks have become near daily.",
+          "detail": "Goal is ending Hamas rule.",
+          "narration": "There have been near daily attacks since the new government took power.",
+          "word_starts": [
+            0.0,
+            0.28,
+            0.513,
+            0.747,
+            0.98,
+            1.26,
+            1.633,
+            1.913,
+            2.1,
+            2.287,
+            2.8,
+            3.033
+          ],
+          "seconds": 4.52,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "ESCALATING ATTACKS",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "none",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "The government aims to end Hamas rule.",
+          "detail": "Military campaign ongoing.",
+          "narration": "Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+          "word_starts": [
+            0.0,
+            0.369,
+            0.922,
+            1.23,
+            1.783,
+            2.091,
+            2.521,
+            2.952,
+            3.136,
+            3.382,
+            3.751
+          ],
+          "seconds": 5.649958333333333,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WHY IT MATTERS",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "parliament",
+            "hat": "none",
+            "pose": "think"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "point",
+          "caption": "Settlers and soldiers clash in West Bank.",
+          "detail": "Two children injured in separate incident.",
+          "narration": "In the West Bank, settlers have clashed with soldiers. In a separate event, settlers pepper-sprayed two children.",
+          "word_starts": [
+            0.0,
+            0.155,
+            0.363,
+            0.622,
+            0.933,
+            1.399,
+            1.658,
+            2.073,
+            2.332,
+            3.64,
+            3.784,
+            3.881,
+            4.314,
+            4.651,
+            5.084,
+            5.806,
+            5.999
+          ],
+          "seconds": 7.78,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "WEST BANK CLASHES",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "street",
+            "hat": "none",
+            "pose": "alarm"
+          },
+          "stat": {},
+          "fact": "WEST BANK VIOLENCE REPORTED",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        },
+        {
+          "role": "outro",
+          "caption": "Find the latest updates on headlinne.com.",
+          "detail": "Independent reporting.",
+          "narration": "You can find all the latest updates and verified reports on headlinne.com.",
+          "word_starts": [
+            0.0,
+            0.218,
+            0.436,
+            0.708,
+            0.926,
+            1.144,
+            1.526,
+            1.962,
+            2.18,
+            2.67,
+            3.106,
+            3.269
+          ],
+          "seconds": 4.7000416666666665,
+          "graphic": "",
+          "data": {},
+          "image_url": null,
+          "chapter": "STAY INFORMED",
+          "pose": "",
+          "say": "",
+          "plates": [],
+          "tone": "",
+          "accent": "",
+          "scene": {
+            "set": "newsroom",
+            "hat": "press",
+            "pose": "present"
+          },
+          "stat": {},
+          "fact": "",
+          "stamp": "",
+          "stamp_tone": "neutral"
+        }
+      ],
+      "caption": "Israeli strikes in Gaza killed 18 people, including two children, in the deadliest day since the new government formed.\n\nHealth officials confirmed the toll includes seven members of one family. Meanwhile, separate violence in the West Bank left two children injured.\n\nHow do you track breaking news?\n\nFollow @headlinnedotcom for a daily brief. Full story on HEADLINNE.com.\n\n#Gaza #News #WorldNews #Geopolitics",
+      "hashtags": [
+        "Gaza",
+        "News",
+        "WorldNews",
+        "Geopolitics",
+        "GlobalNews",
+        "Headlinne"
+      ],
+      "scheduled_time": "2027-01-02T09:30:00+05:30",
+      "first_comment": "#GlobalNews #Headlinne",
+      "sources": "France 24 · Guardian World · BBC World",
+      "story_url": "https://www.france24.com/en/middle-east/20270101-israeli-strikes-in-gaza-kill-15-including-two-children-in-grisly-start-to-2027",
+      "dateline": "SAT 2 JAN",
+      "story": {
+        "title": "Israeli strikes in Gaza kill at least 18, including two children, in grisly start to 2027",
+        "summary": "Health officials in Gaza said Israeli forces killed at least 18 people across the Palestinian enclave on Friday, including seven members of the same family, in the deadliest day of strikes since the government of Israeli Prime Minister Gadi Eisenkot was sworn in last month.",
+        "url": "https://www.france24.com/en/middle-east/20270101-israeli-strikes-in-gaza-kill-15-including-two-children-in-grisly-start-to-2027",
+        "category": "Geopolitics",
+        "source": "France 24",
+        "tier": 1.0,
+        "published_iso": "2027-01-01T13:34:34+00:00",
+        "image_url": "https://s.france24.com/media/display/731d24a0-05f7-11f2-8a3e-595a5dbdf734/w:1024/p:16x9/FOTO-PORTADA-GAZA-FUNERAL-KHALILI-GAZA-1-ENERO.jpg",
+        "corroborating_sources": [
+          "BBC World",
+          "Guardian World"
+        ],
+        "score": 13.789,
+        "verified": true,
+        "sensitive": true,
+        "agreement": {
+          "reported": 3,
+          "agree": 1,
+          "conflict": 2,
+          "claim": "18",
+          "claim_unit": "reported",
+          "outlets": [
+            "France 24",
+            "Guardian World",
+            "BBC World"
+          ],
+          "conflicts": [
+            {
+              "outlet": "Guardian World",
+              "value": "20"
+            },
+            {
+              "outlet": "BBC World",
+              "value": "20"
+            }
+          ]
+        },
+        "reports": [
+          {
+            "source": "Guardian World",
+            "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
+            "summary": "Seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 20 Palestinians, officials in the devastated territory have said, in the bloodiest single day since the government of Gadi Eisenkot took power in Israel early last month. Casualties included at least seven members of a single family killed in a series of strikes on a"
+          },
+          {
+            "source": "BBC World",
+            "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+            "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule."
+          },
+          {
+            "source": "Al Jazeera",
+            "title": "Two Palestinian children injured during Israeli settler attack in West Bank",
+            "summary": "Palestine Red Crescent Society says small children sustained injuries after being pepper-sprayed by Israeli settlers."
+          }
+        ]
+      },
+      "duration_seconds": 45.23,
+      "video_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/reels/reel_1.mp4",
+      "cover_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/reels/reel_1_cover.png",
+      "audio_file": null,
+      "has_voiceover": true,
+      "voice": "Algieba",
+      "music": ""
+    }
+  ],
+  "story_card": {
+    "slot": "story_card",
+    "category": "Finance",
+    "headline": "Trump raises tariffs on Canadian auto imports",
+    "standfirst": "The trade war with Canada just got more expensive.",
+    "steps": [
+      {
+        "label": "What happened",
+        "text": "President Trump raised tariffs on Canadian cars and parts to 35%."
+      },
+      {
+        "label": "How we got here",
+        "text": "This replaces the previous 25% rate, reigniting a simmering trade war."
+      },
+      {
+        "label": "Why it matters",
+        "text": "It threatens the North American auto sector, the world's second largest."
+      },
+      {
+        "label": "What to watch",
+        "text": "How Canada responds to these new duties in the coming weeks."
+      }
+    ],
+    "caption": "President Donald Trump has increased tariffs on Canadian passenger vehicles and auto parts to 35 percent.\n\nThe White House announced the move on Thursday. While it marks a significant escalation, the increase stops short of the president's earlier threats to double the tax. This sector is vital to the North American economy.\n\nDo you think these tariffs will help or hurt the US auto industry?\n\nFollow @headlinnedotcom for one like this every day. Full story on HEADLINNE.com.\n\n#Trump #Canada #TradeWar #Finance",
+    "hashtags": [
+      "Trump",
+      "Canada",
+      "TradeWar",
+      "Finance",
+      "Automotive",
+      "Tariffs",
+      "Economy",
+      "BusinessNews",
+      "USCanada",
+      "AutoIndustry",
+      "ImportTax",
+      "GlobalTrade",
+      "Headlinne",
+      "Markets",
+      "NewsExplained"
+    ],
+    "scheduled_time": "2027-01-02T21:30:00+05:30",
+    "first_comment": "#Automotive #Tariffs #Economy #BusinessNews #USCanada #AutoIndustry #ImportTax #GlobalTrade #Headlinne #Markets #NewsExplained",
+    "sources": "BBC Business",
+    "story_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+    "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/f9a0/live/ce48cbe0-0570-11f2-ae76-e99a99eb498d.jpg",
+    "image_file": "/home/runner/work/headlinne-socials/headlinne-socials/content/2027-01-02/story_card/story_card.png",
+    "story": {
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "category": "Finance",
+      "source": "BBC Business",
+      "tier": 1.4,
+      "published_iso": "2026-12-31T23:20:27+00:00",
+      "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f9a0/live/ce48cbe0-0570-11f2-ae76-e99a99eb498d.jpg",
+      "corroborating_sources": [
+        "BBC World",
+        "Guardian Business"
+      ],
+      "score": 12.538,
+      "verified": false,
+      "sensitive": false,
+      "agreement": {
+        "reported": 1,
+        "agree": 1,
+        "conflict": 0,
+        "claim": "",
+        "claim_unit": "",
+        "outlets": [
+          "BBC Business"
+        ],
+        "conflicts": []
+      },
+      "reports": [
+        {
+          "source": "Guardian Business",
+          "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+          "summary": "Move falls short of the president’s previous threat to double tariffs on Canadian auto imports ⁠ Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, the White House said on Thursday, reigniting a simmering trade war with Canada , but stopping short of the ⁠doubling of tariffs he ⁠had previously threatened. Canadian core ​automobile parts will face a 35% ad valorem tari"
+        },
+        {
+          "source": "Guardian World",
+          "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+          "summary": "Move falls short of the president’s previous threat to double tariffs on Canadian auto imports ⁠ Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, the White House said on Thursday, reigniting a simmering trade war with Canada , but stopping short of the ⁠doubling of tariffs he ⁠had previously threatened. Canadian core ​automobile parts will face a 35% ad valorem tari"
+        },
+        {
+          "source": "France 24",
+          "title": "Trump escalates trade war with Canada over vehicle tariffs",
+          "summary": "The US and Canada are ringing in the New Year with a fresh escalation in their ongoing trade war. President Donald Trump has ordered a new round of duties on Canadian vehicles, and Prime Minister Mark Carney is firing back. Caitlin Brown reports."
+        },
+        {
+          "source": "Sky Business",
+          "title": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
+          "summary": "US President Donald Trump has raised tariffs on cars imported from Canada in the latest round of a trade war the White House had launched against its neighbour."
+        },
+        {
+          "source": "Sky World",
+          "title": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
+          "summary": "US President Donald Trump has raised tariffs on cars imported from Canada in the latest round of a trade war the White House had launched against its neighbour."
+        }
+      ]
+    },
+    "accent": "Canadian auto imports",
+    "pose": "chart_down"
+  }
+}
